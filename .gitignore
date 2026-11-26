@@ -33,3 +33,4 @@ AUFTRAG-*.md
 
 # Mailversand-Zugangsdaten — nur per FTP auf den Server, nie ins Repo
 public/mail-config.php
+public/mail-config.php.txt
