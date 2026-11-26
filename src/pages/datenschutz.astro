@@ -18,8 +18,8 @@ const stand = 'September 2026';
         <div class="legal-section">
           <h3 class="display">1 · Verantwortlicher</h3>
           <p>
-            {brand.company.legalName}, {brand.company.street}, {brand.company.postalCode} {brand.company.city}, {brand.company.country}.
-            Telefon: {brand.company.phone}.
+            {brand.unternehmen.firmenwortlaut}, {brand.unternehmen.strasse}, {brand.unternehmen.plz} {brand.unternehmen.ort}, {brand.unternehmen.land}.
+            Telefon: {brand.unternehmen.telefonAnzeige}.
             E-Mail: <a href={`mailto:${brand.email}`}>{brand.email}</a>.
           </p>
         </div>
@@ -36,12 +36,12 @@ const stand = 'September 2026';
 
         <div class="legal-section">
           <h3 class="display">4 · Anfrageformular</h3>
-          <p>Über das Anfrageformular verarbeiten wir: Firma, Name des Ansprechpartners, PLZ, Telefonnummer, E-Mail-Adresse sowie die von Ihnen ausgewählten Einkaufsbereiche. Zweck ist die Bearbeitung Ihrer Anfrage und die Erstellung der Einkaufsanalyse beziehungsweise eines Angebots. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen). Die Angaben werden per E-Mail an {brand.company.inquiryEmail} sowie an den für Ihre Region zuständigen Ansprechpartner übermittelt. Kommt keine Beauftragung zustande, löschen wir Ihre Daten spätestens sechs Monate nach der letzten Kommunikation. Bei Beauftragung gilt die siebenjährige Aufbewahrungspflicht nach § 212 UGB.</p>
+          <p>Über das Anfrageformular verarbeiten wir: Firma, Name des Ansprechpartners, PLZ, Telefonnummer, E-Mail-Adresse sowie die von Ihnen ausgewählten Einkaufsbereiche. Zweck ist die Bearbeitung Ihrer Anfrage und die Erstellung der Einkaufsanalyse beziehungsweise eines Angebots. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen). Die Angaben werden per E-Mail an {brand.unternehmen.anfrageEmail} sowie an den für Ihre Region zuständigen Ansprechpartner übermittelt. Kommt keine Beauftragung zustande, löschen wir Ihre Daten spätestens sechs Monate nach der letzten Kommunikation. Bei Beauftragung gilt die siebenjährige Aufbewahrungspflicht nach § 212 UGB.</p>
         </div>
 
         <div class="legal-section">
           <h3 class="display">5 · Franchise-Bewerbungen</h3>
-          <p>Über das Franchise-Bewerbungsformular verarbeiten wir: Name, E-Mail-Adresse, Telefonnummer, PLZ, gegebenenfalls Firma sowie Ihre Angabe, ob Sie bestehender Betrieb oder Quereinsteiger sind, und die von Ihnen gewählte(n) Region(en). Zweck ist die Prüfung Ihrer Bewerbung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Angaben werden per E-Mail an {brand.company.franchiseEmail} übermittelt. Wir führen keinen Bewerberpool; kommt keine Zusammenarbeit zustande, löschen wir Ihre Daten spätestens sechs Monate nach der letzten Kommunikation.</p>
+          <p>Über das Franchise-Bewerbungsformular verarbeiten wir: Name, E-Mail-Adresse, Telefonnummer, PLZ, gegebenenfalls Firma sowie Ihre Angabe, ob Sie bestehender Betrieb oder Quereinsteiger sind, und die von Ihnen gewählte(n) Region(en). Zweck ist die Prüfung Ihrer Bewerbung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Angaben werden per E-Mail an {brand.unternehmen.franchiseEmail} übermittelt. Wir führen keinen Bewerberpool; kommt keine Zusammenarbeit zustande, löschen wir Ihre Daten spätestens sechs Monate nach der letzten Kommunikation.</p>
         </div>
 
         <div class="legal-section">

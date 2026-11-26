@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div>
         <h4>Kontakt</h4>
-        <p>{brand.company.legalName}<br>{brand.company.street}<br>{brand.company.postalCode} {brand.company.city}</p>
+        <p>{brand.unternehmen.firmenwortlaut}<br>{brand.unternehmen.strasse}<br>{brand.unternehmen.plz} {brand.unternehmen.ort}</p>
         <a href={`mailto:${brand.email}`}>{brand.email}</a>
       </div>
       <div>

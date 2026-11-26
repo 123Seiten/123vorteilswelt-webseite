@@ -18,35 +18,47 @@ export const brand = {
   tagline: 'Preise für Profis',
   email: 'office@123vorteilswelt.at',
 
-  logo: {
-    /** Relativ zu public/, ohne führenden Slash (Basis-Pfad wird von Logo.astro ergänzt). */
-    src: 'logo.png',
-  },
-
   /**
-   * Rechtliche Unternehmensdaten für das Impressum (src/pages/impressum.astro).
-   * firmenbuchnummer, firmenbuchgericht und uid sind bewusst leer, solange die
-   * GmbH-Eintragung noch aussteht — impressum.astro blendet die jeweilige
-   * Zeile automatisch aus, bis hier ein Wert steht.
+   * Firmendaten für Impressum, Footer und Datenschutz.
+   * Einzige Quelle — nirgends sonst hart eintragen.
+   * Schema einheitlich mit den übrigen 123-Marken (deutsche Keys).
    */
-  company: {
-    legalName: '123Vorteilswelt Franchise GmbH',
-    street: 'Wienersdorfer Straße 20-24/M37/12/1',
-    postalCode: '2514',
-    city: 'Traiskirchen',
-    country: 'Österreich',
-    managingDirector: 'Stefan Langmann',
-    phone: '+43 660 7693620',
-    businessPurpose: 'Optimierungen im gewerblichen Einkauf auf Erfolgsbasis',
-    profession: 'Handelsagentur',
-    professionCountry: 'Österreich',
-    authority: 'Bezirkshauptmannschaft Baden',
-    chamber: 'Wirtschaftskammer Niederösterreich',
+  unternehmen: {
+    firmenwortlaut: '123Vorteilswelt Franchise GmbH',
+    geschaeftsfuehrung: 'Stefan Langmann',
+    /** Berufsbezeichnung nach § 5 ECG, samt verleihendem Staat. */
+    berufsbezeichnung: 'Handelsagentur',
+    verleihungsstaat: 'Österreich',
+
+    strasse: 'Wienersdorfer Straße 20-24/M37/12/1',
+    plz: '2514',
+    ort: 'Traiskirchen',
+    land: 'Österreich',
+
+    /** Maschinenlesbar für tel:-Links */
+    telefon: '+436607693620',
+    /** Lesbar für die Anzeige */
+    telefonAnzeige: '+43 660 7693620',
+
+    unternehmensgegenstand: 'Optimierungen im gewerblichen Einkauf auf Erfolgsbasis',
+
+    /** Behörde gemäß ECG */
+    aufsichtsbehoerde: 'Bezirkshauptmannschaft Baden',
+    kammer: 'Wirtschaftskammer Niederösterreich',
+
+    // --- Werden nachgereicht, solange die GmbH-Eintragung aussteht ---
     firmenbuchnummer: '',
     firmenbuchgericht: '',
     uid: '',
-    inquiryEmail: 'anfrage@123vorteilswelt.at',
+
+    /** Formular-Zieladressen (Vorteilswelt-spezifisch) */
+    anfrageEmail: 'anfrage@123vorteilswelt.at',
     franchiseEmail: 'franchise@123vorteilswelt.at',
+  },
+
+  logo: {
+    /** Relativ zu public/, ohne führenden Slash (Basis-Pfad wird von Logo.astro ergänzt). */
+    src: 'logo.png',
   },
 
   /**

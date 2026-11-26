@@ -14,9 +14,9 @@ function zeilenBlock(paare: Array<[string, string]>): string[] {
 }
 
 const firmenbuchZeilen = zeilenBlock([
-  ['Firmenbuchnummer', brand.company.firmenbuchnummer],
-  ['Firmenbuchgericht', brand.company.firmenbuchgericht],
-  ['UID-Nummer', brand.company.uid],
+  ['Firmenbuchnummer', brand.unternehmen.firmenbuchnummer],
+  ['Firmenbuchgericht', brand.unternehmen.firmenbuchgericht],
+  ['UID-Nummer', brand.unternehmen.uid],
 ]);
 ---
 
@@ -31,12 +31,12 @@ const firmenbuchZeilen = zeilenBlock([
         <div class="legal-section">
           <h3 class="display">Diensteanbieter</h3>
           <p>
-            {brand.company.legalName} i. G.<br>
-            {brand.company.street}<br>
-            {brand.company.postalCode} {brand.company.city}<br>
-            {brand.company.country}
+            {brand.unternehmen.firmenwortlaut} i. G.<br>
+            {brand.unternehmen.strasse}<br>
+            {brand.unternehmen.plz} {brand.unternehmen.ort}<br>
+            {brand.unternehmen.land}
           </p>
-          <p>23.09.2026: Die {brand.company.legalName} befindet sich zum heutigen Zeitpunkt in der Gründungsphase. Fehlende Angaben, wie Firmenbuchnummer, Steuernummer, werden nachgereicht, sobald diese vorliegen.</p>
+          <p>23.09.2026: Die {brand.unternehmen.firmenwortlaut} befindet sich zum heutigen Zeitpunkt in der Gründungsphase. Fehlende Angaben, wie Firmenbuchnummer, Steuernummer, werden nachgereicht, sobald diese vorliegen.</p>
           {firmenbuchZeilen.length > 0 && (
             <p>
               {firmenbuchZeilen.map((zeile, i) => (
@@ -48,38 +48,38 @@ const firmenbuchZeilen = zeilenBlock([
 
         <div class="legal-section">
           <h3 class="display">Vertretungsberechtigte Geschäftsführung</h3>
-          <p>{brand.company.managingDirector}</p>
+          <p>{brand.unternehmen.geschaeftsfuehrung}</p>
         </div>
 
         <div class="legal-section">
           <h3 class="display">Kontakt</h3>
           <p>
-            Telefon: {brand.company.phone}<br>
+            Telefon: {brand.unternehmen.telefonAnzeige}<br>
             E-Mail: <a href={`mailto:${brand.email}`}>{brand.email}</a>
           </p>
         </div>
 
         <div class="legal-section">
           <h3 class="display">Unternehmensgegenstand</h3>
-          <p>{brand.company.businessPurpose}</p>
+          <p>{brand.unternehmen.unternehmensgegenstand}</p>
         </div>
 
         <div class="legal-section">
           <h3 class="display">Berufsbezeichnung/Gewerbe</h3>
-          <p>{brand.company.profession} (verliehen in {brand.company.professionCountry})</p>
+          <p>{brand.unternehmen.berufsbezeichnung} (verliehen in {brand.unternehmen.verleihungsstaat})</p>
         </div>
 
         <div class="legal-section">
           <h3 class="display">Mitgliedschaften</h3>
           <p>
-            Mitglied der {brand.company.chamber}<br>
+            Mitglied der {brand.unternehmen.kammer}<br>
             Anwendbare Rechtsvorschriften: Gewerbeordnung (<a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener">www.ris.bka.gv.at</a>)
           </p>
         </div>
 
         <div class="legal-section">
           <h3 class="display">Aufsichtsbehörde</h3>
-          <p>{brand.company.authority}</p>
+          <p>{brand.unternehmen.aufsichtsbehoerde}</p>
         </div>
 
         <div class="legal-section">

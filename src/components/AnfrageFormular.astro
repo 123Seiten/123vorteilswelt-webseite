@@ -2,7 +2,7 @@
 import { brand } from '../config/brand';
 
 const base = import.meta.env.BASE_URL;
-const telHref = brand.company.phone.replace(/\s+/g, '');
+const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
 ---
 <section class="band band--dark reveal" id="anfrage">
   <div class="wrap">
@@ -47,7 +47,7 @@ const telHref = brand.company.phone.replace(/\s+/g, '');
           <button class="btn" id="sendBtn" type="button">Unverbindliche Anfrage senden</button>
           <p class="form-error hidden" id="formError"></p>
           <p class="form-error hidden" id="sendError">
-            Konnte gerade nicht übermittelt werden. Bitte in ein paar Minuten erneut versuchen — oder rufen Sie uns an: <a href={`tel:${telHref}`}>{brand.company.phone}</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+            Konnte gerade nicht übermittelt werden. Bitte in ein paar Minuten erneut versuchen — oder rufen Sie uns an: <a href={`tel:${telHref}`}>{brand.unternehmen.telefonAnzeige}</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a>.
           </p>
           <p class="consent"><b>Mit dem Absenden stellen Sie eine unverbindliche Anfrage</b> – Sie kaufen damit nichts und es entstehen keine Kosten. Ob und wann Sie die professionelle Analyse (einmalig 290 € netto*)) beauftragen, entscheiden Sie danach in Ruhe. *) Alle Preise netto zzgl. USt.</p>
         </div>

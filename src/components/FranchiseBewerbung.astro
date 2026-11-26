@@ -2,7 +2,7 @@
 import { brand } from '../config/brand';
 
 const base = import.meta.env.BASE_URL;
-const telHref = brand.company.phone.replace(/\s+/g, '');
+const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
 ---
 <section class="band band--dark reveal" id="bewerbung">
   <div class="wrap">
@@ -54,7 +54,7 @@ const telHref = brand.company.phone.replace(/\s+/g, '');
           <button class="btn" id="bfSendBtn" type="button">Bewerbung senden</button>
           <p class="form-error hidden" id="bfFormError"></p>
           <p class="form-error hidden" id="bfSendError">
-            Konnte gerade nicht übermittelt werden. Bitte in ein paar Minuten erneut versuchen — oder rufen Sie uns an: <a href={`tel:${telHref}`}>{brand.company.phone}</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+            Konnte gerade nicht übermittelt werden. Bitte in ein paar Minuten erneut versuchen — oder rufen Sie uns an: <a href={`tel:${telHref}`}>{brand.unternehmen.telefonAnzeige}</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a>.
           </p>
         </div>
 
