@@ -139,6 +139,9 @@ if ($formular === 'anfrage') {
     $firma = kopfzeileSaeubern(feld('firma'));
     $bereiche = array_map('kopfzeileSaeubern', array_map('strval', $_POST['bereiche'] ?? []));
     $bereicheAnzeige = $bereiche !== [] ? implode(', ', $bereiche) : 'Allgemein';
+    // Freitext behält Zeilenumbrüche und landet nur im Mail-Body, nie in einer Kopfzeile.
+    // Umbrüche vor dem Kürzen vereinheitlichen, sonst zählt \r\n doppelt gegenüber dem Browser.
+    $nachricht = mb_substr(str_replace(["\r\n", "\r"], "\n", feld('nachricht')), 0, 2000);
 
     $kontakt = ['Name:      ' . $name];
     if ($firma !== '')   $kontakt[] = 'Firma:     ' . $firma;
@@ -153,6 +156,7 @@ if ($formular === 'anfrage') {
         $bereiche !== [] ? implode("\n", array_map(fn($b) => '- ' . $b, $bereiche)) : '- Allgemein',
         '', 'KONTAKT', implode("\n", $kontakt),
     ];
+    if ($nachricht !== '') { $abschnitte[] = ''; $abschnitte[] = 'NACHRICHT'; $abschnitte[] = $nachricht; }
     if ($termin !== '') { $abschnitte[] = ''; $abschnitte[] = 'WUNSCHTERMIN'; $abschnitte[] = $termin; }
     if ($bestaetigungGrund !== null) { $abschnitte[] = ''; $abschnitte[] = 'HINWEIS: Bestätigungsmail nicht versendet (' . $bestaetigungGrund . ').'; }
     $abschnitte[] = ''; $abschnitte[] = '--';

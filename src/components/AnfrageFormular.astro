@@ -28,6 +28,12 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
             <div><label for="fPlz">PLZ</label><input id="fPlz" type="text" inputmode="numeric" placeholder="8041"></div>
             <div><label for="fTel">Telefon</label><input id="fTel" type="tel" placeholder="0664 1234567"></div>
             <div class="f-full"><label for="fMail">E-Mail</label><input id="fMail" type="email" placeholder="name@betrieb.at"></div>
+            <div class="f-full">
+              <label for="fNachricht">Was sollten wir dazu wissen? <span class="optional-tag">(optional)</span></label>
+              <textarea id="fNachricht" name="nachricht" rows="6" maxlength="2000" aria-describedby="fNachrichtHinweis"
+                        placeholder="Kurz in eigenen Worten: Worum geht es, welche Sparten, welche Größenordnung, besondere Wünsche?"></textarea>
+              <p class="field-hint" id="fNachrichtHinweis"><span data-nachricht-count>0</span> / 2000 Zeichen</p>
+            </div>
           </div>
 
           <input type="hidden" id="fFormular" value="anfrage">
@@ -79,6 +85,12 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
 
     var tsField = document.getElementById('fTs') as HTMLInputElement;
     tsField.value = String(Date.now());
+
+    var nachricht = document.getElementById('fNachricht') as HTMLTextAreaElement;
+    var nachrichtZaehler = document.querySelector('[data-nachricht-count]')!;
+    nachricht.addEventListener('input', function () {
+      nachrichtZaehler.textContent = String(nachricht.value.length);
+    });
 
     function feldWert(id: string): string {
       var el = document.getElementById(id) as HTMLInputElement | null;
@@ -135,6 +147,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
       formData.append('email', email);
       formData.append('telefon', feldWert('fTel'));
       formData.append('plz', plz);
+      formData.append('nachricht', feldWert('fNachricht'));
       formData.append('datenschutz', datenschutz.checked ? '1' : '');
       formData.append('_gotcha', feldWert('fGotcha'));
       formData.append('_ts', tsField.value);
