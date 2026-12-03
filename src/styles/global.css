@@ -627,7 +627,7 @@ footer a:hover{color:var(--brand)}
 .rechenbasis .rb-disclaimer{font-size:.75rem;color:var(--grey-500,#6b7076);margin:12px 0 0;line-height:1.5}
 
 /* ---------- Beispiele aus der Praxis ---------- */
-#praxis .lead{max-width:none}
+#praxis .lead,#partner-praxis .lead{max-width:none}
 .praxis-grid{display:flex;flex-direction:column;gap:20px;margin-top:26px}
 .praxis-card{background:var(--white,#fff);border:1px solid var(--grey-200,#e6e8ea);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr}
 .praxis-img{position:relative;height:220px;line-height:0;background:var(--grey-100,#f3f4f6)}
