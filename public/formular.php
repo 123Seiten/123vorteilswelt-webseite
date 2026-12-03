@@ -187,8 +187,14 @@ $email = $emailRoh;
 $telefon = feld('telefon');
 $termin = feld('termin');
 if ($formular === 'anfrage') {
+    $anrede = in_array(feld('anrede'), ['Frau', 'Herr', 'Divers'], true) ? feld('anrede') : '';
+    $titel = kopfzeileSaeubern(feld('titel'));
+    $vorname = kopfzeileSaeubern(feld('vorname'));
+    $nachname = kopfzeileSaeubern(feld('nachname'));
     $plz = feld('plz');
-    if ($name === '' || $email === '' || $plz === '' || empty($_POST['datenschutz'])) antwortFehler('validierung');
+    $ort = kopfzeileSaeubern(feld('ort'));
+    if ($vorname === '' || $nachname === '' || $email === '' || $plz === '' || $ort === '' || empty($_POST['datenschutz'])) antwortFehler('validierung');
+    $name = implode(' ', array_filter([$titel, $vorname, $nachname]));
 } else {
     $bestehenderBetrieb = feld('bestehender_betrieb');
     $regionenRoh = array_map('strval', $_POST['regionen'] ?? []);
@@ -234,7 +240,7 @@ if ($formular === 'anfrage') {
         }
         $ordner = null;
         if ($saToken && $driveCfg) {
-            $ordnerName = dateinameSaeubern($name) . ' – ' . date('Y-m-d H-i');
+            $ordnerName = dateinameSaeubern($vorname . ' ' . $nachname) . ' – ' . date('Y-m-d H-i');
             $ordner = driveCreateFolder($saToken, $driveCfg['parentFolderId'], $ordnerName);
         }
         if ($ordner) {
@@ -249,11 +255,20 @@ if ($formular === 'anfrage') {
         }
     }
 
-    $kontakt = ['Name:      ' . $name];
+    $person = [];
+    if ($anrede !== '') $person[] = 'Anrede:    ' . $anrede;
+    if ($titel !== '')  $person[] = 'Titel:     ' . $titel;
+    $person[] = 'Vorname:   ' . $vorname;
+    $person[] = 'Nachname:  ' . $nachname;
+    $funktion = in_array(feld('funktion'), ['Geschäftsführer', 'Einkaufsabteilung', 'Inhaber', 'Mitarbeiter', 'Sonstiges'], true) ? feld('funktion') : '';
+    if ($funktion !== '') $person[] = 'Funktion:  ' . $funktion;
+
+    $kontakt = $person;
     if ($firma !== '')   $kontakt[] = 'Firma:     ' . $firma;
     $kontakt[] = 'E-Mail:    ' . $email;
     if ($telefon !== '') $kontakt[] = 'Telefon:   ' . $telefon;
     $kontakt[] = 'PLZ:       ' . $plz;
+    $kontakt[] = 'Ort:       ' . $ort;
 
     $abschnitte = [
         'Neue Anfrage über 123vorteilswelt.at',
@@ -318,16 +333,18 @@ if ($bestaetigungVersuchen) {
              "2514 Traiskirchen", "Telefon: +43 660 7693620",
              "office@123vorteilswelt.at · 123vorteilswelt.at", "", "Diese E-Mail wurde automatisch erstellt."];
     if ($formular === 'anfrage') {
-        $z = ['Guten Tag ' . $name . ',', '',
+        $gruss = ($anrede === 'Frau' || $anrede === 'Herr') ? implode(' ', array_filter([$anrede, $titel, $nachname])) : $name;
+        $z = ['Guten Tag ' . $gruss . ',', '',
               'vielen herzlichen Dank! Wir bestätigen den Eingang Ihrer Anfrage.',
               'Ihr regionaler Ansprechpartner meldet sich an Werktagen innerhalb von',
               '24 Stunden bei Ihnen.', '', 'Ihre Angaben im Überblick:', '',
               'Bereiche:  ' . $bereicheAnzeige];
         if ($firma !== '')   $z[] = 'Firma:     ' . $firma;
-        $z[] = 'Name:      ' . $name;
+        $z = array_merge($z, $person);
         $z[] = 'E-Mail:    ' . $email;
         if ($telefon !== '') $z[] = 'Telefon:   ' . $telefon;
         $z[] = 'PLZ:       ' . $plz;
+        $z[] = 'Ort:       ' . $ort;
         if ($termin !== '')  $z[] = 'Wunschtermin: ' . $termin;
         $z = array_merge($z, ['', 'Stimmt etwas nicht? Antworten Sie einfach auf diese E-Mail.',
               '', 'Freundliche Grüße', 'Ihr Team von 123Vorteilswelt'], $fuss);

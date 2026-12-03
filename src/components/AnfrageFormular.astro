@@ -31,13 +31,32 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
 
           <div id="schritt1">
             <p class="step-label" tabindex="-1">Schritt 1 von 2</p>
-            <p class="step-text">Fünf Angaben genügen. Alles Weitere besprechen wir im Gespräch.</p>
-            <div class="fields">
-              <div class="f-full"><label for="fFirma">Firma</label><input id="fFirma" type="text" placeholder="Musterbetrieb GmbH"></div>
-              <div class="f-full"><label for="fName">Ansprechpartner</label><input id="fName" type="text" placeholder="Vor- und Nachname"></div>
-              <div><label for="fPlz">PLZ</label><input id="fPlz" type="text" inputmode="numeric" placeholder="8041"></div>
-              <div><label for="fTel">Telefon</label><input id="fTel" type="tel" placeholder="0664 1234567"></div>
-              <div class="f-full"><label for="fMail">E-Mail</label><input id="fMail" type="email" placeholder="name@betrieb.at"></div>
+            <p class="step-text">Wenige Angaben genügen. Alles Weitere besprechen wir im Gespräch.</p>
+            <div class="kontakt">
+              <div><label for="fFirma">Firma</label><input id="fFirma" type="text" autocomplete="organization" placeholder="Musterbetrieb GmbH"></div>
+              <div class="paar">
+                <div><label for="fAnrede">Anrede</label>
+                  <select id="fAnrede">
+                    <option value="">–</option>
+                    <option value="Frau">Frau</option>
+                    <option value="Herr">Herr</option>
+                    <option value="Divers">Divers</option>
+                  </select>
+                </div>
+                <div><label for="fTitel">Titel</label><input id="fTitel" type="text" autocomplete="honorific-prefix" placeholder="z. B. Mag."></div>
+              </div>
+              <div class="paar">
+                <div><label for="fVorname">Vorname</label><input id="fVorname" type="text" autocomplete="given-name" placeholder="Maria"></div>
+                <div><label for="fNachname">Nachname</label><input id="fNachname" type="text" autocomplete="family-name" placeholder="Muster"></div>
+              </div>
+              <div class="paar paar--plz">
+                <div><label for="fPlz">PLZ</label><input id="fPlz" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="8041"></div>
+                <div><label for="fOrt">Ort</label><input id="fOrt" type="text" autocomplete="address-level2" placeholder="Graz"></div>
+              </div>
+              <div class="paar paar--kontakt">
+                <div><label for="fTel">Telefon</label><input id="fTel" type="tel" autocomplete="tel" placeholder="0664 1234567"></div>
+                <div><label for="fMail">E-Mail</label><input id="fMail" type="email" autocomplete="email" placeholder="name@betrieb.at"></div>
+              </div>
             </div>
             <button class="btn" id="weiterBtn" type="button">Weiter</button>
             <p class="form-error hidden" id="weiterError" role="alert"></p>
@@ -47,6 +66,17 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
             <p class="step-label" tabindex="-1">Schritt 2 von 2</p>
             <p class="step-text">Ergänzungen und Unterlagen sind freiwillig.</p>
             <div class="fields">
+              <div class="f-full">
+                <label for="fFunktion">Welche Funktion haben Sie? <span class="optional-tag">(optional)</span></label>
+                <select id="fFunktion">
+                  <option value="">Bitte wählen</option>
+                  <option value="Geschäftsführer">Geschäftsführer</option>
+                  <option value="Einkaufsabteilung">Einkaufsabteilung</option>
+                  <option value="Inhaber">Inhaber</option>
+                  <option value="Mitarbeiter">Mitarbeiter</option>
+                  <option value="Sonstiges">Sonstiges</option>
+                </select>
+              </div>
               <div class="f-full">
                 <label for="fNachricht">Was sollten wir dazu wissen? <span class="optional-tag">(optional)</span></label>
                 <textarea id="fNachricht" name="nachricht" rows="6" maxlength="2000" aria-describedby="fNachrichtHinweis"
@@ -83,9 +113,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
             <div class="done-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div>
             <h3 class="display" style="margin-bottom:10px">Anfrage eingegangen</h3>
             <p style="color:var(--grey-700);font-size:.98rem;max-width:44ch;margin:0 auto 18px" id="doneTxt">Vielen Dank! Ihr regionaler Ansprechpartner meldet sich innerhalb von 24 Stunden bei Ihnen.</p>
-            <p style="font-size:.84rem;color:var(--grey-500)" id="doneHinweis" class="hidden">Ihre Anfrage wurde übermittelt, eine Bestätigungs-E-Mail konnte nicht versendet werden.</p>
-            <button class="btn btn--sm" id="resetBtn" type="button" style="margin-top:20px;width:auto">Ablauf noch einmal durchspielen</button>
-          </div>
+            <p style="font-size:.84rem;color:var(--grey-500)" id="doneHinweis" class="hidden">Ihre Anfrage wurde übermittelt, eine Bestätigungs-E-Mail konnte nicht versendet werden.</p>          </div>
         </div>
       </div>
     </div>
@@ -161,11 +189,10 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
     var weiterBtn = document.getElementById('weiterBtn') as HTMLButtonElement;
     var weiterError = document.getElementById('weiterError')!;
 
-    function zeigeSchritt(nr: 1 | 2, hinspringen: boolean): void {
+    function zeigeSchritt(nr: 1 | 2): void {
       schritt1.classList.toggle('hidden', nr !== 1);
       schritt2.classList.toggle('hidden', nr !== 2);
       [weiterError, formError, sendError].forEach(function (el) { el.classList.add('hidden'); });
-      if (!hinspringen) return;
       // Fokus auf die Schrittanzeige, nicht auf ein Feld: sonst klappt am Handy sofort die Tastatur auf.
       var anzeige = (nr === 1 ? schritt1 : schritt2).querySelector('.step-label') as HTMLElement;
       anzeige.focus({ preventScroll: true });
@@ -173,7 +200,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
     }
 
     function fehlerSchritt1(): string {
-      if (!feldWert('fName') || !feldWert('fMail') || !feldWert('fPlz')) return 'Bitte Ansprechpartner, E-Mail und PLZ angeben.';
+      if (['fVorname', 'fNachname', 'fPlz', 'fOrt', 'fMail'].some(function (id) { return !feldWert(id); })) return 'Bitte Vorname, Nachname, PLZ, Ort und E-Mail angeben.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(feldWert('fMail'))) return 'Bitte eine gültige E-Mail-Adresse angeben.';
       return '';
     }
@@ -186,7 +213,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
     weiterBtn.addEventListener('click', function () {
       var fehler = fehlerSchritt1();
       if (fehler) { zeigeFehlerSchritt1(fehler); return; }
-      zeigeSchritt(2, true);
+      zeigeSchritt(2);
     });
 
     schritt1.addEventListener('keydown', function (e) {
@@ -197,15 +224,14 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
     });
 
     document.getElementById('zurueckBtn')!.addEventListener('click', function () {
-      zeigeSchritt(1, true);
+      zeigeSchritt(1);
     });
 
     sendBtn.addEventListener('click', function () {
       formError.classList.add('hidden');
       sendError.classList.add('hidden');
       var fehler = fehlerSchritt1();
-      if (fehler) { zeigeSchritt(1, true); zeigeFehlerSchritt1(fehler); return; }
-      var name = feldWert('fName');
+      if (fehler) { zeigeSchritt(1); zeigeFehlerSchritt1(fehler); return; }
       var email = feldWert('fMail');
       var plz = feldWert('fPlz');
       var datenschutz = document.getElementById('fDatenschutz') as HTMLInputElement;
@@ -231,11 +257,16 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
 
       var formData = new FormData();
       formData.append('formular', 'anfrage');
-      formData.append('name', name);
+      formData.append('anrede', feldWert('fAnrede'));
+      formData.append('titel', feldWert('fTitel'));
+      formData.append('vorname', feldWert('fVorname'));
+      formData.append('nachname', feldWert('fNachname'));
       formData.append('firma', feldWert('fFirma'));
       formData.append('email', email);
       formData.append('telefon', feldWert('fTel'));
       formData.append('plz', plz);
+      formData.append('ort', feldWert('fOrt'));
+      formData.append('funktion', feldWert('fFunktion'));
       formData.append('nachricht', feldWert('fNachricht'));
       formData.append('datenschutz', datenschutz.checked ? '1' : '');
       formData.append('_gotcha', feldWert('fGotcha'));
@@ -255,15 +286,6 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
         .catch(function () {
           zeigeSendeFehler();
         });
-    });
-
-    document.getElementById('resetBtn')!.addEventListener('click', function () {
-      stageDone.classList.add('hidden');
-      stageForm.classList.remove('hidden');
-      sendBtn.disabled = false;
-      sendBtn.textContent = sendBtnLabel;
-      zeigeSchritt(1, false);
-      document.getElementById('bereiche')!.scrollIntoView({ behavior: 'smooth' });
     });
   })();
 </script>

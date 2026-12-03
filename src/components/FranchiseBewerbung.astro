@@ -64,9 +64,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
             <div class="done-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div>
             <h3 class="display" style="margin-bottom:10px">Bewerbung eingegangen</h3>
             <p style="color:var(--grey-700);font-size:.98rem;max-width:44ch;margin:0 auto 18px" id="bfDoneTxt">Danke für deine Bewerbung, wir melden uns persönlich bei dir.</p>
-            <p style="font-size:.84rem;color:var(--grey-500)" id="bfDoneHinweis" class="hidden">Deine Bewerbung wurde übermittelt, eine Bestätigungs-E-Mail konnte nicht versendet werden.</p>
-            <button class="btn btn--sm" id="bfResetBtn" type="button" style="margin-top:20px;width:auto">Ablauf noch einmal durchspielen</button>
-          </div>
+            <p style="font-size:.84rem;color:var(--grey-500)" id="bfDoneHinweis" class="hidden">Deine Bewerbung wurde übermittelt, eine Bestätigungs-E-Mail konnte nicht versendet werden.</p>          </div>
         </div>
       </div>
     </div>
@@ -78,7 +76,6 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
     var stageForm = document.getElementById('bfStageForm')!;
     var stageDone = document.getElementById('bfStageDone')!;
     var sendBtn = document.getElementById('bfSendBtn') as HTMLButtonElement;
-    var resetBtn = document.getElementById('bfResetBtn')!;
     var doneHinweis = document.getElementById('bfDoneHinweis')!;
     var formError = document.getElementById('bfFormError')!;
     var sendError = document.getElementById('bfSendError')!;
@@ -171,15 +168,6 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
         .catch(function () {
           zeigeSendeFehler();
         });
-    });
-
-    resetBtn.addEventListener('click', function () {
-      stageDone.classList.add('hidden');
-      stageForm.classList.remove('hidden');
-      sendBtn.disabled = false;
-      sendBtn.textContent = sendBtnLabel;
-      var regionenSection = document.getElementById('regionen');
-      if (regionenSection) regionenSection.scrollIntoView({ behavior: 'smooth' });
     });
   })();
 </script>
