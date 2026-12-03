@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import TileSelect from '../components/TileSelect.astro';
 import FranchiseBewerbung from '../components/FranchiseBewerbung.astro';
 import HintergrundBild from '../components/HintergrundBild.astro';
+import PraxisFall from '../components/PraxisFall.astro';
+import Anteilsbalken from '../components/Anteilsbalken.astro';
+import Icon from '../components/Icon.astro';
 import { brand } from '../config/brand';
 
 const base = import.meta.env.BASE_URL;
@@ -64,7 +67,7 @@ const regionen = [
   </section>
 
   <!-- MARKTPOTENZIAL -->
-  <section class="band band--grey reveal">
+  <section class="band band--grey">
     <div class="wrap">
       <div class="rule"></div>
       <p class="eyebrow">Marktpotenzial</p>
@@ -102,20 +105,40 @@ const regionen = [
   </section>
 
   <!-- WER ZU UNS PASST -->
-  <section class="band reveal">
+  <section class="band">
     <div class="wrap">
       <div class="rule"></div>
       <h2 class="display">Wer zu uns passt</h2>
 
       <div class="fit-grid">
-        <p class="lead" style="max-width:none">
-          123Vorteilswelt richtet sich an Menschen mit Verhandlungsgeschick und unternehmerischem Denken: an
-          bestehende Berater:innen und Vertriebsprofis genauso wie an motivierte Quereinsteiger:innen, die ein
-          eigenes, sinnstiftendes Business aufbauen wollen. Du brauchst kein Lager, keine Maschinen, keine
-          Vorabinvestition in Ware. Was du mitbringst: Freude am Kontakt mit Unternehmer:innen und den Willen,
-          deinen Kund:innen echtes Geld zu sparen. Den Rest – Analyseprozess, Lieferantennetzwerk, gebündelte
-          Marktmacht und Marke – bringt 123Vorteilswelt mit.
-        </p>
+        <div>
+          <p class="lead" style="max-width:none">
+            123Vorteilswelt richtet sich an Menschen mit Verhandlungsgeschick und unternehmerischem Denken: an
+            bestehende Berater:innen und Vertriebsprofis genauso wie an motivierte Quereinsteiger:innen, die ein
+            eigenes, sinnstiftendes Business aufbauen wollen.
+          </p>
+          <div class="mitbringen">
+            <div>
+              <h3 class="display">Du bringst mit</h3>
+              <ul>
+                <li><Icon name="haken" />Verhandlungsgeschick</li>
+                <li><Icon name="haken" />Unternehmerisches Denken</li>
+                <li><Icon name="haken" />Freude am Kontakt mit Unternehmer:innen</li>
+                <li><Icon name="haken" />Den Willen, deinen Kund:innen echtes Geld zu sparen</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="display">Wir bringen mit</h3>
+              <ul>
+                <li><Icon name="haken" />Den Analyseprozess</li>
+                <li><Icon name="haken" />Das Lieferantennetzwerk</li>
+                <li><Icon name="haken" />Die gebündelte Marktmacht</li>
+                <li><Icon name="haken" />Die Marke</li>
+              </ul>
+            </div>
+          </div>
+          <p class="mitbringen-fuss">Du brauchst kein Lager, keine Maschinen, keine Vorabinvestition in Ware.</p>
+        </div>
         <div class="photo">
           <HintergrundBild eintrag="wer-zu-uns-passt" />
         </div>
@@ -124,7 +147,7 @@ const regionen = [
   </section>
 
   <!-- EIN FRANCHISESYSTEM MIT ZUKUNFT -->
-  <section class="band band--dark reveal">
+  <section class="band band--dark">
     <div class="wrap">
       <p class="eyebrow on-dark">Ein Franchisesystem mit Zukunft</p>
       <h2 class="display">Sechs Gründe, die für sich sprechen.</h2>
@@ -165,7 +188,7 @@ const regionen = [
   </section>
 
   <!-- DER UNTERSCHIED, DER ZÄHLT -->
-  <section class="band reveal">
+  <section class="band">
     <div class="wrap">
       <div class="rule"></div>
       <h2 class="display">Der Unterschied, der zählt</h2>
@@ -199,7 +222,7 @@ const regionen = [
   </section>
 
   <!-- FRANCHISEKONDITIONEN & KOSTEN -->
-  <section class="band band--grey reveal">
+  <section class="band band--grey">
     <div class="wrap">
       <div class="rule"></div>
       <h2 class="display">Franchisekonditionen &amp; Kosten</h2>
@@ -232,12 +255,23 @@ const regionen = [
   </section>
 
   <!-- VERDIENSTMÖGLICHKEITEN -->
-  <section class="band reveal" id="verdienst">
+  <section class="band" id="verdienst">
     <div class="wrap">
       <div class="rule"></div>
       <p class="eyebrow">Als Franchise-Partner</p>
       <h2 class="display">Verdienstmöglichkeiten</h2>
       <p class="lead">Ein Rechenbeispiel für ein eingeschwungenes Jahr – konservativ gerechnet, auf Basis von rund 4 betreuten Kunden und 10 Analysen pro Monat.</p>
+
+      <div class="ertrag" data-zeichnen>
+        <Anteilsbalken
+          titel="Von 516.960 € Nettojahresumsatz"
+          prozent={39.5}
+          links="203.971 €"
+          linksText="Betriebsergebnis vor Steuer"
+          rechts="312.989 €"
+          rechtsText="Gesamtkosten"
+        />
+      </div>
 
       <div class="verdienst-grid">
         <div class="verdienst">
@@ -267,63 +301,73 @@ const regionen = [
   </section>
 
   <!-- PRAXISBEISPIELE AUS PARTNERSICHT -->
-  <section class="band band--grey reveal" id="partner-praxis">
+  <section class="band band--grey" id="partner-praxis">
     <div class="wrap">
       <div class="rule"></div>
-      <p class="eyebrow">Praxisbeispiele</p>
       <h2 class="display">Das kannst du verdienen</h2>
       <p class="lead">Zwei typische Fälle – und was als Partner für dich dabei herausspringt.
-        Angegeben ist dein <strong>Umsatz</strong> je Geschäft (die Provision; die 290&nbsp;€
-        Analysegebühr sind enthalten). Steuern und Abgaben trägst du als selbstständiger Partner selbst.</p>
+        Angegeben ist dein <strong>Umsatz</strong> je Geschäft.</p>
 
-      <div class="praxis-grid">
+      <div class="faelle">
 
-        <!-- Karte 1: Einmalgeschäft -->
-        <article class="praxis-card">
-          <div class="praxis-img"><HintergrundBild eintrag="praxis-firmenwagen" class="praxis-bild--wagen" /></div>
-          <div class="praxis-body">
-            <h3>Firmenwagen <span>(Einmalgeschäft)</span></h3>
-            <p class="praxis-desc">Ein Kunde reicht sein 80.000-€-Angebot vom Autohaus ein. Du prüfst
-              vorab und holst über die Rahmenkonditionen des Verbands ein besseres Angebot – ein
-              klassisches Einmalgeschäft.</p>
-            <details class="praxis-calc">
-              <summary>So rechnet sich das</summary>
-              <dl class="praxis-steps">
-                <div><dt>Angebot des Kunden</dt><dd>80.000 €</dd></div>
-                <div><dt>Ermittelte Ersparnis ≈ 20 %</dt><dd>16.000 €</dd></div>
-                <div><dt>Deine Provision: 30 % der Ersparnis</dt><dd>4.800 €</dd></div>
-                <div><dt>darin enthalten: Analysegebühr</dt><dd>290 €</dd></div>
-              </dl>
-              <p class="praxis-result">Du verdienst <strong>4.800&nbsp;€</strong><span>einmalig</span></p>
-            </details>
+        <PraxisFall
+          bild="praxis-firmenwagen"
+          bildKlasse="praxis-bild--wagen"
+          titel="Firmenwagen"
+          art="Einmalgeschäft"
+          schritte={[
+            ['Angebot des Kunden', '80.000 €'],
+            ['Ermittelte Ersparnis ≈ 20 %', '16.000 €'],
+            ['Deine Provision: 30 % der Ersparnis', '4.800 €'],
+            ['darin enthalten: Analysegebühr', '290 €'],
+          ]}
+        >
+          <Fragment slot="beschreibung">Ein Kunde reicht sein 80.000-€-Angebot vom Autohaus ein. Du prüfst
+            vorab und holst über die Rahmenkonditionen des Verbands ein besseres Angebot – ein
+            klassisches Einmalgeschäft.</Fragment>
+
+          <div class="vergleich">
+            <p><span class="vergleich-lbl">Angebot vom Autohaus</span><s class="alt num">80.000&nbsp;€</s></p>
+            <p><span class="vergleich-lbl">Mit Rahmenkonditionen</span><strong class="neu num">≈&nbsp;64.000&nbsp;€</strong></p>
           </div>
-        </article>
 
-        <!-- Karte 2: wiederkehrend -->
-        <article class="praxis-card">
-          <div class="praxis-img"><HintergrundBild eintrag="praxis-bewehrungsstahl" /></div>
-          <div class="praxis-body">
-            <h3>Bewehrungsstahl <span>(laufender Einkauf)</span></h3>
-            <p class="praxis-desc">Ein Baubetrieb lässt seine jährlichen Stahl-Einkaufskonditionen
-              prüfen. Du holst bessere Konditionen – und verdienst Jahr für Jahr mit, solange der
-              Kunde bleibt.</p>
-            <details class="praxis-calc">
-              <summary>So rechnet sich das</summary>
-              <dl class="praxis-steps">
-                <div><dt>Jährlicher Einkauf</dt><dd>≈ 120.000 €</dd></div>
-                <div><dt>Ermittelte Ersparnis ≈ 10 %</dt><dd>12.000 € / Jahr</dd></div>
-                <div><dt>Jahr 1: 30 % der Ersparnis</dt><dd>3.600 €</dd></div>
-                <div><dt>Ab Jahr 2: 10 % der Ersparnis</dt><dd>1.200 € / Jahr</dd></div>
-              </dl>
-              <p class="praxis-result">Du verdienst <strong>3.600&nbsp;€</strong> im 1.&nbsp;Jahr,
-                danach <strong>1.200&nbsp;€ / Jahr</strong></p>
-            </details>
-          </div>
-        </article>
+          <Anteilsbalken
+            titel="Von 16.000 € Ersparnis"
+            prozent={30}
+            links="4.800 €"
+            linksText="verdienst du, einmalig"
+            rechts="11.200 €"
+            rechtsText="behält dein Kunde"
+          />
+        </PraxisFall>
+
+        <PraxisFall
+          bild="praxis-bewehrungsstahl"
+          titel="Bewehrungsstahl"
+          art="Laufender Einkauf"
+          schritte={[
+            ['Jährlicher Einkauf', '≈ 120.000 €'],
+            ['Ermittelte Ersparnis ≈ 10 %', '12.000 € / Jahr'],
+            ['Jahr 1: 30 % der Ersparnis', '3.600 €'],
+            ['Ab Jahr 2: 10 % der Ersparnis', '1.200 € / Jahr'],
+          ]}
+        >
+          <Fragment slot="beschreibung">Ein Baubetrieb lässt seine jährlichen Stahl-Einkaufskonditionen
+            prüfen. Du holst bessere Konditionen – und verdienst Jahr für Jahr mit, solange der
+            Kunde bleibt.</Fragment>
+
+          <p class="jahre-titel">Das verdienst du an diesem einen Kunden</p>
+          <ol class="jahre">
+            <li style="--h:1"><strong class="num">3.600&nbsp;€</strong><i aria-hidden="true"></i><span>1. Jahr</span></li>
+            <li style="--h:.333"><strong class="num">1.200&nbsp;€</strong><i aria-hidden="true"></i><span>2. Jahr</span></li>
+            <li style="--h:.333"><strong class="num">1.200&nbsp;€</strong><i aria-hidden="true"></i><span>3. Jahr</span></li>
+            <li class="jahre-weiter" style="--h:.333"><strong class="num">1.200&nbsp;€</strong><i aria-hidden="true"></i><span>jedes weitere</span></li>
+          </ol>
+        </PraxisFall>
 
       </div>
 
-      <p class="praxis-note">Die genannten Beträge sind dein <strong>Umsatz</strong> (die Provision)
+      <p class="fall-hinweis">Die genannten Beträge sind dein <strong>Umsatz</strong> (die Provision)
         je Geschäft; die 290&nbsp;€ Analysegebühr sind darin enthalten. Für Steuern und Abgaben bist du
         als selbstständiger Partner selbst verantwortlich. Die laufenden Kosten (Vertrieb, Franchise,
         Overhead, Marketing) und das Jahresergebnis findest du in der Erfolgsrechnung weiter oben.

@@ -1,0 +1,22 @@
+---
+/** Teilt eine Ersparnis sichtbar auf: grüner Teil links, Rest rechts. Beträge stehen immer als Text darunter. */
+interface Props {
+  titel: string;
+  /** Breite des grünen Anteils in Prozent. */
+  prozent: number;
+  links: string;
+  linksText: string;
+  rechts: string;
+  rechtsText: string;
+}
+
+const { titel, prozent, links, linksText, rechts, rechtsText } = Astro.props;
+---
+<div class="anteil">
+  <p class="anteil-titel">{titel}</p>
+  <div class="anteil-balken" style={`--teil:${prozent}%`} aria-hidden="true"><span></span><span></span></div>
+  <div class="anteil-werte">
+    <p><strong class="num">{links}</strong><span>{linksText}</span></p>
+    <p><strong class="num">{rechts}</strong><span>{rechtsText}</span></p>
+  </div>
+</div>

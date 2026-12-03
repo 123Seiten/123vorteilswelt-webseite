@@ -1,8 +1,12 @@
 ---
+import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
+
 interface Item {
   value: string;
   label: string;
   hint?: string;
+  icon?: IconName;
 }
 
 interface Props {
@@ -70,7 +74,7 @@ const cntId = `cnt-${id}`;
 const cntLabelId = `cntLabel-${id}`;
 const orderBtnId = `orderBtn-${id}`;
 ---
-<section class:list={['band', 'reveal', band]} id={sectionId}>
+<section class:list={['band', band]} id={sectionId}>
   <div class="wrap">
     <div class="areas-head">
       <div class="rule"></div>
@@ -83,6 +87,7 @@ const orderBtnId = `orderBtn-${id}`;
     <div class:list={['tiles', tilesModifier]} id={tilesId}>
       {items.map((item) => (
         <button class="tile" type="button" aria-pressed="false" data-area={item.label}>
+          {item.icon && <Icon name={item.icon} class="tile-icon" />}
           {item.label}
           {item.hint && <small>{item.hint}</small>}
           <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -185,6 +190,25 @@ const orderBtnId = `orderBtn-${id}`;
       }
     }
 
+    // Handy: Die fixierte Leiste unten übernimmt die Auswahl, damit der nächste Schritt immer erreichbar ist.
+    function leiste() {
+      var bar = document.querySelector('.sticky');
+      var link = bar && bar.querySelector('a');
+      if (!link) return;
+      if (!link.dataset.text) {
+        link.dataset.text = link.textContent;
+        link.dataset.ziel = link.getAttribute('href');
+      }
+      if (selected.length) {
+        link.textContent = orderBtn.textContent;
+        link.setAttribute('href', '#' + targetSectionId);
+        bar.classList.add('is-visible');
+      } else {
+        link.textContent = link.dataset.text;
+        link.setAttribute('href', link.dataset.ziel);
+      }
+    }
+
     tiles.forEach(function (t) {
       t.addEventListener('click', function () {
         var val = decode(t.getAttribute('data-area'));
@@ -198,6 +222,7 @@ const orderBtnId = `orderBtn-${id}`;
           selected.push(val);
         }
         render();
+        leiste();
       });
     });
 

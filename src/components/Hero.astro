@@ -5,8 +5,8 @@ import EinsparRechner from './EinsparRechner.astro';
 <section class="hero" id="top">
   <HintergrundBild eintrag="hero-bg" class="hero-bg-layer" loading="eager" />
   <div class="hero-bg-overlay" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div>
+  <div class="wrap hero-grid hero-grid--blatt">
+    <div class="hero-text">
       <p class="eyebrow">Einkaufsvorteile für Klein- und Mittelbetriebe</p>
       <h1 class="display">Wir sind Ihre neue <em>Einkaufs&shy;abteilung</em></h1>
       <p class="hero-sub">Umsatz muss man sich hart erarbeiten. Ersparnisse sind sofortige Gewinne. Wir verhandeln Ihren betrieblichen Einkauf für Sie neu, auf Erfolgsbasis, mit der Marktmacht eines Großkunden.</p>
@@ -21,19 +21,19 @@ import EinsparRechner from './EinsparRechner.astro';
       </div>
     </div>
 
-    <div class="sheet" aria-label="Beispielhafte Kostenaufstellung">
+    <div class="sheet" aria-label="Beispielhafte Kostenaufstellung" data-zeichnen>
       <div class="sheet-head">
         <strong>Ihr Einsparpotenzial</strong>
         <span>Beispiel</span>
       </div>
-      <div class="row"><span class="k">Strom &amp; Gas</span><span class="dots"></span><span class="v num">37.500 €</span><span class="v2 num">30.750 €</span></div>
-      <div class="row"><span class="k">Versicherungen</span><span class="dots"></span><span class="v num">27.500 €</span><span class="v2 num">23.400 €</span></div>
-      <div class="row"><span class="k">Fuhrpark</span><span class="dots"></span><span class="v num">66.500 €</span><span class="v2 num">59.200 €</span></div>
-      <div class="row"><span class="k">Telekommunikation</span><span class="dots"></span><span class="v num">9.500 €</span><span class="v2 num">7.100 €</span></div>
-      <div class="row"><span class="k">Material</span><span class="dots"></span><span class="v num">139.000 €</span><span class="v2 num">125.100 €</span></div>
+      <div class="row" style="--i:0"><span class="k">Strom &amp; Gas</span><span class="dots"></span><s class="v num alt">37.500 €</s><span class="v2 num neu">30.750 €</span></div>
+      <div class="row" style="--i:1"><span class="k">Versicherungen</span><span class="dots"></span><s class="v num alt">27.500 €</s><span class="v2 num neu">23.400 €</span></div>
+      <div class="row" style="--i:2"><span class="k">Fuhrpark</span><span class="dots"></span><s class="v num alt">66.500 €</s><span class="v2 num neu">59.200 €</span></div>
+      <div class="row" style="--i:3"><span class="k">Telekommunikation</span><span class="dots"></span><s class="v num alt">9.500 €</s><span class="v2 num neu">7.100 €</span></div>
+      <div class="row" style="--i:4"><span class="k">Material</span><span class="dots"></span><s class="v num alt">139.000 €</s><span class="v2 num neu">125.100 €</span></div>
       <div class="sheet-total">
         <span>Ersparnis pro Jahr</span>
-        <strong class="num">34.450 €</strong>
+        <strong class="num" data-zaehlen="34450">34.450 €</strong>
         <svg class="sheet-arrow" viewBox="0 0 140 180" fill="none" aria-hidden="true">
           <path d="M66 20 C 104 8, 130 48, 106 84 C 92 66, 70 80, 76 100 C 82 120, 108 116, 104 92 C 100 118, 92 132, 70 148"
                 stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="5 5" fill="none"/>

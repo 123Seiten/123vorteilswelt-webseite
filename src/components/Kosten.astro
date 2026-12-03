@@ -1,28 +1,68 @@
 ---
+import Anteilsbalken from './Anteilsbalken.astro';
 ---
-<section class="band band--brand reveal" id="kosten">
+<section class="band band--brand" id="kosten">
   <div class="wrap">
-    <p class="eyebrow on-dark" style="color:rgba(255,255,255,.8)">Was es Sie kostet</p>
+    <p class="eyebrow on-dark">Was es Sie kostet</p>
     <h2 class="price-claim">290&nbsp;€&nbsp;– bei Erfolg angerechnet.<br>Umsetzung inklusive.</h2>
-    <p style="max-width:62ch;font-size:1.1rem;color:rgba(255,255,255,.92)">Anfrage und Vorabprüfung sind kostenlos. Die professionelle Analyse Ihrer gesamten Einkaufsstruktur kostet 290&nbsp;€*) – fällig erst, wenn Sie uns nach dem Erstgespräch beauftragen. Erzielen wir eine Ersparnis, wird diese Gebühr voll auf Ihren Anteil angerechnet; ergibt sich kein besserer Preis, bleibt sie als Aufwandsgebühr. Bei Erfolg beträgt unser Anteil 30 Prozent der Jahresersparnis im ersten Jahr, bei wiederkehrenden Kosten ab dem zweiten Jahr nur noch 10 Prozent – auf die weiterhin bestehende oder neu verhandelte Ersparnis. Die Umsetzung ist als Full-Service inklusive – der Rest bleibt bei Ihnen, Jahr für Jahr.</p>
 
-    <div class="calc">
-      <div>
-        <p class="lbl">Ihre Jahresersparnis</p>
-        <p class="val num">34.450 €</p>
-        <p class="hint">von uns verhandelt</p>
+    <div class="kosten-grid">
+      <div class="preisblatt">
+        <ol>
+          <li>
+            <p class="preis num">0&nbsp;€</p>
+            <div>
+              <h3>Anfrage und Vorabprüfung</h3>
+              <p>Sie reichen Anfrage und Unterlagen ein. Beides ist kostenlos.</p>
+            </div>
+          </li>
+          <li>
+            <p class="preis num">290&nbsp;€<sup>*)</sup></p>
+            <div>
+              <h3>Analyse, erst mit Ihrem Auftrag</h3>
+              <p>Die professionelle Analyse Ihrer gesamten Einkaufsstruktur – fällig erst, wenn Sie uns nach dem Erstgespräch beauftragen. Erzielen wir eine Ersparnis, wird diese Gebühr voll auf Ihren Anteil angerechnet; ergibt sich kein besserer Preis, bleibt sie als Aufwandsgebühr.</p>
+            </div>
+          </li>
+          <li>
+            <p class="preis num">30&nbsp;%</p>
+            <div>
+              <h3>Erstes Jahr, nur bei Erfolg</h3>
+              <p>Unser Anteil an der Jahresersparnis, die wir für Sie erzielen.</p>
+            </div>
+          </li>
+          <li>
+            <p class="preis num">10&nbsp;%</p>
+            <div>
+              <h3>Ab dem zweiten Jahr</h3>
+              <p>Nur noch bei wiederkehrenden Kosten – auf die weiterhin bestehende oder neu verhandelte Ersparnis.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="preisblatt-fuss">Die Umsetzung ist als Full-Service inklusive.<span class="preis-fn">*) Alle Preise netto zzgl. USt.</span></p>
       </div>
-      <div>
-        <p class="lbl">Unsere Vergütung (30 % im 1. Jahr)</p>
-        <p class="val num">10.335 €</p>
-        <p class="hint">nur bei Erfolg</p>
-      </div>
-      <div class="keep">
-        <p class="lbl">Bleibt in Ihrem Betrieb</p>
-        <p class="val num">24.115 €</p>
-        <p class="hint">schon im ersten Jahr, danach 31.005&nbsp;€</p>
+
+      <div class="rechnung" data-zeichnen>
+        <h3 class="display">Der Rest bleibt bei Ihnen, Jahr für Jahr</h3>
+        <p class="rechnung-lead">Beispiel: Wir verhandeln für Sie eine Jahresersparnis von <b class="num">34.450&nbsp;€</b>.</p>
+        <Anteilsbalken
+          titel="Im ersten Jahr"
+          prozent={70}
+          links="24.115 €"
+          linksText="bleiben in Ihrem Betrieb"
+          rechts="10.335 €"
+          rechtsText="unsere Vergütung (30 %)"
+        />
+        <Anteilsbalken
+          titel="Ab dem zweiten Jahr"
+          prozent={90}
+          links="31.005 €"
+          linksText="bleiben in Ihrem Betrieb"
+          rechts="3.445 €"
+          rechtsText="unsere Vergütung (10 %)"
+        />
+        <p class="rechnung-note">Beispielrechnung zur Veranschaulichung der Vergütung; die einmalige Analysegebühr von 290&nbsp;€ ist bei Erfolg bereits angerechnet. Ab dem zweiten Jahr gerechnet mit unveränderter Ersparnis. Ihre tatsächlichen Zahlen ermitteln wir im Rahmen der Analyse.</p>
+        <a class="btn btn--hell" href="#anfrage">Anfrage starten</a>
       </div>
     </div>
-    <p class="calc-note">Beispielrechnung zur Veranschaulichung der Vergütung im ersten Jahr; die einmalige Analysegebühr von 290 € ist bei Erfolg bereits angerechnet. Ihre tatsächlichen Zahlen ermitteln wir im Rahmen der Analyse.<span class="preis-fn">*) Alle Preise netto zzgl. USt.</span></p>
   </div>
 </section>

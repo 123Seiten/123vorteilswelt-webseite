@@ -1,26 +1,30 @@
 ---
+import Icon from './Icon.astro';
 ---
-<section class="band band--dark reveal" id="ablauf">
+<section class="band band--dark" id="ablauf">
   <div class="wrap">
     <p class="eyebrow on-dark">So funktioniert es</p>
     <h2 class="display">Drei Schritte. Ein Ergebnis:<br>niedrigere Kosten.</h2>
-    <div class="steps">
-      <div class="step">
-        <span class="step-n">1</span>
+    <ol class="weg" data-zeichnen>
+      <li>
+        <span class="weg-n" aria-hidden="true">1</span>
         <h3 class="display">Analyse</h3>
         <p>Kostenlose, unverbindliche Anfrage und Vorabprüfung. Erst wenn Sie uns beauftragen, folgt die professionelle Analyse &amp; Verhandlung für 290&nbsp;€*) – bei Erfolg voll auf Ihren Anteil angerechnet.</p>
-      </div>
-      <div class="step">
-        <span class="step-n">2</span>
+      </li>
+      <li>
+        <span class="weg-n" aria-hidden="true">2</span>
         <h3 class="display">Verhandlung</h3>
         <p>Wir bündeln die Nachfrage vieler Betriebe und verhandeln für Sie – mit dem Gewicht eines Großkunden.</p>
-      </div>
-      <div class="step">
-        <span class="step-n">3</span>
+      </li>
+      <li>
+        <span class="weg-n weg-n--ziel" aria-hidden="true">3</span>
         <h3 class="display">Ersparnis</h3>
         <p>Sie erhalten Ihre neuen Konditionen schwarz auf weiß. Im Schnitt 10 bis 15 Prozent weniger.</p>
-      </div>
+      </li>
+    </ol>
+    <div class="jaehrlich">
+      <Icon name="kreislauf" />
+      <p><b>Und jedes Jahr aufs Neue.</b> Wir prüfen jährlich nach und verhandeln nach, damit Ihre Konditionen nie veralten.<span class="preis-fn">*) Alle Preise netto zzgl. USt.</span></p>
     </div>
-    <p class="steps-note"><b>Und jedes Jahr aufs Neue.</b> Wir prüfen jährlich nach und verhandeln nach, damit Ihre Konditionen nie veralten.<span class="preis-fn">*) Alle Preise netto zzgl. USt.</span></p>
   </div>
 </section>

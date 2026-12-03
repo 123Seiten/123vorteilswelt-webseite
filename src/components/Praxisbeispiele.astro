@@ -1,64 +1,91 @@
 ---
-import HintergrundBild from './HintergrundBild.astro';
+import PraxisFall from './PraxisFall.astro';
+import Anteilsbalken from './Anteilsbalken.astro';
 ---
-<section class="band band--grey reveal" id="praxis">
+<section class="band band--grey" id="praxis">
   <div class="wrap">
     <div class="rule"></div>
     <h2 class="display">Beispiele aus der Praxis</h2>
     <p class="lead">Anfrage und Vorabprüfung sind kostenlos. Die Gebühr von 290&nbsp;€ fällt erst an,
       wenn Sie uns mit der Verhandlung beauftragen – und wird bei Erfolg voll auf Ihren Anteil angerechnet.</p>
 
-    <div class="praxis-grid">
+    <div class="faelle">
 
-      <!-- Karte 1: Einmalanschaffung -->
-      <article class="praxis-card">
-        <div class="praxis-img"><HintergrundBild eintrag="praxis-firmenwagen" class="praxis-bild--wagen" /></div>
-        <div class="praxis-body">
-          <h3>Firmenwagen <span>(Einmalanschaffung)</span></h3>
-          <p class="praxis-desc">Ein Vertriebsmitarbeiter braucht ein neues Firmenauto; das Autohaus
-            nennt 80.000&nbsp;€. Statt allein zu verhandeln, reichen Sie das Angebot bei uns ein – wir holen
-            über die Rahmenkonditionen des Verbands (Einkauf als Großkunde) ein besseres Angebot.</p>
-          <details class="praxis-calc">
-            <summary>So rechnet sich das</summary>
-            <dl class="praxis-steps">
-              <div><dt>Angebot vom Autohaus</dt><dd>80.000 €</dd></div>
-              <div><dt>Angebot kostenlos einreichen (inkl. Upload)</dt><dd>0 €</dd></div>
-              <div><dt>Vorabprüfung: Einsparpotenzial ≈ 20 %</dt><dd>16.000 €</dd></div>
-              <div><dt>Beauftragung (wird angerechnet)</dt><dd>290 €</dd></div>
-              <div><dt>Ihr Anteil: 30 % der Ersparnis</dt><dd>4.800 €</dd></div>
-            </dl>
-            <p class="praxis-result">Sie behalten <strong>11.200&nbsp;€</strong><span>einmalig</span></p>
-          </details>
-        </div>
-      </article>
+      <PraxisFall
+        bild="praxis-firmenwagen"
+        bildKlasse="praxis-bild--wagen"
+        titel="Firmenwagen"
+        art="Einmalanschaffung"
+        schritte={[
+          ['Angebot vom Autohaus', '80.000 €'],
+          ['Angebot kostenlos einreichen (inkl. Upload)', '0 €'],
+          ['Vorabprüfung: Einsparpotenzial ≈ 20 %', '16.000 €'],
+          ['Beauftragung (wird angerechnet)', '290 €'],
+          ['Ihr Anteil: 30 % der Ersparnis', '4.800 €'],
+        ]}
+      >
+        <Fragment slot="beschreibung">Ein Vertriebsmitarbeiter braucht ein neues Firmenauto; das Autohaus
+          nennt 80.000&nbsp;€. Statt allein zu verhandeln, reichen Sie das Angebot bei uns ein – wir holen
+          über die Rahmenkonditionen des Verbands (Einkauf als Großkunde) ein besseres Angebot.</Fragment>
 
-      <!-- Karte 2: laufender Einkauf -->
-      <article class="praxis-card">
-        <div class="praxis-img"><HintergrundBild eintrag="praxis-bewehrungsstahl" /></div>
-        <div class="praxis-body">
-          <h3>Bewehrungsstahl <span>(laufender Einkauf)</span></h3>
-          <p class="praxis-desc">Ein mittelständischer Baubetrieb kauft seit Jahren Bewehrungsstahl zu
-            unveränderten Konditionen. Sie reichen Ihre bestehenden Einkaufskonditionen ein – wir prüfen,
-            was über unsere Rahmenverträge möglich ist, Jahr für Jahr.</p>
-          <details class="praxis-calc">
-            <summary>So rechnet sich das</summary>
-            <dl class="praxis-steps">
-              <div><dt>Jährlicher Einkauf</dt><dd>≈ 120.000 €</dd></div>
-              <div><dt>Konditionen kostenlos einreichen (inkl. Upload)</dt><dd>0 €</dd></div>
-              <div><dt>Vorabprüfung: Einsparpotenzial ≈ 10 %</dt><dd>12.000 € / Jahr</dd></div>
-              <div><dt>Beauftragung (wird angerechnet)</dt><dd>290 €</dd></div>
-              <div><dt>Jahr 1: 30 % der Ersparnis</dt><dd>3.600 €</dd></div>
-              <div><dt>Ab Jahr 2: nur 10 % der Ersparnis</dt><dd>1.200 € / Jahr</dd></div>
-            </dl>
-            <p class="praxis-result">Sie behalten <strong>8.400&nbsp;€</strong> im 1.&nbsp;Jahr,
-              danach <strong>10.800&nbsp;€ / Jahr</strong></p>
-          </details>
+        <div class="vergleich">
+          <p><span class="vergleich-lbl">Angebot vom Autohaus</span><s class="alt num">80.000&nbsp;€</s></p>
+          <p><span class="vergleich-lbl">Mit Rahmenkonditionen</span><strong class="neu num">≈&nbsp;64.000&nbsp;€</strong></p>
         </div>
-      </article>
+
+        <Anteilsbalken
+          titel="Von 16.000 € Ersparnis"
+          prozent={70}
+          links="11.200 €"
+          linksText="behalten Sie, einmalig"
+          rechts="4.800 €"
+          rechtsText="unser Anteil (30 %)"
+        />
+      </PraxisFall>
+
+      <PraxisFall
+        bild="praxis-bewehrungsstahl"
+        titel="Bewehrungsstahl"
+        art="Laufender Einkauf"
+        schritte={[
+          ['Jährlicher Einkauf', '≈ 120.000 €'],
+          ['Konditionen kostenlos einreichen (inkl. Upload)', '0 €'],
+          ['Vorabprüfung: Einsparpotenzial ≈ 10 %', '12.000 € / Jahr'],
+          ['Beauftragung (wird angerechnet)', '290 €'],
+          ['Jahr 1: 30 % der Ersparnis', '3.600 €'],
+          ['Ab Jahr 2: nur 10 % der Ersparnis', '1.200 € / Jahr'],
+        ]}
+      >
+        <Fragment slot="beschreibung">Ein mittelständischer Baubetrieb kauft seit Jahren Bewehrungsstahl zu
+          unveränderten Konditionen. Sie reichen Ihre bestehenden Einkaufskonditionen ein – wir prüfen,
+          was über unsere Rahmenverträge möglich ist, Jahr für Jahr.</Fragment>
+
+        <div class="vergleich">
+          <p><span class="vergleich-lbl">Einkauf pro Jahr bisher</span><s class="alt num">≈&nbsp;120.000&nbsp;€</s></p>
+          <p><span class="vergleich-lbl">Mit Rahmenkonditionen</span><strong class="neu num">≈&nbsp;108.000&nbsp;€</strong></p>
+        </div>
+
+        <Anteilsbalken
+          titel="1. Jahr: von 12.000 € Ersparnis"
+          prozent={70}
+          links="8.400 €"
+          linksText="behalten Sie"
+          rechts="3.600 €"
+          rechtsText="unser Anteil (30 %)"
+        />
+        <Anteilsbalken
+          titel="Ab dem 2. Jahr: jedes Jahr"
+          prozent={90}
+          links="10.800 €"
+          linksText="behalten Sie"
+          rechts="1.200 €"
+          rechtsText="unser Anteil (10 %)"
+        />
+      </PraxisFall>
 
     </div>
 
-    <p class="praxis-note">Beispielrechnungen mit gerundeten Werten; die tatsächliche Ersparnis
+    <p class="fall-hinweis">Beispielrechnungen mit gerundeten Werten; die tatsächliche Ersparnis
       hängt vom Angebot und unseren Rahmenkonditionen ab. Bei laufenden Kosten fallen ab dem zweiten
       Jahr 10&nbsp;% an – auf die weiterhin bestehende Ersparnis oder, wenn neu verhandelt wurde, auf die neue.</p>
   </div>

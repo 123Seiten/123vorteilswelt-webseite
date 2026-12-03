@@ -2,18 +2,18 @@
 import TileSelect from './TileSelect.astro';
 
 const items = [
-  { value: 'Strom & Gas', label: 'Strom & Gas', hint: 'Tarife, Netz, Anbieterwechsel' },
-  { value: 'Versicherungen', label: 'Versicherungen', hint: 'Betrieb, Haftpflicht, KFZ' },
-  { value: 'Fuhrpark & Leasing', label: 'Fuhrpark & Leasing', hint: 'Fahrzeugflotte, Treibstoffe, Wartung' },
-  { value: 'Weiterbildung', label: 'Weiterbildung', hint: 'Seminare, Fortbildungen, Kurse' },
-  { value: 'Material & Rohstoffe', label: 'Material & Rohstoffe', hint: 'Einkaufskonditionen, Staffelpreise' },
-  { value: 'Maschinen', label: 'Maschinen', hint: 'Beschaffung, Wartung, Leasing' },
-  { value: 'Büroausstattung', label: 'Büroausstattung', hint: 'Möbel, IT, Verbrauchsmaterial' },
-  { value: 'Telekommunikation', label: 'Telekommunikation', hint: 'Mobilfunk, Internet, Telefonie' },
-  { value: 'Werbung & Marketing', label: 'Werbung & Marketing', hint: 'Agenturen, Druck, Online' },
-  { value: 'Steuerberatung', label: 'Steuerberatung', hint: 'Honorare, Leistungsumfang' },
-  { value: 'Bankgebühren', label: 'Bankgebühren', hint: 'Konten, Zahlungsverkehr, Terminals' },
-  { value: 'Entsorgung', label: 'Entsorgung', hint: 'Abfall, Recycling, Container' },
+  { value: 'Strom & Gas', label: 'Strom & Gas', icon: 'blitz' as const, hint: 'Tarife, Netz, Anbieterwechsel' },
+  { value: 'Versicherungen', label: 'Versicherungen', icon: 'schild' as const, hint: 'Betrieb, Haftpflicht, KFZ' },
+  { value: 'Fuhrpark & Leasing', label: 'Fuhrpark & Leasing', icon: 'lkw' as const, hint: 'Fahrzeugflotte, Treibstoffe, Wartung' },
+  { value: 'Weiterbildung', label: 'Weiterbildung', icon: 'hut' as const, hint: 'Seminare, Fortbildungen, Kurse' },
+  { value: 'Material & Rohstoffe', label: 'Material & Rohstoffe', icon: 'paket' as const, hint: 'Einkaufskonditionen, Staffelpreise' },
+  { value: 'Maschinen', label: 'Maschinen', icon: 'zahnrad' as const, hint: 'Beschaffung, Wartung, Leasing' },
+  { value: 'Büroausstattung', label: 'Büroausstattung', icon: 'monitor' as const, hint: 'Möbel, IT, Verbrauchsmaterial' },
+  { value: 'Telekommunikation', label: 'Telekommunikation', icon: 'telefon' as const, hint: 'Mobilfunk, Internet, Telefonie' },
+  { value: 'Werbung & Marketing', label: 'Werbung & Marketing', icon: 'megafon' as const, hint: 'Agenturen, Druck, Online' },
+  { value: 'Steuerberatung', label: 'Steuerberatung', icon: 'rechner' as const, hint: 'Honorare, Leistungsumfang' },
+  { value: 'Bankgebühren', label: 'Bankgebühren', icon: 'karte' as const, hint: 'Konten, Zahlungsverkehr, Terminals' },
+  { value: 'Entsorgung', label: 'Entsorgung', icon: 'recycle' as const, hint: 'Abfall, Recycling, Container' },
 ];
 ---
 <TileSelect

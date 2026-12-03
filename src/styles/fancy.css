@@ -1,0 +1,225 @@
+/* =========================================================================
+   Gestaltungsvorschlag „Rotstift“: Der alte Preis wird durchgestrichen,
+   der neue steht groß daneben, Anteile sind als Balken sichtbar.
+   Farben und Schriften unverändert aus global.css.
+   ========================================================================= */
+
+/* ---------- Header: nur Logo und Menü bleiben stehen ---------- */
+.bar{padding-block:14px}
+@media(max-width:919px){.bar{padding-block:11px;min-height:0}}
+@media(max-width:599px){
+  .subheader-claim{flex-direction:column;gap:0;padding:6px 0;font-size:.75rem}
+  .subheader-claim li+li::before{content:none}
+}
+
+/* ---------- Das Motiv: Strich durch den alten Preis ---------- */
+.alt,.row .v.alt{position:relative;text-decoration:none}
+.alt::after{
+  content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;border-radius:2px;
+  background:var(--brand);transform:rotate(-4deg);transform-origin:left center;
+}
+html.anim [data-zeichnen] .alt::after{transform:rotate(-4deg) scaleX(0);transition:transform .4s ease-out calc(var(--i,0) * .15s + .15s)}
+html.anim [data-zeichnen].gezeichnet .alt::after{transform:rotate(-4deg) scaleX(1)}
+html.anim [data-zeichnen] .neu{opacity:0;transition:opacity .35s ease-out calc(var(--i,0) * .15s + .45s)}
+html.anim [data-zeichnen].gezeichnet .neu{opacity:1}
+
+/* ---------- Anteilsbalken ---------- */
+.anteil{margin-top:24px}
+.anteil-titel{font-size:.9rem;font-weight:600;margin-bottom:9px}
+.anteil-balken{display:flex;gap:3px;height:16px}
+.anteil-balken span:first-child{flex:0 0 var(--teil);background:var(--brand)}
+.anteil-balken span:last-child{flex:1;background:var(--grey-300)}
+.anteil-werte{display:flex;justify-content:space-between;gap:16px;margin-top:10px}
+.anteil-werte p:last-child{text-align:right}
+.anteil-werte strong{display:block;font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:1.9rem;line-height:1}
+.anteil-werte p:first-child strong{color:var(--brand)}
+.anteil-werte span{display:block;font-size:.8rem;line-height:1.35;color:var(--grey-500);margin-top:4px}
+html.anim [data-zeichnen] .anteil-balken{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1) .4s}
+html.anim [data-zeichnen].gezeichnet .anteil-balken{clip-path:inset(0 0 0 0)}
+
+/* ---------- Mobil-Hero: Kostenblatt rückt nach oben ---------- */
+@media(max-width:899px){
+  .hero{padding-top:30px}
+  .hero .hero-grid--blatt{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-grid--blatt>.hero-text{display:contents}
+  .hero-grid--blatt .sheet{order:1;margin-top:28px}
+  .hero-grid--blatt .hero-facts{order:2}
+}
+@media(max-width:560px){.hero-cta .btn{width:100%}}
+
+/* ---------- Problem ---------- */
+.problem{display:grid;gap:28px}
+.problem h2{margin:0}
+.sorgen{list-style:none}
+.sorgen li{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--grey-300)}
+.sorgen li:last-child{border-bottom:1px solid var(--grey-300)}
+.sorgen .icon{width:48px;height:48px;flex:0 0 auto;padding:11px;border-radius:50%;background:var(--white);color:var(--brand)}
+.sorgen h3{font-size:1.08rem;line-height:1.35;margin-bottom:3px}
+.sorgen p{font-size:.97rem;color:var(--grey-700)}
+.bridge{font-family:'Big Shoulders Display','Inter',sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.02}
+.bridge em{display:block;font-style:normal;color:var(--brand)}
+@media(min-width:900px){
+  .problem h2.display{font-size:min(clamp(1.9rem,3.1vw,2.6rem),4.4vw)}
+  .problem{grid-template-columns:minmax(0,5.5fr) minmax(0,6.5fr);grid-template-rows:auto 1fr;column-gap:64px;row-gap:36px}
+  .problem-kopf{grid-column:1;grid-row:1}
+  .problem .bridge{grid-column:1;grid-row:2;align-self:end}
+  .sorgen{grid-column:2;grid-row:1 / span 2}
+}
+
+/* ---------- Ablauf: ein Weg mit drei Stationen ---------- */
+.weg{list-style:none;display:grid;margin-top:44px}
+.weg li{position:relative;padding:0 0 34px 76px}
+.weg li:last-child{padding-bottom:12px}
+.weg-n{
+  position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;border:2px solid var(--brand);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:1.8rem;line-height:1;color:var(--white);
+}
+.weg-n--ziel{background:var(--brand)}
+.weg li:not(:last-child)::before{content:"";position:absolute;left:26px;top:54px;bottom:0;width:2px;background:var(--brand);transform-origin:top left}
+.weg h3{color:var(--white);margin-bottom:8px;padding-top:12px}
+.weg p{color:#b9bec3;font-size:.97rem;max-width:44ch}
+html.anim [data-zeichnen].weg li::before{transform:scale(1,0);transition:transform .55s ease-in-out .2s}
+html.anim [data-zeichnen].weg li:nth-child(2)::before{transition-delay:.75s}
+html.anim [data-zeichnen].gezeichnet.weg li::before{transform:scale(1,1)}
+@media(min-width:820px){
+  .weg{grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:52px}
+  .weg li,.weg li:last-child{padding:76px 0 0}
+  .weg li:not(:last-child)::before{left:54px;right:-40px;top:26px;bottom:auto;width:auto;height:2px}
+  .weg h3{padding-top:0}
+  html.anim [data-zeichnen].weg li::before{transform:scale(0,1)}
+}
+.jaehrlich{display:flex;gap:18px;align-items:flex-start;margin-top:38px;padding:22px 24px;border:1px solid #33383c;border-radius:10px;max-width:760px}
+.jaehrlich .icon{width:34px;height:34px;flex:0 0 auto;color:var(--savings-on-dark);margin-top:2px}
+.jaehrlich p{color:#d3d7da}
+.jaehrlich b{color:var(--white)}
+
+/* ---------- Praxisfälle ---------- */
+#praxis .lead,#partner-praxis .lead{max-width:none}
+.faelle{display:flex;flex-direction:column;gap:clamp(44px,7vw,96px);margin-top:clamp(36px,5vw,60px)}
+.fall{display:grid;background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 34px 70px -48px rgba(0,0,0,.5)}
+.fall-bild{position:relative;aspect-ratio:16/10;line-height:0;background:var(--grey-150)}
+.fall-bild .bild-wrap{position:absolute;inset:0}
+.fall-bild .bild-wrap img{width:100%;height:100%;object-fit:cover}
+.fall-bild .praxis-bild--wagen img{object-position:42% 28%}
+.fall-text{padding:24px 20px 10px;min-width:0}
+.fall h3.display{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.fall-art{font-size:.9rem;color:var(--grey-500);margin-top:6px}
+.fall-desc{margin-top:14px;font-size:.97rem;color:var(--grey-700);max-width:62ch}
+.vergleich{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px 20px;margin-top:24px;padding:18px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--grey-300)}
+.vergleich-lbl{display:block;font-size:.8rem;line-height:1.35;color:var(--grey-500);margin-bottom:8px}
+.vergleich .alt,.vergleich .neu{display:inline-block;font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:clamp(1.75rem,4.4vw,2.8rem);line-height:1;white-space:nowrap}
+.vergleich .alt{color:var(--grey-500)}
+.vergleich .alt::after{height:4px}
+.vergleich .neu{color:var(--brand)}
+.fall-rechnung{margin-top:22px;border-bottom:0;border-top:1px solid var(--grey-150)}
+.fall-rechnung summary{padding:16px 40px 14px 0;font-size:.96rem;color:var(--brand-dark)}
+.fall-rechnung dl{padding-bottom:14px}
+.fall-rechnung dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px dotted var(--grey-300);font-size:.9rem}
+.fall-rechnung dt{color:var(--grey-700)}
+.fall-rechnung dd{font-weight:600;white-space:nowrap}
+.fall-hinweis{margin-top:28px;max-width:82ch;font-size:.8rem;line-height:1.55;color:var(--grey-500)}
+@media(min-width:880px){
+  .fall{grid-template-columns:5fr 7fr}
+  .fall:nth-child(even){grid-template-columns:7fr 5fr}
+  .fall:nth-child(even) .fall-bild{order:2}
+  .fall-bild{aspect-ratio:auto;min-height:460px}
+  .fall-text{padding:44px 48px 22px}
+}
+
+/* Partnersicht: wiederkehrende Erträge Jahr für Jahr */
+.jahre-titel{font-size:.9rem;font-weight:600;margin-top:22px}
+.jahre{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.jahre li{display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.jahre strong{font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:clamp(1.15rem,4.6vw,1.6rem);line-height:1;color:var(--brand);margin-bottom:6px}
+.jahre i{display:block;height:calc(var(--h) * 96px);background:var(--brand);transform-origin:bottom}
+.jahre .jahre-weiter i{background:repeating-linear-gradient(135deg,var(--brand) 0 3px,var(--brand-tint) 3px 8px)}
+.jahre span{font-size:.76rem;line-height:1.3;color:var(--grey-500);padding-top:8px;border-top:2px solid var(--ink)}
+html.anim [data-zeichnen] .jahre i{transform:scaleY(0);transition:transform .5s ease-out .35s}
+html.anim [data-zeichnen] .jahre li:nth-child(2) i{transition-delay:.55s}
+html.anim [data-zeichnen] .jahre li:nth-child(3) i{transition-delay:.75s}
+html.anim [data-zeichnen] .jahre li:nth-child(4) i{transition-delay:.95s}
+html.anim [data-zeichnen].gezeichnet .jahre i{transform:scaleY(1)}
+
+/* ---------- Bereiche: Icons zum schnellen Finden ---------- */
+.tile .tile-icon{display:block;width:30px;height:30px;color:var(--brand);margin-bottom:14px}
+@media(max-width:420px){.tile .tile-icon{width:26px;height:26px;margin-bottom:10px}}
+
+/* ---------- Kosten: Preisblatt ---------- */
+#kosten{background:var(--brand-dark)} /* weißer Fließtext erreicht hier 5,7:1 statt 3,6:1 */
+#kosten .eyebrow{color:rgba(255,255,255,.86)}
+.kosten-grid{display:grid;gap:44px;margin-top:20px}
+.preisblatt{background:var(--white);color:var(--ink);border-radius:10px;padding:6px 20px 22px;box-shadow:0 34px 70px -44px rgba(0,0,0,.7)}
+.preisblatt ol{list-style:none}
+.preisblatt li{display:grid;gap:8px;padding:22px 0;border-bottom:1px dotted var(--grey-300)}
+.preisblatt .preis{font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:2.9rem;line-height:.92;white-space:nowrap}
+.preisblatt li:first-child .preis{color:var(--brand)}
+.preisblatt .preis sup{font-family:'Inter',sans-serif;font-size:.3em;font-weight:600;vertical-align:top}
+.preisblatt h3{font-size:1.04rem;line-height:1.35;margin-bottom:4px}
+.preisblatt li div p{font-size:.93rem;color:var(--grey-700)}
+.preisblatt-fuss{padding-top:18px;font-weight:600}
+.preisblatt-fuss .preis-fn{font-weight:400;color:var(--grey-500)}
+@media(min-width:560px){
+  .preisblatt{padding:10px 34px 28px}
+  .preisblatt li{grid-template-columns:140px 1fr;gap:24px}
+}
+.rechnung h3.display{font-size:clamp(1.9rem,3vw,2.4rem);line-height:1}
+.rechnung-lead{margin-top:14px;color:var(--white)}
+.rechnung .anteil{margin-top:28px}
+.rechnung .anteil-balken{height:22px}
+.rechnung .anteil-balken span:first-child{background:var(--white)}
+.rechnung .anteil-balken span:last-child{background:rgba(0,0,0,.34)}
+.rechnung .anteil-werte strong,.rechnung .anteil-werte p:first-child strong{color:var(--white);font-size:2.3rem}
+.rechnung .anteil-werte span{color:rgba(255,255,255,.88)}
+.rechnung-note{margin-top:26px;font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.86)}
+.btn--hell{background:var(--white);color:var(--brand-dark);margin-top:22px}
+.btn--hell:hover{background:var(--brand-tint)}
+.btn--hell:focus-visible{outline-color:var(--white)}
+@media(max-width:560px){.btn--hell{width:100%}}
+@media(min-width:960px){
+  .kosten-grid{grid-template-columns:7fr 5fr;column-gap:60px;align-items:start}
+  .rechnung{position:sticky;top:calc(var(--header-h,110px) + 28px);padding-top:10px}
+}
+
+/* ---------- FAQ ---------- */
+.faq-kontakt{margin-top:30px;padding:22px 24px;background:var(--grey-100);border-radius:10px}
+.faq-kontakt p{margin-bottom:8px;font-size:.95rem;color:var(--grey-700)}
+.faq-kontakt p b{display:block;color:var(--ink)}
+.faq-kontakt a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;overflow-wrap:anywhere}
+.faq-kontakt a:hover{color:var(--brand-dark)}
+.faq-kontakt .icon{width:20px;height:20px;flex:0 0 auto;color:var(--brand)}
+@media(min-width:960px){
+  .faq-grid{display:grid;grid-template-columns:4fr 8fr;grid-template-rows:auto 1fr;column-gap:64px}
+  .faq-kopf{grid-column:1;grid-row:1}
+  .faq-grid .faq{grid-column:2;grid-row:1 / span 2;margin-top:0;max-width:none}
+  .faq-kontakt{grid-column:1;grid-row:2;align-self:start;position:sticky;top:calc(var(--header-h,110px) + 28px)}
+}
+
+/* ---------- Franchise: Wer zu uns passt ---------- */
+.mitbringen{display:grid;gap:26px;margin-top:30px}
+.mitbringen h3.display{font-size:1.35rem;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.mitbringen li{list-style:none;display:flex;gap:10px;padding:11px 0;border-bottom:1px dotted var(--grey-300);font-size:.95rem;line-height:1.45;color:var(--grey-700)}
+.mitbringen .icon{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--brand);stroke-width:2.6}
+.mitbringen-fuss{margin-top:20px;font-weight:600}
+@media(min-width:560px){.mitbringen{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){
+  .fit-grid{align-items:stretch}
+  .fit-grid .photo{position:relative;min-height:420px}
+  .fit-grid .photo .bild-wrap{position:absolute;inset:0}
+  .fit-grid .photo img{width:100%;height:100%;object-fit:cover}
+}
+
+/* ---------- Franchise: Erfolgsrechnung auf einen Blick ---------- */
+.ertrag{margin-top:34px;padding-bottom:10px;max-width:820px}
+.ertrag .anteil-titel{font-size:1rem}
+.ertrag .anteil-balken{height:30px}
+.ertrag .anteil-werte strong{font-size:clamp(1.9rem,5vw,2.9rem)}
+
+/* ---------- Fixierte Leiste (Handy) ---------- */
+.sticky{transition:transform .38s ease,visibility .38s}
+.sticky.ist-verdeckt{transform:translateY(120%);visibility:hidden}
+
+/* ---------- Footer ---------- */
+.fbottom{color:#9aa0a6}
+@media(max-width:759px){footer a{padding:11px 0}}
+.franchise-link a{display:inline-flex;align-items:center;min-height:44px}

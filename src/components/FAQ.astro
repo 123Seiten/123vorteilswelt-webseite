@@ -1,9 +1,13 @@
 ---
+import Icon from './Icon.astro';
+import { brand } from '../config/brand';
 ---
-<section class="band reveal" id="fragen">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2 class="display">Häufige Fragen</h2>
+<section class="band" id="fragen">
+  <div class="wrap faq-grid">
+    <div class="faq-kopf">
+      <div class="rule"></div>
+      <h2 class="display">Häufige Fragen</h2>
+    </div>
     <div class="faq">
       <details open>
         <summary>Verdienen Sie an bestimmten Anbietern mit?</summary>
@@ -42,5 +46,10 @@
         <p>Unterschiedlich. Manche Positionen wirken sich schon innerhalb eines Monats aus, andere erst nach und nach – weil Lieferanten-, Telefon-, Versicherungs- und Leasingverträge eigene Laufzeiten haben und Materiallager erst abverkauft werden müssen. Für die vollständige Optimierung rechnen Sie mit bis zu einem Jahr. Ihr eigener Aufwand beschränkt sich auf das Erstgespräch und die Übergabe der Unterlagen.</p>
       </details>
     </div>
+    <aside class="faq-kontakt">
+      <p><b>Ihre Frage ist nicht dabei?</b> Wir antworten persönlich.</p>
+      <a href={`mailto:${brand.email}`}><Icon name="mail" />{brand.email}</a>
+      <a href={`tel:${brand.unternehmen.telefon}`}><Icon name="hoerer" />{brand.unternehmen.telefonAnzeige}</a>
+    </aside>
   </div>
 </section>

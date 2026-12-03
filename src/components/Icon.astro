@@ -1,0 +1,34 @@
+---
+/** Linien-Icons (24×24), ein Strichstil für die ganze Seite. Rein dekorativ, Text steht immer daneben. */
+const PFADE = {
+  teurer: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  uhr: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  waage: '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z"/>',
+  kreislauf: '<path d="M20 11a8 8 0 0 0-14.3-4.9L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L21 15"/><path d="M21 20v-5h-5"/>',
+  blitz: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  schild: '<path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/>',
+  lkw: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  hut: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3.5 3 8.5 3 12 0v-4.5M22 9v6"/>',
+  paket: '<path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+  zahnrad: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  monitor: '<path d="M3 4h18v12H3zM8 20h8M12 16v4"/>',
+  telefon: '<path d="M7 2.5h10v19H7z"/><path d="M11 18.5h2"/>',
+  megafon: '<path d="M3 10v4h4l9 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6M7 14l1.5 6h2.5l-1-5"/>',
+  rechner: '<path d="M5 3h14v18H5zM8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  karte: '<path d="M2.5 5.5h19v13h-19zM2.5 10h19M6 15h4"/>',
+  recycle: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+  mail: '<path d="M3 5h18v14H3z"/><path d="m3.5 6 8.5 7 8.5-7"/>',
+  hoerer: '<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10.7 21 3 13.3 3 5a2 2 0 0 1 2-2z"/>',
+  haken: '<path d="M20 6 9 17l-5-5"/>',
+} as const;
+
+export type IconName = keyof typeof PFADE;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: klass } = Astro.props;
+---
+<svg class:list={['icon', klass]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={PFADE[name]} />

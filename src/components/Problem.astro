@@ -1,14 +1,30 @@
 ---
+import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
+
+const punkte: { icon: IconName; titel: string; text: string }[] = [
+  { icon: 'teurer', titel: 'Alles wird teurer', text: 'Energie, Versicherungen, Material – Ihre Preise können Sie nicht im gleichen Tempo erhöhen.' },
+  { icon: 'uhr', titel: 'Keine Zeit', text: 'Für Vertragsvergleiche und Neuverhandlungen bleibt im Tagesgeschäft schlicht keine Zeit.' },
+  { icon: 'waage', titel: 'Kein Gewicht', text: 'Mit 5, 20 oder 50 Mitarbeitern haben Sie beim Lieferanten kein Verhandlungsgewicht. Große Abnehmer schon.' },
+  { icon: 'kreislauf', titel: 'Alte Verträge', text: 'Verträge laufen jahrelang unbemerkt weiter – oft zu Konditionen von vor fünf Jahren.' },
+];
 ---
-<section class="band band--grey reveal">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2 class="display">Sie kaufen jeden Tag ein.<br>Nur verhandelt niemand für Sie.</h2>
-    <ul class="pain">
-      <li><b>01</b><p>Energie, Versicherungen, Material – alles wird teurer. Ihre Preise können Sie nicht im gleichen Tempo erhöhen.</p></li>
-      <li><b>02</b><p>Für Vertragsvergleiche und Neuverhandlungen bleibt im Tagesgeschäft schlicht keine Zeit.</p></li>
-      <li><b>03</b><p>Mit 5, 20 oder 50 Mitarbeitern haben Sie beim Lieferanten kein Verhandlungsgewicht. Große Abnehmer schon.</p></li>
-      <li><b>04</b><p>Verträge laufen jahrelang unbemerkt weiter – oft zu Konditionen von vor fünf Jahren.</p></li>
+<section class="band band--grey">
+  <div class="wrap problem">
+    <div class="problem-kopf">
+      <div class="rule"></div>
+      <h2 class="display">Sie kaufen jeden Tag ein.<br>Nur verhandelt niemand für Sie.</h2>
+    </div>
+    <ul class="sorgen">
+      {punkte.map((p) => (
+        <li>
+          <Icon name={p.icon} />
+          <div>
+            <h3>{p.titel}</h3>
+            <p>{p.text}</p>
+          </div>
+        </li>
+      ))}
     </ul>
     <p class="bridge">Genau dafür gibt es <em>123Vorteilswelt.</em></p>
   </div>

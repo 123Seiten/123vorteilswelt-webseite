@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import { brand } from '../config/brand';
 import '../styles/global.css';
 import '../styles/fonts.css';
+import '../styles/fancy.css';
 
 interface Props {
   title?: string;
@@ -34,7 +35,9 @@ const {
 <link rel="icon" href={`${base}favicon.ico`} sizes="any">
 <link rel="icon" type="image/png" href={`${base}favicon.png`}>
 <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}.sticky{transform:none!important}</style></noscript>
+<noscript><style>.sticky{transform:none!important}</style></noscript>
+<!-- Zeichen-Animationen nur, wenn Bewegung erwünscht ist; ohne JS steht alles sofort im Endzustand. -->
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
 
@@ -48,46 +51,88 @@ const {
 
 <script>
   (function () {
-    // Tatsächliche Höhe des sticky Headers messen und als CSS-Variable bereitstellen,
-    // damit Anker-Sprünge (scroll-padding-top) den Header nicht überdecken.
+    // Der schwarze Balken scrollt weg, nur Logo und Menü bleiben stehen. Die stehende Höhe geht als
+    // CSS-Variable an scroll-padding-top, damit Anker-Sprünge exakt am Abschnittsanfang landen.
     var header = document.querySelector('header');
     if (!header) return;
     function setHeaderHeight() {
-      document.documentElement.style.setProperty('--header-h', header!.offsetHeight + 'px');
+      var balken = header!.querySelector<HTMLElement>('.subheader');
+      var weg = balken ? balken.offsetHeight : 0;
+      header!.style.top = -weg + 'px';
+      document.documentElement.style.setProperty('--header-h', header!.offsetHeight - weg + 'px');
     }
     setHeaderHeight();
     window.addEventListener('resize', setHeaderHeight);
+    window.addEventListener('load', setHeaderHeight);
   })();
 </script>
 
 <script>
   (function () {
-    var els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
+    // Ein einziges Bewegungsmotiv: alte Preise werden durchgestrichen, Anteile füllen sich.
+    if (!document.documentElement.classList.contains('anim')) return;
 
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      els.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+    function zaehle(el: HTMLElement) {
+      // Im Hintergrund-Tab bleibt die fertige Zahl stehen, statt auf 0 zu warten.
+      if (document.hidden) return;
+      var ziel = Number(el.dataset.zaehlen);
+      var endstand = el.textContent || '';
+      var start = 0;
+      var fertig = false;
+      function format(n: number) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€';
+      }
+      el.textContent = format(0);
+      // Sicherheitsnetz: Steht die Animation still (pausierter Tab), erscheint der Endwert trotzdem.
+      setTimeout(function () {
+        fertig = true;
+        el.textContent = endstand;
+      }, 2600);
+      setTimeout(function () {
+        requestAnimationFrame(function schritt(t) {
+          if (fertig) return;
+          if (!start) start = t;
+          var p = Math.min((t - start) / 900, 1);
+          if (p < 1) {
+            el.textContent = format(Math.round((ziel * (1 - Math.pow(1 - p, 3))) / 50) * 50);
+            requestAnimationFrame(schritt);
+          } else {
+            fertig = true;
+            el.textContent = endstand;
           }
         });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
-    );
+      }, 900);
+    }
 
-    els.forEach(function (el) {
-      observer.observe(el);
+    var beobachter = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('gezeichnet');
+          entry.target.querySelectorAll<HTMLElement>('[data-zaehlen]').forEach(zaehle);
+          beobachter.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    document.querySelectorAll('[data-zeichnen]').forEach(function (el) {
+      beobachter.observe(el);
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    // Über dem Formular blendet sich die fixierte Leiste aus – dort steht der eigene Button.
+    var bar = document.querySelector('.sticky');
+    var formular = document.getElementById('anfrage') || document.getElementById('bewerbung');
+    if (!bar || !formular || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(
+      function (entries) {
+        bar!.classList.toggle('ist-verdeckt', entries[0].isIntersecting);
+      },
+      { rootMargin: '0px 0px -35% 0px' }
+    ).observe(formular);
   })();
 </script>
 

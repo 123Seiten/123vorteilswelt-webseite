@@ -1,0 +1,32 @@
+---
+import HintergrundBild from './HintergrundBild.astro';
+import type { BildKey } from '../config/bilder';
+
+interface Props {
+  bild: BildKey;
+  bildKlasse?: string;
+  titel: string;
+  art: string;
+  /** Zeilen der ausklappbaren Rechnung: [Bezeichnung, Betrag] */
+  schritte: [string, string][];
+}
+
+const { bild, bildKlasse, titel, art, schritte } = Astro.props;
+---
+<article class="fall">
+  <div class="fall-bild"><HintergrundBild eintrag={bild} class={bildKlasse} /></div>
+  <div class="fall-text">
+    <h3 class="display">{titel}</h3>
+    <p class="fall-art">{art}</p>
+    <p class="fall-desc"><slot name="beschreibung" /></p>
+    <div data-zeichnen><slot /></div>
+    <details class="fall-rechnung">
+      <summary>So rechnet sich das</summary>
+      <dl>
+        {schritte.map(([was, betrag]) => (
+          <div><dt>{was}</dt><dd class="num">{betrag}</dd></div>
+        ))}
+      </dl>
+    </details>
+  </div>
+</article>
