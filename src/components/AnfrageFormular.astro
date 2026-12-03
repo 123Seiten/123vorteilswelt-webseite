@@ -34,6 +34,11 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
                         placeholder="Kurz in eigenen Worten: Worum geht es, welche Sparten, welche Größenordnung, besondere Wünsche?"></textarea>
               <p class="field-hint" id="fNachrichtHinweis"><span data-nachricht-count>0</span> / 2000 Zeichen</p>
             </div>
+            <div class="f-full">
+              <label for="fAngebote">Bestehendes Angebot hochladen <span class="optional-tag">(optional, PDF, max. 3 Dateien à 10 MB)</span></label>
+              <input id="fAngebote" name="angebote[]" type="file" accept="application/pdf,.pdf" multiple aria-describedby="fAngeboteHinweis">
+              <p class="field-hint field-hint--left" id="fAngeboteHinweis" data-upload-hint aria-live="polite">z. B. ein vorliegendes Angebot für einen Firmenwagen</p>
+            </div>
           </div>
 
           <input type="hidden" id="fFormular" value="anfrage">
@@ -92,6 +97,25 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
       nachrichtZaehler.textContent = String(nachricht.value.length);
     });
 
+    var angebote = document.getElementById('fAngebote') as HTMLInputElement;
+    var uploadHinweis = document.querySelector('[data-upload-hint]') as HTMLElement;
+    var uploadHinweisStandard = uploadHinweis.textContent || '';
+    var uploadFehler = '';
+
+    function ausgewaehlteDateien(): File[] {
+      return Array.prototype.slice.call(angebote.files || []);
+    }
+
+    angebote.addEventListener('change', function () {
+      var dateien = ausgewaehlteDateien();
+      uploadFehler = '';
+      if (dateien.length > 3) uploadFehler = 'Bitte höchstens 3 Dateien.';
+      else if (dateien.some(function (f) { return f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf'); })) uploadFehler = 'Bitte nur PDF-Dateien.';
+      else if (dateien.some(function (f) { return f.size > 10 * 1024 * 1024; })) uploadFehler = 'Jede Datei höchstens 10 MB.';
+      uploadHinweis.textContent = uploadFehler || (dateien.length ? dateien.length + ' Datei(en) ausgewählt' : uploadHinweisStandard);
+      uploadHinweis.style.color = uploadFehler ? '#c0392b' : '';
+    });
+
     function feldWert(id: string): string {
       var el = document.getElementById(id) as HTMLInputElement | null;
       return el ? el.value.trim() : '';
@@ -130,6 +154,11 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
         formError.classList.remove('hidden');
         return;
       }
+      if (uploadFehler) {
+        formError.textContent = uploadFehler;
+        formError.classList.remove('hidden');
+        return;
+      }
 
       sendBtn.disabled = true;
       sendBtn.textContent = 'Wird gesendet…';
@@ -152,6 +181,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
       formData.append('_gotcha', feldWert('fGotcha'));
       formData.append('_ts', tsField.value);
       ausgewaehlteChips('chips').forEach(function (b) { formData.append('bereiche[]', b); });
+      ausgewaehlteDateien().forEach(function (d) { formData.append('angebote[]', d); });
 
       fetch(endpoint, { method: 'POST', body: formData })
         .then(function (r) { return r.json(); })

@@ -79,6 +79,75 @@ function mailVersenden(array $config, string $an, string $betreff, string $text,
         return false;
     }
 }
+function eingereichteDateien(): array {
+    $out = [];
+    if (empty($_FILES['angebote']) || !is_array($_FILES['angebote']['name'])) return $out;
+    $f = $_FILES['angebote'];
+    for ($i = 0; $i < count($f['name']); $i++) {
+        if (($f['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) continue;
+        $out[] = ['name' => (string) $f['name'][$i], 'tmp' => (string) $f['tmp_name'][$i],
+                  'size' => (int) $f['size'][$i], 'error' => (int) $f['error'][$i]];
+    }
+    return $out;
+}
+function istPdf(string $tmp): bool {
+    if (!is_uploaded_file($tmp)) return false;
+    $fi = new finfo(FILEINFO_MIME_TYPE);
+    return $fi->file($tmp) === 'application/pdf';
+}
+function dateinameSaeubern(string $name): string {
+    $name = preg_replace('/[^\w.\- ]+/u', '_', $name) ?? 'datei';
+    return mb_substr(trim($name), 0, 80);
+}
+function base64url(string $data): string {
+    return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+}
+function driveAccessToken(array $sa, string $scope): ?string {
+    $now = time();
+    $head  = base64url(json_encode(['alg' => 'RS256', 'typ' => 'JWT']));
+    $claim = base64url(json_encode([
+        'iss'   => $sa['client_email'],
+        'scope' => $scope,
+        'aud'   => 'https://oauth2.googleapis.com/token',
+        'iat'   => $now, 'exp' => $now + 3600,
+    ]));
+    $sig = '';
+    if (!openssl_sign($head . '.' . $claim, $sig, $sa['private_key'], OPENSSL_ALGO_SHA256)) return null;
+    $assertion = $head . '.' . $claim . '.' . base64url($sig);
+    $ch = curl_init('https://oauth2.googleapis.com/token');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion' => $assertion])]);
+    $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($code !== 200 || !$res) return null;
+    return json_decode($res, true)['access_token'] ?? null;
+}
+// Legt den Unterordner an. Gibt ['id' => …, 'link' => …] oder null zurück.
+function driveCreateFolder(string $token, string $parentId, string $name): ?array {
+    $meta = json_encode(['name' => $name, 'mimeType' => 'application/vnd.google-apps.folder', 'parents' => [$parentId]]);
+    $ch = curl_init('https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&fields=id,webViewLink');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $token, 'Content-Type: application/json'],
+        CURLOPT_POSTFIELDS => $meta]);
+    $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($code !== 200 || !$res) return null;
+    $j = json_decode($res, true);
+    if (empty($j['id'])) return null;
+    return ['id' => $j['id'], 'link' => $j['webViewLink'] ?? ('https://drive.google.com/drive/folders/' . $j['id'])];
+}
+function driveUpload(string $token, string $ordnerId, string $tmp, string $name): bool {
+    $boundary = 'b' . bin2hex(random_bytes(12));
+    $meta = json_encode(['name' => $name, 'parents' => [$ordnerId]]);
+    $body  = "--$boundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n$meta\r\n";
+    $body .= "--$boundary\r\nContent-Type: application/pdf\r\n\r\n" . file_get_contents($tmp) . "\r\n--$boundary--";
+    $ch = curl_init('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $token,
+                               'Content-Type: multipart/related; boundary=' . $boundary],
+        CURLOPT_POSTFIELDS => $body]);
+    $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    return $code === 200 && $res && !empty(json_decode($res, true)['id']);
+}
 
 // 1 · Nur POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); antwortFehler('methode'); }
@@ -143,6 +212,43 @@ if ($formular === 'anfrage') {
     // Umbrüche vor dem Kürzen vereinheitlichen, sonst zählt \r\n doppelt gegenüber dem Browser.
     $nachricht = mb_substr(str_replace(["\r\n", "\r"], "\n", feld('nachricht')), 0, 2000);
 
+    // PDF-Anhänge: prüfen, dann in einen eigenen Drive-Unterordner legen (nie in die Mail)
+    $dateien = eingereichteDateien();
+    if (count($dateien) > 3) antwortFehler('upload');
+    foreach ($dateien as $d) {
+        if ($d['error'] !== UPLOAD_ERR_OK) antwortFehler('upload');
+        if ($d['size'] > 10 * 1024 * 1024) antwortFehler('upload');
+        if (!istPdf($d['tmp'])) antwortFehler('upload');
+    }
+    $uploadOrdnerLink = null;
+    $uploadDateien = [];
+    $uploadFehlerAnzahl = 0;
+    if ($dateien !== []) {
+        $driveCfgPfad = __DIR__ . '/drive-config.php';
+        $saToken = null; $driveCfg = null;
+        // Über der IP-Grenze wird nichts abgelegt, damit niemand den Drive-Speicher vollschreibt.
+        if (!$ipLimit && is_file($driveCfgPfad)) {
+            $driveCfg = require $driveCfgPfad;
+            $sa = @json_decode((string) @file_get_contents($driveCfg['serviceAccountFile']), true);
+            if (is_array($sa)) $saToken = driveAccessToken($sa, $driveCfg['scope'] ?? 'https://www.googleapis.com/auth/drive.file');
+        }
+        $ordner = null;
+        if ($saToken && $driveCfg) {
+            $ordnerName = dateinameSaeubern($name) . ' – ' . date('Y-m-d H-i');
+            $ordner = driveCreateFolder($saToken, $driveCfg['parentFolderId'], $ordnerName);
+        }
+        if ($ordner) {
+            $uploadOrdnerLink = $ordner['link'];
+            foreach ($dateien as $d) {
+                if (driveUpload($saToken, $ordner['id'], $d['tmp'], dateinameSaeubern($d['name'])))
+                    $uploadDateien[] = dateinameSaeubern($d['name']);
+                else $uploadFehlerAnzahl++;
+            }
+        } else {
+            $uploadFehlerAnzahl = count($dateien);
+        }
+    }
+
     $kontakt = ['Name:      ' . $name];
     if ($firma !== '')   $kontakt[] = 'Firma:     ' . $firma;
     $kontakt[] = 'E-Mail:    ' . $email;
@@ -157,6 +263,17 @@ if ($formular === 'anfrage') {
         '', 'KONTAKT', implode("\n", $kontakt),
     ];
     if ($nachricht !== '') { $abschnitte[] = ''; $abschnitte[] = 'NACHRICHT'; $abschnitte[] = $nachricht; }
+    if ($dateien !== []) {
+        $abschnitte[] = ''; $abschnitte[] = 'HOCHGELADENE DATEIEN';
+        if ($uploadOrdnerLink) {
+            $abschnitte[] = 'Drive-Ordner: ' . $uploadOrdnerLink;
+            foreach ($uploadDateien as $n) $abschnitte[] = '- ' . $n;
+        }
+        if ($uploadFehlerAnzahl > 0) {
+            $abschnitte[] = 'HINWEIS: ' . $uploadFehlerAnzahl . ' Datei(en) konnten nicht in Drive abgelegt werden. '
+                . 'Bitte die Unterlagen beim Absender anfordern – eine Antwort auf diese E-Mail erreicht ihn direkt.';
+        }
+    }
     if ($termin !== '') { $abschnitte[] = ''; $abschnitte[] = 'WUNSCHTERMIN'; $abschnitte[] = $termin; }
     if ($bestaetigungGrund !== null) { $abschnitte[] = ''; $abschnitte[] = 'HINWEIS: Bestätigungsmail nicht versendet (' . $bestaetigungGrund . ').'; }
     $abschnitte[] = ''; $abschnitte[] = '--';
