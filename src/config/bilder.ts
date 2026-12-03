@@ -56,6 +56,20 @@ export const BILDER = {
     quelle: 'Canva Pro',
     kiGeneriert: false,
   },
+  'praxis-firmenwagen': {
+    datei: 'praxis-firmenwagen.png',
+    alt: 'Firmenwagen für den Vertrieb',
+    beschreibung: 'Praxisbeispiel Firmenwagen – Startseite',
+    quelle: 'Canva Pro',
+    kiGeneriert: false,
+  },
+  'praxis-bewehrungsstahl': {
+    datei: 'praxis-bewehrungsstahl.png',
+    alt: 'Bewehrungsstahl auf einer Baustelle',
+    beschreibung: 'Praxisbeispiel Bewehrungsstahl – Startseite',
+    quelle: 'Canva Pro',
+    kiGeneriert: false,
+  },
 } as const satisfies Record<string, BildEintrag>;
 
 export type BildKey = keyof typeof BILDER;

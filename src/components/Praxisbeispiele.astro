@@ -1,0 +1,65 @@
+---
+import HintergrundBild from './HintergrundBild.astro';
+---
+<section class="band band--grey reveal" id="praxis">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2 class="display">Beispiele aus der Praxis</h2>
+    <p class="lead">Anfrage und Vorabprüfung sind kostenlos. Die Gebühr von 290&nbsp;€ fällt erst an,
+      wenn Sie uns mit der Verhandlung beauftragen – und wird bei Erfolg voll auf Ihren Anteil angerechnet.</p>
+
+    <div class="praxis-grid">
+
+      <!-- Karte 1: Einmalanschaffung -->
+      <article class="praxis-card">
+        <div class="praxis-img"><HintergrundBild eintrag="praxis-firmenwagen" class="praxis-bild--wagen" /></div>
+        <div class="praxis-body">
+          <h3>Firmenwagen <span>(Einmalanschaffung)</span></h3>
+          <p class="praxis-desc">Ein Vertriebsmitarbeiter braucht ein neues Firmenauto; das Autohaus
+            nennt 80.000&nbsp;€. Statt allein zu verhandeln, reichen Sie das Angebot bei uns ein – wir holen
+            über die Rahmenkonditionen des Verbands (Einkauf als Großkunde) ein besseres Angebot.</p>
+          <details class="praxis-calc">
+            <summary>So rechnet sich das</summary>
+            <dl class="praxis-steps">
+              <div><dt>Angebot vom Autohaus</dt><dd>80.000 €</dd></div>
+              <div><dt>Angebot kostenlos einreichen (inkl. Upload)</dt><dd>0 €</dd></div>
+              <div><dt>Vorabprüfung: Einsparpotenzial ≈ 20 %</dt><dd>16.000 €</dd></div>
+              <div><dt>Beauftragung (wird angerechnet)</dt><dd>290 €</dd></div>
+              <div><dt>Ihr Anteil: 30 % der Ersparnis</dt><dd>4.800 €</dd></div>
+            </dl>
+            <p class="praxis-result">Sie behalten <strong>11.200&nbsp;€</strong><span>einmalig</span></p>
+          </details>
+        </div>
+      </article>
+
+      <!-- Karte 2: laufender Einkauf -->
+      <article class="praxis-card">
+        <div class="praxis-img"><HintergrundBild eintrag="praxis-bewehrungsstahl" /></div>
+        <div class="praxis-body">
+          <h3>Bewehrungsstahl <span>(laufender Einkauf)</span></h3>
+          <p class="praxis-desc">Ein mittelständischer Baubetrieb kauft seit Jahren Bewehrungsstahl zu
+            unveränderten Konditionen. Sie reichen Ihre bestehenden Einkaufskonditionen ein – wir prüfen,
+            was über unsere Rahmenverträge möglich ist, Jahr für Jahr.</p>
+          <details class="praxis-calc">
+            <summary>So rechnet sich das</summary>
+            <dl class="praxis-steps">
+              <div><dt>Jährlicher Einkauf</dt><dd>≈ 120.000 €</dd></div>
+              <div><dt>Konditionen kostenlos einreichen (inkl. Upload)</dt><dd>0 €</dd></div>
+              <div><dt>Vorabprüfung: Einsparpotenzial ≈ 10 %</dt><dd>12.000 € / Jahr</dd></div>
+              <div><dt>Beauftragung (wird angerechnet)</dt><dd>290 €</dd></div>
+              <div><dt>Jahr 1: 30 % der Ersparnis</dt><dd>3.600 €</dd></div>
+              <div><dt>Ab Jahr 2: nur 10 % der Ersparnis</dt><dd>1.200 € / Jahr</dd></div>
+            </dl>
+            <p class="praxis-result">Sie behalten <strong>8.400&nbsp;€</strong> im 1.&nbsp;Jahr,
+              danach <strong>10.800&nbsp;€ / Jahr</strong></p>
+          </details>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="praxis-note">Beispielrechnungen mit gerundeten Werten; die tatsächliche Ersparnis
+      hängt vom Angebot und unseren Rahmenkonditionen ab. Bei laufenden Kosten wird im Folgejahr
+      ggf. neu verhandelt – dann gelten auf die neue Ersparnis ebenfalls 10&nbsp;%.</p>
+  </div>
+</section>
