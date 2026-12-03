@@ -593,6 +593,7 @@ footer a:hover{color:var(--brand)}
 .verdienst .v-row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:9px 0;border-top:1px dotted var(--grey-300);font-size:.95rem;color:var(--grey-700)}
 .verdienst .v-row .num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .verdienst .v-sum{font-weight:700;color:var(--ink)}
+.verdienst .v-note{margin-top:12px;font-size:.82rem;line-height:1.55;color:var(--grey-500)}
 .verdienst .v-result{margin-top:8px;background:var(--ink);color:var(--white);border-top:0;padding:14px 16px}
 .verdienst .v-result span:first-child{font-weight:700}
 .verdienst .v-result .num{color:var(--savings-on-dark);font-family:'Big Shoulders Display','Inter',sans-serif;font-size:1.6rem;font-weight:800;line-height:1}
