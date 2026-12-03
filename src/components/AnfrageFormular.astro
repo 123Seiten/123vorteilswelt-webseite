@@ -20,26 +20,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
         <!-- Stufe A: Formular -->
         <div id="stageForm">
           <h3 class="display stage-title">Ihre Anfrage</h3>
-          <p style="font-size:.9rem;color:var(--grey-500);margin-bottom:20px">Fünf Angaben genügen. Alles Weitere besprechen wir im Gespräch.</p>
           <div class="chips" id="chips"><span class="chip chip--none">Noch keine Bereiche ausgewählt</span></div>
-          <div class="fields">
-            <div class="f-full"><label for="fFirma">Firma</label><input id="fFirma" type="text" placeholder="Musterbetrieb GmbH"></div>
-            <div class="f-full"><label for="fName">Ansprechpartner</label><input id="fName" type="text" placeholder="Vor- und Nachname"></div>
-            <div><label for="fPlz">PLZ</label><input id="fPlz" type="text" inputmode="numeric" placeholder="8041"></div>
-            <div><label for="fTel">Telefon</label><input id="fTel" type="tel" placeholder="0664 1234567"></div>
-            <div class="f-full"><label for="fMail">E-Mail</label><input id="fMail" type="email" placeholder="name@betrieb.at"></div>
-            <div class="f-full">
-              <label for="fNachricht">Was sollten wir dazu wissen? <span class="optional-tag">(optional)</span></label>
-              <textarea id="fNachricht" name="nachricht" rows="6" maxlength="2000" aria-describedby="fNachrichtHinweis"
-                        placeholder="Kurz in eigenen Worten: Worum geht es, welche Sparten, welche Größenordnung, besondere Wünsche?"></textarea>
-              <p class="field-hint" id="fNachrichtHinweis"><span data-nachricht-count>0</span> / 2000 Zeichen</p>
-            </div>
-            <div class="f-full">
-              <label for="fAngebote">Bestehendes Angebot hochladen <span class="optional-tag">(optional, PDF, max. 3 Dateien à 10 MB)</span></label>
-              <input id="fAngebote" name="angebote[]" type="file" accept="application/pdf,.pdf" multiple aria-describedby="fAngeboteHinweis">
-              <p class="field-hint field-hint--left" id="fAngeboteHinweis" data-upload-hint aria-live="polite">z. B. ein vorliegendes Angebot für einen Firmenwagen</p>
-            </div>
-          </div>
 
           <input type="hidden" id="fFormular" value="anfrage">
           <input type="hidden" id="fTs">
@@ -48,19 +29,52 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
             <input type="text" id="fGotcha" autocomplete="off" tabindex="-1">
           </div>
 
-          <p class="consent-check">
-            <label>
-              <input type="checkbox" id="fDatenschutz" required>
-              <span>Ich habe die <a href={`${base}datenschutz`}>Datenschutzerklärung</a> gelesen und bin einverstanden.</span>
-            </label>
-          </p>
+          <div id="schritt1">
+            <p class="step-label" tabindex="-1">Schritt 1 von 2</p>
+            <p class="step-text">Fünf Angaben genügen. Alles Weitere besprechen wir im Gespräch.</p>
+            <div class="fields">
+              <div class="f-full"><label for="fFirma">Firma</label><input id="fFirma" type="text" placeholder="Musterbetrieb GmbH"></div>
+              <div class="f-full"><label for="fName">Ansprechpartner</label><input id="fName" type="text" placeholder="Vor- und Nachname"></div>
+              <div><label for="fPlz">PLZ</label><input id="fPlz" type="text" inputmode="numeric" placeholder="8041"></div>
+              <div><label for="fTel">Telefon</label><input id="fTel" type="tel" placeholder="0664 1234567"></div>
+              <div class="f-full"><label for="fMail">E-Mail</label><input id="fMail" type="email" placeholder="name@betrieb.at"></div>
+            </div>
+            <button class="btn" id="weiterBtn" type="button">Weiter</button>
+            <p class="form-error hidden" id="weiterError" role="alert"></p>
+          </div>
 
-          <button class="btn" id="sendBtn" type="button">Unverbindliche Anfrage senden</button>
-          <p class="form-error hidden" id="formError"></p>
-          <p class="form-error hidden" id="sendError">
-            Konnte gerade nicht übermittelt werden. Bitte in ein paar Minuten erneut versuchen — oder rufen Sie uns an: <a href={`tel:${telHref}`}>{brand.unternehmen.telefonAnzeige}</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a>.
-          </p>
-          <p class="consent"><b>Mit dem Absenden stellen Sie eine unverbindliche Anfrage</b> – Sie kaufen damit nichts und es entstehen keine Kosten. Ob und wann Sie die professionelle Analyse (einmalig 290 € netto*)) beauftragen, entscheiden Sie danach in Ruhe. *) Alle Preise netto zzgl. USt.</p>
+          <div id="schritt2" class="hidden">
+            <p class="step-label" tabindex="-1">Schritt 2 von 2</p>
+            <p class="step-text">Ergänzungen und Unterlagen sind freiwillig.</p>
+            <div class="fields">
+              <div class="f-full">
+                <label for="fNachricht">Was sollten wir dazu wissen? <span class="optional-tag">(optional)</span></label>
+                <textarea id="fNachricht" name="nachricht" rows="6" maxlength="2000" aria-describedby="fNachrichtHinweis"
+                          placeholder="Kurz in eigenen Worten: Worum geht es, welche Sparten, welche Größenordnung, besondere Wünsche?"></textarea>
+                <p class="field-hint" id="fNachrichtHinweis"><span data-nachricht-count>0</span> / 2000 Zeichen</p>
+              </div>
+              <div class="f-full">
+                <label for="fAngebote">Bestehendes Angebot hochladen <span class="optional-tag">(optional, PDF, max. 3 Dateien à 10 MB)</span></label>
+                <input id="fAngebote" name="angebote[]" type="file" accept="application/pdf,.pdf" multiple aria-describedby="fAngeboteHinweis">
+                <p class="field-hint field-hint--left" id="fAngeboteHinweis" data-upload-hint aria-live="polite">z. B. ein vorliegendes Angebot für einen Firmenwagen</p>
+              </div>
+            </div>
+
+            <p class="consent-check">
+              <label>
+                <input type="checkbox" id="fDatenschutz" required>
+                <span>Ich habe die <a href={`${base}datenschutz`}>Datenschutzerklärung</a> gelesen und bin einverstanden.</span>
+              </label>
+            </p>
+
+            <button class="btn" id="sendBtn" type="button">Unverbindliche Anfrage senden</button>
+            <p class="form-error hidden" id="formError" role="alert"></p>
+            <p class="form-error hidden" id="sendError" role="alert">
+              Konnte gerade nicht übermittelt werden. Bitte in ein paar Minuten erneut versuchen — oder rufen Sie uns an: <a href={`tel:${telHref}`}>{brand.unternehmen.telefonAnzeige}</a> · <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+            </p>
+            <button class="back-link" id="zurueckBtn" type="button">← Zurück zu Schritt 1</button>
+            <p class="consent"><b>Mit dem Absenden stellen Sie eine unverbindliche Anfrage</b> – Sie kaufen damit nichts und es entstehen keine Kosten. Ob und wann Sie die professionelle Analyse (einmalig 290 € netto*)) beauftragen, entscheiden Sie danach in Ruhe. *) Alle Preise netto zzgl. USt.</p>
+          </div>
         </div>
 
         <!-- Stufe B: Bestätigung -->
@@ -142,15 +156,61 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
       sendError.classList.remove('hidden');
     }
 
+    var schritt1 = document.getElementById('schritt1')!;
+    var schritt2 = document.getElementById('schritt2')!;
+    var weiterBtn = document.getElementById('weiterBtn') as HTMLButtonElement;
+    var weiterError = document.getElementById('weiterError')!;
+
+    function zeigeSchritt(nr: 1 | 2, hinspringen: boolean): void {
+      schritt1.classList.toggle('hidden', nr !== 1);
+      schritt2.classList.toggle('hidden', nr !== 2);
+      [weiterError, formError, sendError].forEach(function (el) { el.classList.add('hidden'); });
+      if (!hinspringen) return;
+      // Fokus auf die Schrittanzeige, nicht auf ein Feld: sonst klappt am Handy sofort die Tastatur auf.
+      var anzeige = (nr === 1 ? schritt1 : schritt2).querySelector('.step-label') as HTMLElement;
+      anzeige.focus({ preventScroll: true });
+      stageForm.closest('.formcard')!.scrollIntoView({ block: 'start' });
+    }
+
+    function fehlerSchritt1(): string {
+      if (!feldWert('fName') || !feldWert('fMail') || !feldWert('fPlz')) return 'Bitte Ansprechpartner, E-Mail und PLZ angeben.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(feldWert('fMail'))) return 'Bitte eine gültige E-Mail-Adresse angeben.';
+      return '';
+    }
+
+    function zeigeFehlerSchritt1(text: string): void {
+      weiterError.textContent = text;
+      weiterError.classList.remove('hidden');
+    }
+
+    weiterBtn.addEventListener('click', function () {
+      var fehler = fehlerSchritt1();
+      if (fehler) { zeigeFehlerSchritt1(fehler); return; }
+      zeigeSchritt(2, true);
+    });
+
+    schritt1.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') {
+        e.preventDefault();
+        weiterBtn.click();
+      }
+    });
+
+    document.getElementById('zurueckBtn')!.addEventListener('click', function () {
+      zeigeSchritt(1, true);
+    });
+
     sendBtn.addEventListener('click', function () {
       formError.classList.add('hidden');
       sendError.classList.add('hidden');
+      var fehler = fehlerSchritt1();
+      if (fehler) { zeigeSchritt(1, true); zeigeFehlerSchritt1(fehler); return; }
       var name = feldWert('fName');
       var email = feldWert('fMail');
       var plz = feldWert('fPlz');
       var datenschutz = document.getElementById('fDatenschutz') as HTMLInputElement;
-      if (!name || !email || !plz || !datenschutz.checked) {
-        formError.textContent = 'Bitte Ansprechpartner, E-Mail und PLZ angeben und der Datenschutzerklärung zustimmen.';
+      if (!datenschutz.checked) {
+        formError.textContent = 'Bitte der Datenschutzerklärung zustimmen.';
         formError.classList.remove('hidden');
         return;
       }
@@ -202,6 +262,7 @@ const telHref = brand.unternehmen.telefonAnzeige.replace(/\s+/g, '');
       stageForm.classList.remove('hidden');
       sendBtn.disabled = false;
       sendBtn.textContent = sendBtnLabel;
+      zeigeSchritt(1, false);
       document.getElementById('bereiche')!.scrollIntoView({ behavior: 'smooth' });
     });
   })();
