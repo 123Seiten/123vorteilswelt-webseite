@@ -1,4 +1,4 @@
-<FilesMatch "^(mail-config\.php|mail-config\.example\.php|drive-config\.php|drive-config\.example\.php|\.user\.ini|_rate-.*\.txt)$">
+<FilesMatch "^(mail-config\.php|mail-config\.example\.php|drive-config\.php|drive-config\.example\.php|drive-service-account\.json|\.user\.ini|\.ftp-deploy-sync-state\.json|_rate-.*\.txt)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
