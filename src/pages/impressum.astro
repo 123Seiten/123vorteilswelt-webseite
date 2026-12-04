@@ -6,18 +6,7 @@ import { BILDER, BILDQUELLEN_LIZENZ } from '../config/bilder';
 const bildEintraege = Object.values(BILDER);
 const quellen = [...new Set(bildEintraege.map((b) => b.quelle))];
 
-/** Baut "Label: Wert"-Zeilen und lässt Paare mit leerem Wert automatisch weg. */
-function zeilenBlock(paare: Array<[string, string]>): string[] {
-  return paare
-    .filter(([, wert]) => wert !== '')
-    .map(([label, wert]) => `${label}: ${wert}`);
-}
-
-const firmenbuchZeilen = zeilenBlock([
-  ['Firmenbuchnummer', brand.unternehmen.firmenbuchnummer],
-  ['Firmenbuchgericht', brand.unternehmen.firmenbuchgericht],
-  ['UID-Nummer', brand.unternehmen.uid],
-]);
+const mi = brand.medieninhaber;
 ---
 
 <Layout title={`Impressum – ${brand.name}`}>
@@ -25,68 +14,49 @@ const firmenbuchZeilen = zeilenBlock([
     <div class="wrap">
       <div class="rule"></div>
       <h1 class="display">Impressum</h1>
-      <p class="lead">Angaben gemäß § 5 ECG, § 14 UGB, § 63 GewO und § 25 MedienG.</p>
+      <p class="lead">Angaben gemäß § 5 ECG, § 14 UGB und § 25 MedienG.</p>
 
       <div class="legal">
         <div class="legal-section">
-          <h3 class="display">Diensteanbieter</h3>
+          <h3 class="display">Diensteanbieter und Medieninhaber</h3>
           <p>
-            {brand.unternehmen.firmenwortlaut} i. G.<br>
-            {brand.unternehmen.strasse}<br>
-            {brand.unternehmen.plz} {brand.unternehmen.ort}<br>
-            {brand.unternehmen.land}
+            {mi.verband}<br>
+            {mi.firmenwortlaut}<br>
+            {mi.strasse}<br>
+            {mi.plz} {mi.ort}<br>
+            {mi.land}
           </p>
-          <p>23.09.2026: Die {brand.unternehmen.firmenwortlaut} befindet sich zum heutigen Zeitpunkt in der Gründungsphase. Fehlende Angaben, wie Firmenbuchnummer, Steuernummer, werden nachgereicht, sobald diese vorliegen.</p>
-          {firmenbuchZeilen.length > 0 && (
-            <p>
-              {firmenbuchZeilen.map((zeile, i) => (
-                <>{zeile}{i < firmenbuchZeilen.length - 1 && <br />}</>
-              ))}
-            </p>
-          )}
-        </div>
-
-        <div class="legal-section">
-          <h3 class="display">Vertretungsberechtigte Geschäftsführung</h3>
-          <p>{brand.unternehmen.geschaeftsfuehrung}</p>
-        </div>
-
-        <div class="legal-section">
-          <h3 class="display">Kontakt</h3>
           <p>
-            Telefon: {brand.unternehmen.telefonAnzeige}<br>
+            Firmenbuchnummer: {mi.firmenbuchnummer}<br>
+            Firmenbuchgericht: {mi.firmenbuchgericht}<br>
+            UID-Nummer: {mi.uid}
+          </p>
+          <p>
+            Geschäftsführer: {mi.geschaeftsfuehrung}<br>
+            E-Mail: <a href={`mailto:${mi.email}`}>{mi.email}</a>
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h3 class="display">{brand.unternehmen.firmenwortlaut} in Gründung</h3>
+          <p>Die {brand.unternehmen.firmenwortlaut} befindet sich aktuell in Gründung. Fehlende Angaben wie Firmenbuchnummer und UID-Nummer werden nachgereicht, sobald sie vorliegen. Zögern Sie dennoch nicht, mit uns Kontakt aufzunehmen.</p>
+          <p>
+            Gründer, künftiger Inhaber und Geschäftsführer: {brand.unternehmen.geschaeftsfuehrung}<br>
             E-Mail: <a href={`mailto:${brand.email}`}>{brand.email}</a>
           </p>
         </div>
 
         <div class="legal-section">
-          <h3 class="display">Unternehmensgegenstand</h3>
-          <p>{brand.unternehmen.unternehmensgegenstand}</p>
-        </div>
-
-        <div class="legal-section">
-          <h3 class="display">Berufsbezeichnung/Gewerbe</h3>
-          <p>{brand.unternehmen.berufsbezeichnung} (verliehen in {brand.unternehmen.verleihungsstaat})</p>
-        </div>
-
-        <div class="legal-section">
-          <h3 class="display">Mitgliedschaften</h3>
+          <h3 class="display">Kontakt</h3>
           <p>
-            Mitglied der {brand.unternehmen.kammer}<br>
-            Anwendbare Rechtsvorschriften: Gewerbeordnung (<a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener">www.ris.bka.gv.at</a>)
+            E-Mail: <a href={`mailto:${brand.email}`}>{brand.email}</a>
           </p>
         </div>
 
         <div class="legal-section">
-          <h3 class="display">Aufsichtsbehörde</h3>
-          <p>{brand.unternehmen.aufsichtsbehoerde}</p>
-        </div>
-
-        <div class="legal-section">
-          <h3 class="display">Streitbeilegung</h3>
-          <p>
-            Wir sind weder bereit noch verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
-          </p>
+          <h3 class="display">Offenlegung nach § 25 Mediengesetz</h3>
+          <p>Medieninhaber: {mi.firmenwortlaut}, {mi.ort}.</p>
+          <p>Grundlegende Richtung: Information über die professionelle Optimierung des betrieblichen Einkaufs für Klein- und Mittelbetriebe und über das Franchise-System 123Vorteilswelt.</p>
         </div>
 
         <div class="legal-section">
@@ -108,6 +78,13 @@ const firmenbuchZeilen = zeilenBlock([
         <div class="legal-section">
           <h3 class="display">KI-generierte Inhalte</h3>
           <p>Das Video im Kopfbereich der Franchise-Seite („123Vorteilswelt – Partner werden") wurde mit Hilfe künstlicher Intelligenz erstellt.</p>
+        </div>
+
+        <div class="legal-section">
+          <h3 class="display">Streitbeilegung</h3>
+          <p>
+            Wir sind weder bereit noch verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+          </p>
         </div>
       </div>
     </div>

@@ -56,6 +56,28 @@ export const brand = {
     franchiseEmail: 'franchise@123vorteilswelt.at',
   },
 
+  /**
+   * Betreiber der Website, solange die 123Vorteilswelt Franchise GmbH noch in
+   * Gründung ist: die Holding des UnternehmerCircle-Verbands. Sie ist damit
+   * Diensteanbieter (§ 5 ECG) und Medieninhaber (§ 25 MedienG) und wird im
+   * Impressum, im Footer-Kontakt und in der Copyright-Zeile genannt.
+   * Identisch mit den übrigen 123-Marken (z. B. 123pflege.at).
+   */
+  medieninhaber: {
+    /** Marken-/Verbandsname über dem Firmenwortlaut. */
+    verband: 'Unternehmer Circle Holding',
+    firmenwortlaut: 'UBG Holding GmbH',
+    strasse: 'Ivica-Osim-Platz 2/5',
+    plz: '8041',
+    ort: 'Graz',
+    land: 'Österreich',
+    firmenbuchnummer: 'FN 626283f',
+    firmenbuchgericht: 'Landesgericht für ZRS Graz',
+    uid: 'ATU80689319',
+    geschaeftsfuehrung: 'Alexander Flechl',
+    email: 'office@unternehmercircle.at',
+  },
+
   logo: {
     /** Relativ zu public/, ohne führenden Slash (Basis-Pfad wird von Logo.astro ergänzt). */
     src: 'logo.png',

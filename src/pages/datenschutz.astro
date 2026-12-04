@@ -18,10 +18,10 @@ const stand = 'Dezember 2026';
         <div class="legal-section">
           <h3 class="display">1 · Verantwortlicher</h3>
           <p>
-            {brand.unternehmen.firmenwortlaut}, {brand.unternehmen.strasse}, {brand.unternehmen.plz} {brand.unternehmen.ort}, {brand.unternehmen.land}.
-            Telefon: {brand.unternehmen.telefonAnzeige}.
+            {brand.medieninhaber.firmenwortlaut}, {brand.medieninhaber.strasse}, {brand.medieninhaber.plz} {brand.medieninhaber.ort}, {brand.medieninhaber.land}.
             E-Mail: <a href={`mailto:${brand.email}`}>{brand.email}</a>.
           </p>
+          <p>Die Website wird derzeit von der {brand.medieninhaber.firmenwortlaut} betrieben; die {brand.unternehmen.firmenwortlaut} befindet sich in Gründung.</p>
         </div>
 
         <div class="legal-section">

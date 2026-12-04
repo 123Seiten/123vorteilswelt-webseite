@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div>
         <h4>Kontakt</h4>
-        <p>{brand.unternehmen.firmenwortlaut}<br>{brand.unternehmen.strasse}<br>{brand.unternehmen.plz} {brand.unternehmen.ort}</p>
+        <p>{brand.medieninhaber.firmenwortlaut}<br>{brand.medieninhaber.strasse}<br>{brand.medieninhaber.plz} {brand.medieninhaber.ort}</p>
         <a href={`mailto:${brand.email}`}>{brand.email}</a>
       </div>
       <div>
@@ -26,7 +26,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </div>
     <div class="fbottom">
-      <p>© {new Date().getFullYear()} {brand.unternehmen.firmenwortlaut}</p>
+      <p>© {new Date().getFullYear()} {brand.medieninhaber.firmenwortlaut}</p>
     </div>
   </div>
 </footer>
