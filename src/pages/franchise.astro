@@ -2,11 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import TileSelect from '../components/TileSelect.astro';
 import FranchiseBewerbung from '../components/FranchiseBewerbung.astro';
+import SiegelStreifen from '../components/SiegelStreifen.astro';
 import HintergrundBild from '../components/HintergrundBild.astro';
 import PraxisFall from '../components/PraxisFall.astro';
 import Anteilsbalken from '../components/Anteilsbalken.astro';
 import Icon from '../components/Icon.astro';
+import SchirmherrenRaster from '../components/SchirmherrenRaster.astro';
+import { SCHIRM_TITEL, SCHIRM_EINLEITUNG } from '../config/schirmherren';
 import { brand } from '../config/brand';
+import '../styles/schirmherren.css';
+import '../styles/schirmherren-projekt.css';
 
 const base = import.meta.env.BASE_URL;
 
@@ -65,6 +70,8 @@ const regionen = [
       </div>
     </div>
   </section>
+
+  <SiegelStreifen />
 
   <!-- MARKTPOTENZIAL -->
   <section class="band band--grey">
@@ -218,6 +225,16 @@ const regionen = [
         verkauft, kurze Entscheidungswege beim Kunden und wiederkehrende Erträge durch die jährliche
         Neuverhandlung – mehr Zeit für das, was du am besten kannst: Kunden gewinnen und betreuen.
       </p>
+    </div>
+  </section>
+
+  <!-- GETRAGEN VON STARKEN PARTNERN (Schirmherrschaften des Verbands) -->
+  <section class="band band--grey" aria-labelledby="partnerTitel">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2 class="display" id="partnerTitel">{SCHIRM_TITEL}</h2>
+      <p class="lead">{SCHIRM_EINLEITUNG}</p>
+      <SchirmherrenRaster />
     </div>
   </section>
 

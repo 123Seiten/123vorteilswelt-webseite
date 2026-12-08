@@ -1,0 +1,117 @@
+---
+/**
+ * Siegel-Streifen mit Info-Fenster · Skill 123skill-silbersiegel
+ * Herkunft: 123pflege.at, live seit 08.12.2026 (von Peter freigegeben).
+ *
+ * Schmales graues Band mit dem Silber-Unternehmenszertifikat des
+ * UnternehmerCircle-Verbands. Zwei Wege ins Info-Fenster: ein Klick aufs Siegel
+ * und der kleine graue Link [Info] darunter.
+ *
+ * Braucht: assets/siegel.css (global eingebunden) und das Siegelbild unter
+ * src/assets/silber-zertifikat.png (oder per Prop `bild` ein anderes).
+ *
+ * Wettbewerbsrecht: Das Siegel betrifft die UNTERNEHMENSFÜHRUNG, nicht die
+ * Qualität der Leistung. Keine Zusätze wie „geprüfte Pflege" o. Ä. Das Band
+ * bleibt ohne Werbe-Knopf – der Weg zum Lead bleibt der Rechner bzw. Funnel.
+ * Der Link im Fenster führt bewusst nach außen zum Verband, in einem neuen Tab.
+ */
+import { getImage } from 'astro:assets';
+import standardSiegel from '../assets/silber-zertifikat.png';
+
+interface Props {
+  /** Anderes Siegelbild (importierte Bilddatei). Standard: src/assets/silber-zertifikat.png */
+  bild?: ImageMetadata;
+  /** Alternativtext des Siegels */
+  alt?: string;
+  /** Zusätzliche Klassen am <section>, z. B. "siegel-einstieg" oder "band--grau" */
+  klassen?: string;
+  /** Ziel des Links im Fenster */
+  link?: string;
+}
+
+const {
+  bild = standardSiegel,
+  alt = 'Siegel: Silber-Unternehmenszertifikat des UnternehmerCircle-Verbands Österreich',
+  klassen = '',
+  link = 'https://www.unternehmercircle.at/vorteile',
+} = Astro.props;
+
+// Anzeige höchstens 112 px breit → WebP in doppelter Auflösung, PNG als Rückfallebene.
+const webp = await getImage({ src: bild, width: 224, format: 'webp' });
+const png = await getImage({ src: bild, width: 224, format: 'png' });
+// Im Info-Fenster doppelt so groß (224 px) → Quelle entsprechend 448 px.
+const webpGross = await getImage({ src: bild, width: 448, format: 'webp' });
+const pngGross = await getImage({ src: bild, width: 448, format: 'png' });
+---
+<section class:list={['siegel-streifen', klassen]} aria-label="Auszeichnung" data-siegel>
+  <div class="siegel-wrap">
+    <div class="siegel-streifen-innen">
+      <!-- Das Siegel öffnet dasselbe Fenster wie der Link. Bewusst KEIN <button>:
+           Ein Knopf bekäme beim Fokus den Fokusring der Seite, und um das Siegel soll
+           keine Umrandung liegen (Peter, 08.12.2026). Es ist deshalb eine reine
+           Maus-/Tipp-Fläche; mit der Tastatur führt [Info] daneben ins selbe Fenster. -->
+      <div class="siegel-bild" data-siegel-bild>
+        <picture>
+          <source type="image/webp" srcset={webp.src} />
+          <img src={png.src} alt={alt} width="112" height="116" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <!-- „des" hängt per geschütztem Leerzeichen am Verbandsnamen: am Handy rutscht es
+           so mit in die zweite Zeile, statt allein hinter der fetten Zeile zu stehen. -->
+      <div class="siegel-streifen-text">
+        <p><strong>Silber-Unternehmenszertifikat</strong> des&nbsp;UnternehmerCircle-Verbands Österreich – für herausragende Unternehmensführung.</p>
+        <!-- Knopf, kein <a>: Es wird nichts aufgerufen, sondern ein Fenster geöffnet. -->
+        <button type="button" class="siegel-info" aria-haspopup="dialog" data-siegel-auf>[Info]</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="siegel-dialog" data-siegel-dialog aria-label="Über den UnternehmerCircle-Verband Österreich">
+    <button type="button" class="siegel-dialog-zu" data-siegel-zu aria-label="Fenster schließen">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+    <div class="siegel-dialog-inhalt">
+      <picture>
+        <source type="image/webp" srcset={webpGross.src} />
+        <img src={pngGross.src} alt={alt} width="224" height="231" decoding="async" />
+      </picture>
+      <!-- Wortlaut des Verbands (von Peter geliefert, 08.12.2026), unverändert.
+           Nur der Absatzumbruch ist von uns. Sie-Form – auf einer Du-Seite mit Peter klären. -->
+      <p>Der UnternehmerCircle ist die Gemeinschaft für Unternehmerinnen und Unternehmer in Österreich, die gestalten, Verantwortung tragen und ihr Unternehmen konsequent weiterentwickeln. Wir verbinden Wissen, Umsetzungskraft und ein starkes Netzwerk.</p>
+      <p>Sie sind Unternehmerin oder Unternehmer in Österreich? Werden Sie jetzt Mitglied und bringen Sie sich ein:</p>
+      <p class="siegel-dialog-link">
+        <a href={link} target="_blank" rel="noopener noreferrer">
+          www.unternehmercircle.at/vorteile<span class="siegel-sr"> (öffnet in einem neuen Tab)</span>
+        </a>
+      </p>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  // Gleiche Logik wie assets/siegel.js (Nicht-Astro-Fassung) – Änderungen dort nachziehen.
+  // Läuft einmal pro Seite, die Komponente könnte aber mehrfach vorkommen → über alle Bänder gehen.
+  document.querySelectorAll('[data-siegel]').forEach((streifen) => {
+    const dialog = streifen.querySelector('[data-siegel-dialog]');
+    const auf = streifen.querySelector('[data-siegel-auf]');
+    if (!dialog || !auf || typeof dialog.showModal !== 'function') return;
+
+    auf.addEventListener('click', () => dialog.showModal());
+    // Zweiter Weg: Klick aufs Siegel. Nicht fokussierbar (siehe Kommentar oben),
+    // der Fokus kehrt deshalb immer auf [Info] zurück.
+    streifen.querySelector('[data-siegel-bild]')?.addEventListener('click', () => dialog.showModal());
+    streifen.querySelector('[data-siegel-zu]')?.addEventListener('click', () => dialog.close());
+
+    // Klick auf die Fläche außen herum schließt. Der Klick trifft dann das <dialog>
+    // selbst, nicht seinen Inhalt – deshalb die Prüfung auf das Ziel.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    // Nach dem Schließen (auch per Escape) zurück auf den Knopf, damit die Tastatur
+    // nicht am Seitenanfang landet.
+    dialog.addEventListener('close', () => auf.focus());
+  });
+</script>

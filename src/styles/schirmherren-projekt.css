@@ -1,0 +1,18 @@
+/* ===========================================================================
+   Schirmherren-Raster an die CI von 123vorteilswelt.at anbinden.
+   Die Seite hat keine --beere/--rose/--anthrazit-Variablen, sonst griffen in
+   schirmherren.css die Beeren-Rückfallwerte. Akzent daher auf CI-Grün.
+   Muss NACH schirmherren.css geladen werden (gleiche Spezifität, späterer Sieg).
+   =========================================================================== */
+.sh-raster {
+  --sh-text: var(--ink);               /* Namen */
+  --sh-text-2: var(--grey-700);        /* Einleitung und Kurzsatz */
+  --sh-akzent: var(--brand);           /* Ring in kräftigem CI-Grün wie die Trennlinien */
+  --sh-flaeche: var(--brand-tint);     /* zarte Grün-Tönung beim Überfahren statt Rosé */
+  /* Luft zwischen Einleitungstext und erster Porträtreihe (mind. 100 px). */
+  margin-top: clamp(100px, 8vw, 124px);
+}
+/* Die Funktionszeile ist kleine Schrift (0,82 rem): dunkleres CI-Grün für Kontrast ≥ 4,5:1. */
+.sh-funktion {
+  color: var(--brand-dark);
+}

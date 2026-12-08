@@ -70,6 +70,73 @@ export const BILDER = {
     quelle: 'Canva Pro',
     kiGeneriert: false,
   },
+
+  // --- Silber-Unternehmenszertifikat (Siegel-Band, Start- und Franchise-Seite) ---
+  'silber-zertifikat': {
+    datei: 'silber-zertifikat.png',
+    alt: 'Siegel: Silber-Unternehmenszertifikat des UnternehmerCircle-Verbands Österreich',
+    beschreibung: 'Silber-Unternehmenszertifikat des UnternehmerCircle-Verbands Österreich',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+
+  // --- Schirmherrschaften des UnternehmerCircle-Verbands (Franchise-Seite) ---
+  schirmHorvath: {
+    datei: 'schirm-horvath.png',
+    alt: 'Porträt Sascha Horvath',
+    beschreibung: 'Schirmherrschaft: Porträt Sascha Horvath',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmRosinger: {
+    datei: 'schirm-rosinger.png',
+    alt: 'Porträt Alexandra Rosinger',
+    beschreibung: 'Schirmherrschaft: Porträt Alexandra Rosinger',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmStrache: {
+    datei: 'schirm-strache.png',
+    alt: 'Porträt Heinz-Christian Strache',
+    beschreibung: 'Schirmherrschaft: Porträt Heinz-Christian Strache',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmDoenmez: {
+    datei: 'schirm-doenmez.png',
+    alt: 'Porträt Efgani Dönmez',
+    beschreibung: 'Schirmherrschaft: Porträt Efgani Dönmez',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmKaltenborn: {
+    datei: 'schirm-kaltenborn.png',
+    alt: 'Porträt Monisha Kaltenborn',
+    beschreibung: 'Schirmherrschaft: Porträt Monisha Kaltenborn',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmFischl: {
+    datei: 'schirm-fischl.png',
+    alt: 'Porträt Harald Fischl',
+    beschreibung: 'Schirmherrschaft: Porträt Harald Fischl',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmGlawischnig: {
+    datei: 'schirm-glawischnig.png',
+    alt: 'Porträt Dr. Eva Glawischnig',
+    beschreibung: 'Schirmherrschaft: Porträt Dr. Eva Glawischnig',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
+  schirmSchnabl: {
+    datei: 'schirm-schnabl.png',
+    alt: 'Porträt Franz Schnabl',
+    beschreibung: 'Schirmherrschaft: Porträt Franz Schnabl',
+    quelle: 'UnternehmerCircle-Verband',
+    kiGeneriert: false,
+  },
 } as const satisfies Record<string, BildEintrag>;
 
 export type BildKey = keyof typeof BILDER;

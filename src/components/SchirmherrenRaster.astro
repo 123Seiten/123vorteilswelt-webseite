@@ -1,0 +1,49 @@
+---
+/**
+ * Runde Porträts in einem Raster, der Kurzsatz klappt auf Wunsch auf.
+ * Vorbild: 123pflege.at/franchise, Abschnitt „Getragen von starken Partnern".
+ *
+ * Der Knopf trägt Name und Funktion – so ist für Screenreader klar, wessen Satz
+ * sich öffnet, und am Handy ist die Tippfläche von selbst über 44 px hoch.
+ * Titel und Einleitung sind Props: Wer sie weglässt, bekommt nur das Raster.
+ */
+import { SCHIRMHERREN } from '../config/schirmherren';
+import SchirmFoto from './SchirmFoto.astro';
+
+interface Props {
+  titel?: string;
+  einleitung?: string;
+  /** Eindeutig, wenn das Raster mehrfach auf einer Seite steht */
+  id?: string;
+}
+const { titel, einleitung, id = 'sh' } = Astro.props;
+---
+{titel && <h3 class="sh-titel">{titel}</h3>}
+{einleitung && <p class="sh-einleitung">{einleitung}</p>}
+
+<ul class="sh-raster" role="list" data-sh>
+  {SCHIRMHERREN.map((person, i) => (
+    <li class="sh-karte">
+      <SchirmFoto person={person} class="sh-foto--rund" loading={i < 4 ? 'eager' : 'lazy'} />
+      <button type="button" class="sh-knopf" aria-expanded="false" aria-controls={`${id}-satz-${i}`}>
+        <span class="sh-name">{person.name}</span>
+        <span class="sh-funktion">{person.funktion}</span>
+      </button>
+      <div class="sh-satz" id={`${id}-satz-${i}`}>
+        <p class="sh-kurz">{person.kurz}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<script>
+  document.querySelectorAll('[data-sh]').forEach((liste) => {
+    liste.querySelectorAll('.sh-knopf').forEach((knopf) => {
+      knopf.addEventListener('click', () => {
+        const offen = knopf.getAttribute('aria-expanded') === 'true';
+        knopf.setAttribute('aria-expanded', String(!offen));
+        knopf.closest('.sh-karte')?.classList.toggle('ist-offen', !offen);
+      });
+    });
+  });
+</script>

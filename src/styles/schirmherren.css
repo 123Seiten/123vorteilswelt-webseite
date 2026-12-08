@@ -1,0 +1,101 @@
+/* =========================================================================
+   Schirmherrschaften – runde Porträts mit angeglichenen Köpfen
+   Vorbild: 123pflege.at/franchise (live seit 08.12.2026, von Peter freigegeben)
+
+   Eigenständig: braucht KEINE Klasse der Zielseite (kein .wrap, .band, .sr-only).
+   Farben und Zeiten kommen aus den CI-Variablen der Seite, wo es sie gibt –
+   sonst greifen die Rückfallwerte im Block „Stellschrauben".
+   ========================================================================= */
+
+/* ---------- Stellschrauben ---------- */
+.sh-raster,
+.sh-titel,
+.sh-einleitung{
+  /* Farben: erst die CI-Variable der Seite, dann der Rückfallwert */
+  --sh-text:      var(--anthrazit, #1D1D1B);   /* Namen */
+  --sh-text-2:    var(--text-2,    #5C5658);   /* Einleitung und Kurzsatz */
+  --sh-akzent:    var(--beere,     #B5175A);   /* Ring und Funktionszeile */
+  --sh-flaeche:   var(--rose,      #FBEFF4);   /* zarte Fläche beim Überfahren */
+
+  /* Maße */
+  --sh-groesse:   180px;  /* größter Durchmesser eines Porträts */
+  --sh-ring:      2px;    /* Stärke des Rings */
+  --sh-spalten:   4;      /* Spalten am Desktop (8 Köpfe gehen in 4 oder 2 glatt auf) */
+  --sh-umbruch:   699px;  /* darunter zwei Spalten */
+
+  /* Bewegung */
+  --sh-dauer:     var(--dauer, .32s);
+  --sh-ease:      var(--ease-out, cubic-bezier(.23,1,.32,1));
+}
+
+/* ---------- Überschrift und Einleitung ---------- */
+.sh-titel{font-weight:500;font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.3;
+  color:var(--sh-text);margin-top:clamp(36px,5vw,64px)}
+.sh-einleitung{max-width:62ch;color:var(--sh-text-2);margin:12px 0 clamp(26px,3.4vw,40px)}
+
+/* ---------- Porträtrahmen: alle Köpfe gleich groß an derselben Stelle ----------
+   Die Freisteller zeigen die Köpfe unterschiedlich groß und nicht mittig.
+   Drei gemessene Werte je Person rücken sie zurecht (werkzeuge/kopf-messen.py):
+     --fokus-x    waagrechte Kopfmitte in % der Bildbreite
+     --zoom       Vergrößerung, 1 = Originalgröße
+     --kopf-oben  Oberkante des Kopfes in % der Bildhöhe
+   --sh-hochformat ist Bildhöhe/Bildbreite (bei 655 × 676 px also 1.032) und
+   rechnet die Höhenprozente auf den quadratischen Rahmen um. Alle Bilder gleich
+   groß? Dann einmal hier setzen. Sonst je Bild mitgeben. */
+.sh-foto{position:relative;display:block;overflow:hidden;aspect-ratio:1}
+.sh-foto img{position:absolute;left:50%;
+  top:calc(5% - var(--kopf-oben,7%) * var(--zoom,1) * var(--sh-hochformat,1.032));
+  width:calc(var(--zoom,1) * 100%);max-width:none;height:auto;
+  transform:translateX(calc(-1 * var(--fokus-x,50%)))}
+
+/* ---------- Beschriftung ---------- */
+.sh-name{font-weight:500;font-size:1.02rem;line-height:1.25;color:var(--sh-text)}
+/* Die Akzentfarbe steht hier klein – darum Gewicht 500, damit sie trägt.
+   Bei 123pflege ist das zusätzlich Vorschrift (Beere als Schrift nur groß oder fett). */
+.sh-funktion{font-weight:500;font-size:.82rem;line-height:1.35;color:var(--sh-akzent)}
+.sh-kurz{font-size:.88rem;line-height:1.5;color:var(--sh-text-2)}
+
+/* ---------- Raster ---------- */
+.sh-raster{list-style:none;margin:0;padding:0;display:grid;
+  gap:clamp(14px,1.8vw,22px);
+  grid-template-columns:repeat(var(--sh-spalten),minmax(0,1fr));align-items:start}
+/* Acht Köpfe gehen in 4 oder 2 Spalten glatt auf – drei ließen in der letzten Reihe
+   eine Lücke (gesehen bei 768 px). Darum direkt von vier auf zwei. */
+@media(max-width:699px){.sh-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Kreis ohne Fläche, nur ein zarter Ring ----------
+   Der Freisteller steht direkt auf dem Untergrund (Peter, 08.12.2026:
+   „nicht mit eingefärbtem Hintergrund, sondern zarte Umrandung in Beere").
+   Der Ring liegt als inset-Schatten auf dem Bildrand: kein Rahmen, der die Größe
+   verändert, kein Schlagschatten, der unter einer durchsichtigen Fläche
+   seltsam aussieht. */
+.sh-karte{display:grid;justify-items:center;text-align:center;gap:8px}
+.sh-foto--rund{border-radius:50%;width:min(100%,var(--sh-groesse));background:none;
+  box-shadow:inset 0 0 0 var(--sh-ring) var(--sh-akzent)}
+
+.sh-knopf{display:grid;gap:3px;justify-items:center;border:0;background:none;font:inherit;
+  padding:6px 8px;border-radius:14px;cursor:pointer;transition:background .16s ease}
+.sh-knopf:hover{background:var(--sh-flaeche)}
+
+/* Aufklappen ohne feste Höhe: 0fr → 1fr. Eine feste max-height würde lange Sätze
+   abschneiden oder kurze mit Luft stehen lassen.
+   Drei Wege öffnen denselben Satz: Maus (hover), Tastatur (focus-visible),
+   Finger (Klasse .ist-offen vom Skript, zusammen mit aria-expanded).
+
+   Tastatur bewusst über :has(… :focus-visible) und NICHT über :focus-within:
+   Ein Klick oder Tipp setzt den Fokus auf den Knopf. Mit :focus-within bleibt der
+   Satz dadurch offen stehen, obwohl aria-expanded schon wieder false ist – am Handy
+   schließt das zweite Antippen dann sichtbar nichts. :focus-visible greift nur bei
+   Tastaturbedienung und löst genau das. (Gefunden am 08.12.2026 mit
+   pruefen/schirm-pruefen.mjs an der laufenden Seite.) */
+.sh-satz{display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows var(--sh-dauer) var(--sh-ease),opacity var(--sh-dauer) ease}
+.sh-satz > *{overflow:hidden;margin:0}
+.sh-karte:hover .sh-satz,
+.sh-karte:has(.sh-knopf:focus-visible) .sh-satz,
+.sh-karte.ist-offen .sh-satz{grid-template-rows:1fr;opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  .sh-satz{transition:none}
+  .sh-knopf{transition:none}
+}

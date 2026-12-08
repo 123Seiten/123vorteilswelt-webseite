@@ -1,0 +1,55 @@
+---
+/**
+ * Porträt mit angeglichenem Kopf – eigenständige Fassung für beliebige Astro-Projekte.
+ *
+ * Braucht KEINE Projekt-Konfiguration: Die Datei wird über ihren Dateinamen in
+ * src/assets/ gesucht (auch in Unterordnern). Die drei Werte fokusX / zoom / kopfOben
+ * kommen aus schirmherren.ts und stammen aus werkzeuge/kopf-messen.py.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { Schirmherr } from '../config/schirmherren';
+
+interface Props {
+  person: Schirmherr;
+  class?: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  person,
+  class: klass,
+  sizes = '(min-width:1000px) 300px, (min-width:700px) 33vw, 45vw',
+  loading = 'lazy',
+} = Astro.props;
+
+// Rekursiv über src/assets, damit der Ordnername des Zielprojekts egal ist.
+const dateien = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{jpeg,jpg,png,webp,avif}',
+  { eager: true }
+);
+const treffer = Object.keys(dateien).filter((p) => p.endsWith('/' + person.datei));
+if (treffer.length === 0) {
+  throw new Error(
+    `SchirmFoto: "${person.datei}" liegt nicht unter src/assets/. Gefunden: ` +
+      Object.keys(dateien).join(', ')
+  );
+}
+if (treffer.length > 1) {
+  throw new Error(
+    `SchirmFoto: "${person.datei}" gibt es mehrfach (${treffer.join(', ')}) – Dateinamen eindeutig machen.`
+  );
+}
+const quelle = dateien[treffer[0]].default;
+
+// Hochformat-Faktor je Bild: rechnet die Höhenprozente auf den quadratischen Rahmen um.
+const hochformat = (quelle.height / quelle.width).toFixed(3);
+const alt = person.alt ?? `Porträt ${person.name}`;
+---
+<span
+  class:list={['sh-foto', klass]}
+  style={`--fokus-x:${person.fokusX}%;--zoom:${person.zoom};--kopf-oben:${person.kopfOben}%;--sh-hochformat:${hochformat}`}
+>
+  <Image src={quelle} alt={alt} widths={[328, 480, 655]} sizes={sizes} format="webp" loading={loading} />
+</span>

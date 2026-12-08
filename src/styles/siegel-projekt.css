@@ -1,0 +1,17 @@
+/* ===========================================================================
+   Siegel-Band an die CI von 123vorteilswelt.at anbinden.
+   Die Seite benennt ihre CI-Variablen anders als die Rückfallwerte in
+   siegel.css (--grey-100 statt --grau-flaeche, --brand statt --beere …).
+   Ohne diese Anbindung bliebe vor allem der Link im Fenster im Beeren-Ton
+   #b5175a statt im CI-Grün. Nur Variablen – kein Eingriff in siegel.css.
+   Muss NACH siegel.css geladen werden (gleiche Spezifität, späterer Sieg).
+   =========================================================================== */
+.siegel-streifen,
+.siegel-dialog {
+  --siegel-flaeche: var(--grey-100);     /* Band-Hintergrund = CI-Grau */
+  --siegel-text: var(--grey-700);        /* Fließtext im Band */
+  --siegel-stark: var(--ink);            /* fette Zeile, Hover */
+  --siegel-weiss: var(--white);          /* Fenster-Hintergrund */
+  --siegel-akzent: var(--brand-dark);    /* Link im Fenster = CI-Grün, dunkel für Kontrast auf Weiß */
+  --siegel-radius: 10px;                 /* Eckenradius wie die übrigen Karten der Seite */
+}
