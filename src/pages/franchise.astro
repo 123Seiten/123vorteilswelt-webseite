@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import TileSelect from '../components/TileSelect.astro';
 import FranchiseBewerbung from '../components/FranchiseBewerbung.astro';
 import SiegelStreifen from '../components/SiegelStreifen.astro';
+import Hero123 from '../components/Hero123.astro';
+import FranchiseVideoKarte from '../components/FranchiseVideoKarte.astro';
 import HintergrundBild from '../components/HintergrundBild.astro';
 import PraxisFall from '../components/PraxisFall.astro';
 import Anteilsbalken from '../components/Anteilsbalken.astro';
@@ -12,8 +14,6 @@ import { SCHIRM_TITEL, SCHIRM_EINLEITUNG } from '../config/schirmherren';
 import { brand } from '../config/brand';
 import '../styles/schirmherren.css';
 import '../styles/schirmherren-projekt.css';
-
-const base = import.meta.env.BASE_URL;
 
 const regionen = [
   'Burgenland',
@@ -37,48 +37,40 @@ const regionen = [
 >
 
   <!-- HERO — Die Idee -->
-  <section class="hero">
-    <HintergrundBild eintrag="franchise-hero-bg" class="hero-bg-layer" loading="eager" />
-    <div class="hero-bg-overlay" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Deine Chance</p>
-        <h1 class="display">Sei die <em>Einkaufsabteilung</em> für Kleinbetriebe.</h1>
-        <p class="hero-sub">
-          Verhilf kleinen und mittelständischen Betrieben zu Top-Einkaufskonditionen und sichere dir attraktive Provisionen.
-        </p>
-        <div class="hero-cta">
-          <a class="btn" href="#regionen">Franchise-Partner werden</a>
-        </div>
-        <p class="btn-note">Unverbindlich · Eigene Region · Ohne Vorabinvestition in Ware</p>
-        <div class="hero-facts">
-          <span class="fact"><b>738.000</b>&nbsp;Unternehmen in Österreich</span>
-          <span class="fact"><b>99,7&nbsp;%</b>&nbsp;davon Klein- und Mittelbetriebe</span>
-          <span class="fact"><b>10–15&nbsp;%</b>&nbsp;Ersparnis pro Kunde</span>
-        </div>
-      </div>
-
-      <div class="hero-video">
-        <video id="franchiseVid" class="hero-video-el" playsinline autoplay muted loop preload="metadata"
-               poster={`${base}video/franchise-partner-poster.jpg`}>
-          <source src={`${base}video/franchise-partner.mp4`} type="video/mp4" />
-        </video>
-        <div class="hero-video-ctrls">
-          <button type="button" class="vbtn" id="vSound" aria-pressed="false" aria-label="Ton einschalten"><span class="vlabel">Ton an</span></button>
-          <button type="button" class="vbtn" id="vRestart" aria-label="Video neu starten"><span class="vlabel">Neu starten</span></button>
+  <Hero123
+    class="hero123--franchise"
+    bild="franchise-hero-bg.jpg"
+    alt="Fünf Personen in Warnwesten gehen durch eine Lagerhalle mit hohen Regalen"
+    dach="Deine Chance"
+    titel="Sei die <em>Einkaufs&shy;abteilung</em> für Kleinbetriebe."
+    unterzeile="Verhilf kleinen und mittelständischen Betrieben zu Top-Einkaufskonditionen und sichere dir attraktive Provisionen."
+    merkmale={[
+      "<span><b>738.000</b> Betriebe in Österreich</span>",
+      "<span><b>99,7&nbsp;%</b> sind KMU</span>",
+      "<span><b>10–15&nbsp;%</b> Ersparnis</span>",
+    ]}
+    variante="hoch"
+    unterkante="390px"
+    fokus={{ standard: "40% 80%", ab1000: "50% 80%", ab1280: "50% 78%", bis599: "38% 80%" }}
+    drehpunkt="45% 80%"
+  >
+    <FranchiseVideoKarte slot="karte" />
+    <SiegelStreifen slot="unten" klassen="siegel-einstieg" />
+    <!-- Überschrift zum Marktpotenzial: am Desktop links neben der Video-Kachel -->
+    <div slot="unten" class="markt-kopf">
+      <div class="wrap">
+        <div class="markt-kopf-text">
+          <div class="rule"></div>
+          <p class="eyebrow">Marktpotenzial</p>
+          <h2 class="display">Dieser Markt ist noch nicht erschlossen.</h2>
         </div>
       </div>
     </div>
-  </section>
+  </Hero123>
 
-  <SiegelStreifen />
-
-  <!-- MARKTPOTENZIAL -->
-  <section class="band band--grey">
+  <!-- MARKTPOTENZIAL: Text und Kennzahlen in voller Breite -->
+  <section class="band markt-inhalt">
     <div class="wrap">
-      <div class="rule"></div>
-      <p class="eyebrow">Marktpotenzial</p>
-      <h2 class="display">Ein Markt, der noch niemandem gehört.</h2>
       <p class="lead">
         Österreichs Wirtschaft besteht fast vollständig aus kleinen und mittleren Unternehmen. Sie stehen für
         56&nbsp;% der Bruttowertschöpfung der marktorientierten Wirtschaft – haben aber selten die Zeit, das
@@ -417,17 +409,3 @@ const regionen = [
   <FranchiseBewerbung />
 
 </Layout>
-
-<script>
-  const v = document.getElementById('franchiseVid');
-  const s = document.getElementById('vSound');
-  const r = document.getElementById('vRestart');
-  if (v && s) s.addEventListener('click', () => {
-    v.muted = !v.muted;
-    s.setAttribute('aria-pressed', String(!v.muted));
-    s.querySelector('.vlabel').textContent = v.muted ? 'Ton an' : 'Ton aus';
-    s.setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten');
-    if (!v.muted) v.play?.();
-  });
-  if (v && r) r.addEventListener('click', () => { v.currentTime = 0; v.play?.(); });
-</script>

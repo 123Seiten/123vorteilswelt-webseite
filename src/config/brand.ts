@@ -81,6 +81,8 @@ export const brand = {
   logo: {
     /** Relativ zu public/, ohne führenden Slash (Basis-Pfad wird von Logo.astro ergänzt). */
     src: 'logo.png',
+    /** Fürs Handy: dasselbe Logo ohne Slogan. */
+    srcKlein: 'logo-ohne-slogan.png',
   },
 
   /**

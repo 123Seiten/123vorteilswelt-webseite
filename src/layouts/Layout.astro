@@ -9,6 +9,7 @@ import '../styles/siegel.css';
 import '../styles/siegel-projekt.css';
 import '../styles/hero123.css';
 import '../styles/hero123-projekt.css';
+import '../styles/schriften-test.css'; // Schrift-Test: diese Zeile entfernen = alte Schriften
 
 interface Props {
   title?: string;
@@ -35,6 +36,7 @@ const {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content={brand.colors.brand}>
 <title>{title}</title>
 <link rel="icon" href={`${base}favicon.ico`} sizes="any">
 <link rel="icon" type="image/png" href={`${base}favicon.png`}>

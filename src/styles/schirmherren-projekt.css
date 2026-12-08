@@ -16,3 +16,9 @@
 .sh-funktion {
   color: var(--brand-dark);
 }
+/* Sehr schmale Handys: lange Wörter wie „Aufsichtsratsvorsitzende“ umbrechen,
+   sonst lässt sich die ganze Seite seitlich verschieben */
+@media (max-width: 359px) {
+  .sh-raster li, .sh-raster .sh-knopf { min-width: 0; max-width: 100% }
+  .sh-name, .sh-funktion, .sh-kurz { min-width: 0; max-width: 100%; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere }
+}

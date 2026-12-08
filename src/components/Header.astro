@@ -27,8 +27,9 @@ const {
     </nav>
     <div class="header-actions">
       {!hideCta && <a class="btn btn--sm header-cta" href={ctaHref}>{ctaLabel}</a>}
-      <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Menü öffnen">
+      <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileNav">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span>Menü</span>
       </button>
     </div>
   </div>
@@ -42,6 +43,15 @@ const {
 </header>
 
 <script>
+  // Beim Scrollen weicht die Linie unter der Menüleiste einem Schatten
+  (function () {
+    var kopf = document.querySelector('header');
+    if (!kopf) return;
+    function pruefen() { kopf.classList.toggle('ist-gescrollt', window.scrollY > 8); }
+    window.addEventListener('scroll', pruefen, { passive: true });
+    pruefen();
+  })();
+
   (function () {
     var toggle = document.getElementById('navToggle');
     var panel = document.getElementById('mobileNav');

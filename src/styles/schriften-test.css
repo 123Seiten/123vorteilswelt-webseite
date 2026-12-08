@@ -1,0 +1,33 @@
+/* SCHRIFT-TEST: Agdasima + Kanit (Skill 123skill-schriften)
+   Abschalten: die Import-Zeile in src/layouts/Layout.astro entfernen. Dann gelten wieder
+   Big Shoulders Display + Inter. */
+@import '@fontsource/agdasima/latin-400.css';
+@import '@fontsource/agdasima/latin-700.css';
+@import '@fontsource/kanit/latin-300.css';
+@import '@fontsource/kanit/latin-400.css';
+@import '@fontsource/kanit/latin-500.css';
+@import '@fontsource/kanit/latin-600.css';
+
+:root{
+  --f-head:'Agdasima','Kanit',sans-serif;
+  --f-text:'Kanit',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* Größenstufen der 123-Serie: Fließtext 19 px leicht, halbfett = 500 */
+body{font-weight:300;font-size:1.1875rem}
+strong,b{font-weight:500}
+/* min(…, vw): lange Wörter wie „Verdienstmöglichkeiten“ passen auch auf 320 px */
+h2.display{font-size:min(clamp(2.4rem,4.4vw,3.5rem),9vw);line-height:1}
+h3.display{font-size:clamp(1.8rem,2.6vw,2.2rem);line-height:1.05}
+.lead{font-size:clamp(1.2rem,1.7vw,1.4rem);line-height:1.5}
+
+/* Agdasima erst ab 28 px: kleinere Überschriften laufen in Kanit */
+footer h4,.sheet-head strong,.order-head strong{font-family:var(--f-text);font-weight:500}
+
+/* Agdasima hat nur 400 und 700 */
+.hero123 h1{font-weight:700}
+
+/* Platz unter dem Franchise-Foto für die etwas höhere Überschrift */
+@media (min-width:1000px){ .hero123.hero123--franchise{min-height:calc(var(--hero123-h) + 408px)} }
+/* ganz schmale Handys: „Einsparpotenzial“ im Rechnerkopf */
+@media (max-width:359px){ .er-kopf.er-kopf.er-kopf.er-kopf h3{font-size:1.15rem} }

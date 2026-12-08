@@ -1,0 +1,164 @@
+---
+/**
+ * Aktionskarte im Hero der Franchise-Seite: Hochkant-Video, darunter der Bewerbungs-Knopf.
+ * Zugeklappt ist nur der obere Teil des Videos zu sehen (Quadrat), ausgeklappt alles samt
+ * der unten eingebrannten Untertitel. Die Bedienknöpfe liegen deshalb oben.
+ */
+const base = import.meta.env.BASE_URL;
+---
+<div class="fv-karte einstieg123-2" data-fv>
+  <div class="fv-rahmen">
+    <button type="button" class="fv-klapp" data-fv-klapp aria-expanded="false" aria-controls="fvFenster">
+      <span>Ganzes Video ausklappen</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+    </button>
+    <div class="fv-buehne">
+    <div class="fv-fenster" id="fvFenster">
+      <video class="fv-video" playsinline muted loop preload="none"
+             poster={`${base}video/franchise-partner-poster.jpg`}
+             aria-label="Video: 123Vorteilswelt – Partner werden">
+        <source src={`${base}video/franchise-partner.mp4`} type="video/mp4" />
+      </video>
+    </div>
+    <div class="fv-knoepfe">
+      <button type="button" class="fv-knopf fv-knopf--rund fv-lauf" data-fv-lauf aria-label="Video abspielen">
+        <svg class="fv-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+        <svg class="fv-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+      </button>
+      <button type="button" class="fv-knopf fv-ton" data-fv-ton aria-pressed="false">Ton an</button>
+      <button type="button" class="fv-knopf fv-knopf--rund" data-fv-neu aria-label="Video neu starten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.7 9h2.2A5 5 0 1 0 12 7c-1.4 0-2.6.6-3.5 1.5L11 11H4V4l3 3a7 7 0 0 1 5-2z"/></svg>
+      </button>
+    </div>
+    </div>
+  </div>
+  <a class="btn fv-cta" href="#regionen">Franchise-Partner werden</a>
+  <p class="fv-hinweis">Unverbindlich · Eigene Region · Ohne Vorabinvestition in Ware</p>
+</div>
+
+<style>
+  .fv-karte{
+    box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+    background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+    padding:30px 34px 28px;box-shadow:0 24px 50px -34px rgba(29,29,27,.45);
+  }
+  /* Video so breit wie die Kachel. Die Höhe des Fensters steuert padding-top (Anteil der Breite). */
+  .fv-rahmen{width:100%;scroll-margin-top:6px}
+  .fv-buehne{position:relative}
+  .fv-fenster{position:relative;overflow:hidden;height:0;padding-top:100%;border-radius:0 0 10px 10px;background:#000;transition:padding-top .35s ease}
+  .fv-video{position:absolute;top:0;left:0;display:block;width:100%;aspect-ratio:480/854;object-fit:cover}
+  /* Desktop: eingeklappt nur ein flacher Ausschnitt (16:10 statt quadratisch) */
+  @media(min-width:1000px){ .fv-fenster{padding-top:62.5%} }
+  /* ausgeklappt: ganzes Video, weiterhin in voller Kachelbreite */
+  .fv-karte.ist-offen .fv-fenster{padding-top:177.917%}
+
+  .fv-klapp{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;
+    border:1px solid var(--grey-300);border-radius:10px 10px 0 0;cursor:pointer;
+    background:var(--grey-100);color:var(--ink);font:600 .88rem/1.2 var(--f-text,'Inter',sans-serif);
+  }
+  .fv-klapp:hover{color:var(--brand-dark)}
+  .fv-klapp:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+  .fv-klapp svg{width:18px;height:18px;transition:transform .35s ease}
+  .fv-karte.ist-offen .fv-klapp svg{transform:rotate(180deg)}
+  @media(prefers-reduced-motion:reduce){ .fv-fenster,.fv-klapp svg{transition:none} }
+
+  .fv-knoepfe{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px}
+  .fv-ton{margin-left:auto}
+  .fv-knopf{
+    display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;
+    border:1px solid rgba(255,255,255,.3);border-radius:999px;cursor:pointer;
+    background:rgba(12,18,14,.5);color:#fff;font:600 .85rem/1 var(--f-text,'Inter',sans-serif);
+    -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  }
+  .fv-knopf--rund{width:44px;padding:0}
+  .fv-knopf:hover{background:rgba(12,18,14,.7)}
+  .fv-knopf:focus-visible{outline:3px solid var(--brand-on-dark);outline-offset:2px}
+  .fv-knopf svg{width:18px;height:18px;fill:currentColor}
+  .fv-lauf .fv-pause,.fv-lauf.laeuft .fv-play{display:none}
+  .fv-lauf.laeuft .fv-pause{display:block}
+
+  .fv-cta{width:100%;box-sizing:border-box;justify-content:center;text-align:center;margin-top:22px}
+  .fv-hinweis{margin:12px 0 0;font-size:.82rem;line-height:1.5;color:var(--grey-500);text-align:center}
+
+  @media(max-width:560px){ .fv-karte{padding:18px 18px 22px} }
+</style>
+
+<script>
+  /**
+   * Das Video lädt erst, wenn es zu sehen ist, und hält an, sobald man weiterscrollt.
+   * Bei „Bewegung reduzieren" oder Datensparmodus startet es nur per Knopfdruck.
+   */
+  document.querySelectorAll<HTMLElement>('[data-fv]').forEach((karte) => {
+    const video = karte.querySelector('video')!;
+    const lauf = karte.querySelector<HTMLButtonElement>('[data-fv-lauf]')!;
+    const ton = karte.querySelector<HTMLButtonElement>('[data-fv-ton]')!;
+    const neu = karte.querySelector<HTMLButtonElement>('[data-fv-neu]')!;
+    const sparen = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    // true = nicht von selbst abspielen (Wunsch des Besuchers oder Geräte-Einstellung)
+    let angehalten = !!sparen || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const stand = () => {
+      lauf.classList.toggle('laeuft', !video.paused);
+      lauf.setAttribute('aria-label', video.paused ? 'Video abspielen' : 'Video anhalten');
+    };
+    const spielen = () => { video.play().catch(stand); };
+    video.addEventListener('play', stand);
+    video.addEventListener('pause', stand);
+
+    lauf.addEventListener('click', () => {
+      angehalten = !video.paused;
+      if (video.paused) spielen(); else video.pause();
+    });
+    ton.addEventListener('click', () => {
+      video.muted = !video.muted;
+      ton.textContent = video.muted ? 'Ton an' : 'Ton aus';
+      ton.setAttribute('aria-pressed', String(!video.muted));
+      if (!video.muted) { angehalten = false; spielen(); }
+    });
+    neu.addEventListener('click', () => { angehalten = false; video.currentTime = 0; spielen(); });
+
+    const beobachten = () => new IntersectionObserver(([eintrag]) => {
+      if (eintrag.intersectionRatio < 0.25) video.pause();
+      else if (!angehalten) spielen();
+    }, { threshold: 0.25 }).observe(karte.querySelector('.fv-fenster')!);
+    if (document.readyState === 'complete') beobachten();
+    else addEventListener('load', beobachten, { once: true });
+
+    const klapp = karte.querySelector<HTMLButtonElement>('[data-fv-klapp]')!;
+    const rahmen = karte.querySelector<HTMLElement>('.fv-rahmen')!;
+    const platz = karte.closest<HTMLElement>('[data-hero123-platz]');
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let warten = 0;
+    klapp.addEventListener('click', () => {
+      const offen = !karte.classList.contains('ist-offen');
+      clearTimeout(warten);
+      // Desktop: Platz der zugeklappten Karte festhalten, die offene legt sich darüber –
+      // so verschiebt sich auf der Seite nichts (Regeln dazu in hero123.css, ab 1000 px)
+      if (offen && platz && !platz.classList.contains('ist-ueberlagernd')) {
+        platz.style.setProperty('--hero123-zu', karte.offsetHeight + 'px');
+        platz.classList.add('ist-ueberlagernd');
+      }
+      karte.classList.toggle('ist-offen', offen);
+      klapp.setAttribute('aria-expanded', String(offen));
+      klapp.querySelector('span')!.textContent = offen ? 'Video einklappen' : 'Ganzes Video ausklappen';
+      warten = window.setTimeout(() => {
+        if (!offen && platz) {
+          platz.classList.remove('ist-ueberlagernd');
+          platz.style.removeProperty('--hero123-zu');
+        }
+        const r = rahmen.getBoundingClientRect();
+        if (r.top < 90 || (offen && r.bottom > innerHeight)) {
+          rahmen.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+        }
+      }, ruhig ? 0 : 380);
+    });
+
+    // Solange der Knopf der Karte zu sehen ist, braucht es unten keine zweite Knopfleiste
+    const leiste = document.querySelector('.sticky');
+    if (leiste) {
+      new IntersectionObserver(([eintrag]) => leiste.classList.toggle('ist-doppelt', eintrag.isIntersecting))
+        .observe(karte.querySelector('.fv-cta')!);
+    }
+  });
+</script>

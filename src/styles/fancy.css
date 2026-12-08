@@ -5,8 +5,19 @@
    ========================================================================= */
 
 /* ---------- Header: nur Logo und Menü bleiben stehen ---------- */
-.bar{padding-block:14px}
-@media(max-width:919px){.bar{padding-block:11px;min-height:0}}
+/* Menüleiste am Desktop mit den Maßen von 123pflege.at; Button bleibt eckig und grün */
+@media(min-width:1000px){
+  .nav{gap:32px}
+  .nav a{position:relative;padding:8px 0;color:var(--ink);font-size:1.05rem;font-weight:400}
+  .nav a:hover{color:var(--brand)}
+  .nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;
+    background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+  }
+  .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+  .header-actions .header-cta{min-height:48px;padding:10px 22px;font-size:1rem;font-weight:500}
+}
+@media(prefers-reduced-motion:reduce){ header,.nav a::after{transition:none} }
 
 /* ---------- Das Motiv: Strich durch den alten Preis ---------- */
 .alt,.row .v.alt{position:relative;text-decoration:none}
@@ -27,21 +38,11 @@ html.anim [data-zeichnen].gezeichnet .neu{opacity:1}
 .anteil-balken span:last-child{flex:1;background:var(--grey-300)}
 .anteil-werte{display:flex;justify-content:space-between;gap:16px;margin-top:10px}
 .anteil-werte p:last-child{text-align:right}
-.anteil-werte strong{display:block;font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:1.9rem;line-height:1}
+.anteil-werte strong{display:block;font-family:var(--f-head,'Big Shoulders Display','Inter',sans-serif);font-weight:800;font-size:1.9rem;line-height:1}
 .anteil-werte p:first-child strong{color:var(--brand)}
 .anteil-werte span{display:block;font-size:.8rem;line-height:1.35;color:var(--grey-500);margin-top:4px}
 html.anim [data-zeichnen] .anteil-balken{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1) .4s}
 html.anim [data-zeichnen].gezeichnet .anteil-balken{clip-path:inset(0 0 0 0)}
-
-/* ---------- Mobil-Hero: Kostenblatt rückt nach oben ---------- */
-@media(max-width:899px){
-  .hero{padding-top:30px}
-  .hero .hero-grid--blatt{display:flex;flex-direction:column;align-items:stretch;gap:0}
-  .hero-grid--blatt>.hero-text{display:contents}
-  .hero-grid--blatt .sheet{order:1;margin-top:28px}
-  .hero-grid--blatt .hero-facts{order:2}
-}
-@media(max-width:560px){.hero-cta .btn{width:100%}}
 
 /* ---------- Problem ---------- */
 .problem{display:grid;gap:28px}
@@ -52,7 +53,7 @@ html.anim [data-zeichnen].gezeichnet .anteil-balken{clip-path:inset(0 0 0 0)}
 .sorgen .icon{width:48px;height:48px;flex:0 0 auto;padding:11px;border-radius:50%;background:var(--white);color:var(--brand)}
 .sorgen h3{font-size:1.08rem;line-height:1.35;margin-bottom:3px}
 .sorgen p{font-size:.97rem;color:var(--grey-700)}
-.bridge{font-family:'Big Shoulders Display','Inter',sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.02}
+.bridge{font-family:var(--f-head,'Big Shoulders Display','Inter',sans-serif);text-transform:uppercase;font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.02}
 .bridge em{display:block;font-style:normal;color:var(--brand)}
 @media(min-width:900px){
   .problem h2.display{font-size:min(clamp(1.9rem,3.1vw,2.6rem),4.4vw)}
@@ -69,7 +70,7 @@ html.anim [data-zeichnen].gezeichnet .anteil-balken{clip-path:inset(0 0 0 0)}
 .weg-n{
   position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;border:2px solid var(--brand);
   display:flex;align-items:center;justify-content:center;
-  font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:1.8rem;line-height:1;color:var(--white);
+  font-family:var(--f-head,'Big Shoulders Display','Inter',sans-serif);font-weight:800;font-size:1.8rem;line-height:1;color:var(--white);
 }
 .weg-n--ziel{background:var(--brand)}
 .weg li:not(:last-child)::before{content:"";position:absolute;left:26px;top:54px;bottom:0;width:2px;background:var(--brand);transform-origin:top left}
@@ -104,7 +105,7 @@ html.anim [data-zeichnen].gezeichnet.weg li::before{transform:scale(1,1)}
 .fall-desc{margin-top:14px;font-size:.97rem;color:var(--grey-700);max-width:62ch}
 .vergleich{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px 20px;margin-top:24px;padding:18px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--grey-300)}
 .vergleich-lbl{display:block;font-size:.8rem;line-height:1.35;color:var(--grey-500);margin-bottom:8px}
-.vergleich .alt,.vergleich .neu{display:inline-block;font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:clamp(1.75rem,4.4vw,2.8rem);line-height:1;white-space:nowrap}
+.vergleich .alt,.vergleich .neu{display:inline-block;font-family:var(--f-head,'Big Shoulders Display','Inter',sans-serif);font-weight:800;font-size:clamp(1.75rem,4.4vw,2.8rem);line-height:1;white-space:nowrap}
 .vergleich .alt{color:var(--grey-500)}
 .vergleich .alt::after{height:4px}
 .vergleich .neu{color:var(--brand)}
@@ -127,7 +128,7 @@ html.anim [data-zeichnen].gezeichnet.weg li::before{transform:scale(1,1)}
 .jahre-titel{font-size:.9rem;font-weight:600;margin-top:22px}
 .jahre{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .jahre li{display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
-.jahre strong{font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:clamp(1.15rem,4.6vw,1.6rem);line-height:1;color:var(--brand);margin-bottom:6px}
+.jahre strong{font-family:var(--f-head,'Big Shoulders Display','Inter',sans-serif);font-weight:800;font-size:clamp(1.15rem,4.6vw,1.6rem);line-height:1;color:var(--brand);margin-bottom:6px}
 .jahre i{display:block;height:calc(var(--h) * 96px);background:var(--brand);transform-origin:bottom}
 .jahre .jahre-weiter i{background:repeating-linear-gradient(135deg,var(--brand) 0 3px,var(--brand-tint) 3px 8px)}
 .jahre span{font-size:.76rem;line-height:1.3;color:var(--grey-500);padding-top:8px;border-top:2px solid var(--ink)}
@@ -148,9 +149,9 @@ html.anim [data-zeichnen].gezeichnet .jahre i{transform:scaleY(1)}
 .preisblatt{background:var(--white);color:var(--ink);border-radius:10px;padding:6px 20px 22px;box-shadow:0 34px 70px -44px rgba(0,0,0,.7)}
 .preisblatt ol{list-style:none}
 .preisblatt li{display:grid;gap:8px;padding:22px 0;border-bottom:1px dotted var(--grey-300)}
-.preisblatt .preis{font-family:'Big Shoulders Display','Inter',sans-serif;font-weight:800;font-size:2.9rem;line-height:.92;white-space:nowrap}
+.preisblatt .preis{font-family:var(--f-head,'Big Shoulders Display','Inter',sans-serif);font-weight:800;font-size:2.9rem;line-height:.92;white-space:nowrap}
 .preisblatt li:first-child .preis{color:var(--brand)}
-.preisblatt .preis sup{font-family:'Inter',sans-serif;font-size:.3em;font-weight:600;vertical-align:top}
+.preisblatt .preis sup{font-family:var(--f-text,'Inter',sans-serif);font-size:.3em;font-weight:600;vertical-align:top}
 .preisblatt h3{font-size:1.04rem;line-height:1.35;margin-bottom:4px}
 .preisblatt li div p{font-size:.93rem;color:var(--grey-700)}
 .preisblatt-fuss{padding-top:18px;font-weight:600}
@@ -195,6 +196,7 @@ html.anim [data-zeichnen].gezeichnet .jahre i{transform:scaleY(1)}
 .mitbringen{display:grid;gap:26px;margin-top:30px}
 .mitbringen h3.display{font-size:1.35rem;padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .mitbringen li{list-style:none;display:flex;gap:10px;padding:11px 0;border-bottom:1px dotted var(--grey-300);font-size:.95rem;line-height:1.45;color:var(--grey-700)}
+.mitbringen li:first-child{padding-top:22px} /* doppelter Abstand zur Linie unter der Überschrift */
 .mitbringen .icon{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--brand);stroke-width:2.6}
 .mitbringen-fuss{margin-top:20px;font-weight:600}
 @media(min-width:560px){.mitbringen{grid-template-columns:1fr 1fr}}
@@ -213,7 +215,7 @@ html.anim [data-zeichnen].gezeichnet .jahre i{transform:scaleY(1)}
 
 /* ---------- Fixierte Leiste (Handy) ---------- */
 .sticky{transition:transform .38s ease,visibility .38s}
-.sticky.ist-verdeckt{transform:translateY(120%);visibility:hidden}
+.sticky.ist-verdeckt,.sticky.ist-doppelt{transform:translateY(120%);visibility:hidden}
 
 /* ---------- Footer ---------- */
 .fbottom{color:#9aa0a6}
