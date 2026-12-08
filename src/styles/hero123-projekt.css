@@ -1,0 +1,148 @@
+/* ===========================================================================
+   123-Hero an die CI von 123vorteilswelt.at anbinden.
+   Muss NACH hero123.css geladen werden; hero123.css bleibt unverändert.
+   =========================================================================== */
+.hero123 {
+  --h-akzent: var(--brand);
+  --h-text: var(--ink);
+  --h-weiss: var(--white);
+  --h-flaeche: var(--grey-100);
+  --h-kontur: var(--grey-300);
+  --h-radius: 12px;
+}
+
+.hero123 .hero123-dach {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+
+.hero123 h1 {
+  font-family: 'Big Shoulders Display', 'Inter', sans-serif;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 3.4rem;
+  line-height: .95;
+  color: var(--ink);
+}
+/* "Einkaufsabteilung" immer in eigener Zeile, sonst trennt das Tablet mitten im Wort */
+.hero123 h1 em { display: block; font-style: normal; color: var(--brand) }
+
+.hero123 .hero123-unterzeile {
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--grey-700);
+}
+
+@media (max-width: 999px) {
+  /* so klein, dass "EINKAUFSABTEILUNG" ab 320 px in eine Zeile passt */
+  .hero123 h1 { font-size: clamp(2rem, 10vw, 3.4rem) }
+}
+
+/* ---------- Merkmal-Pillen: Flüssigglas ----------
+   Wie auf der Franchise-Seite: erstes Wort fett in Hellgrün, kein Häkchen, links und
+   rechts derselbe Innenabstand. Auf dem Video Glas mit Unschärfe, Lichtkante und Glanz;
+   die leichte dunkle Tönung hält die Schrift auch über hellen Stellen lesbar.
+   Eine Zeile: Links neben der Kachel bleiben am Desktop nur gut 520 px. */
+.hero123 .hero123-pillen--foto { gap: 7px }
+.hero123 .hero123-pillen--foto li {
+  position: relative; padding: 8px 14px; font-size: .82rem; font-weight: 500; color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.05) 55%, rgba(255,255,255,.13)),
+    rgba(12,18,14,.3);
+  border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.55),
+    inset 0 -2px 5px rgba(255,255,255,.14),
+    0 8px 22px -8px rgba(0,0,0,.6);
+}
+/* Glanzfleck oben (ersetzt das Häkchen des Skills) */
+.hero123 .hero123-pillen--foto li::before {
+  content: ""; position: absolute; left: 10px; right: 10px; top: 1px; width: auto; height: 42%;
+  border-radius: 999px; pointer-events: none; -webkit-mask: none; mask: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0));
+}
+.hero123 .hero123-pillen li b { font-weight: 700 }
+.hero123 .hero123-pillen--foto li b { color: var(--savings-on-dark) }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero123 .hero123-pillen--foto li { background: rgba(12,18,14,.75) }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hero123 .hero123-pillen--foto li { background: rgba(12,18,14,.85); backdrop-filter: none }
+}
+
+/* Tablet und Handy: Pillen liegen auf der weißen Kachel, dort helles Glas mit grünem Schimmer */
+@media (max-width: 999px) {
+  .hero123 .hero123-pillen--karte li {
+    background: linear-gradient(180deg, #fff 20%, rgba(19,158,28,.1));
+    border: 1px solid rgba(19,158,28,.24);
+    box-shadow: inset 0 1px 0 #fff, 0 7px 14px -9px rgba(13,119,20,.5);
+  }
+  .hero123 .hero123-pillen--karte li::before { display: none }
+  .hero123 .hero123-pillen--karte li b { color: var(--brand-dark) }
+}
+/* Sehr schmale Handys: kleinere Schrift und die Reihe etwas in den Kachelrand ziehen,
+   sonst stößt „Österreich-weit“ an den Pillenrand */
+@media (max-width: 359px) {
+  .hero123 .hero123-pillen--karte { gap: 4px; margin-inline: -10px }
+  .hero123 .hero123-pillen--karte li { font-size: .74rem; padding-inline: 4px; border-radius: 12px }
+}
+
+/* Foto um 30 % abgedunkelt. Als Schleier darüber, nicht als Filter, damit die
+   Kamerafahrt flüssig bleibt; die Pillen liegen darüber und bleiben hell. */
+.hero123-foto::after {
+  content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .3); pointer-events: none;
+}
+
+/* ---------- Hintergrundvideo ----------
+   Links die Personen, rechts die grüne Fläche für die Kacheln. Standbild und Video
+   bekommen denselben Ausschnitt, damit beim Einblenden nichts springt. */
+.hero123--video { --h-video-fokus: 0% 10% }
+.hero123--video .hero123-foto img { animation: none; object-position: var(--h-video-fokus) }
+.hero123-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--h-video-fokus);
+  opacity: 0; transition: opacity .6s ease;
+}
+.hero123-video.ist-sichtbar { opacity: 1 }
+
+/* schmaler Desktop: etwas nach links schieben, sonst liegt die Kachel auf dem Gesicht */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .hero123--video { --h-video-fokus: -80px 10% }
+}
+/* Tablet und Handy: nur der Teil mit den Personen (vorläufig). Die Textkachel rutscht
+   ein Viertel der Videohöhe ins Video hinein – in vw, damit der Anteil gleich bleibt. */
+@media (max-width: 999px) {
+  .hero123--video .hero123-foto img { aspect-ratio: 13 / 10 }
+  .hero123--video .hero123-inhalt { margin-top: -19vw }
+}
+
+.hero123-pause {
+  position: absolute; top: 10px; left: 10px; z-index: 1; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; cursor: pointer; background: rgba(0, 0, 0, .45);
+}
+.hero123-pause[hidden] { display: none }
+.hero123-pause::before {
+  content: ""; display: block; margin: 0 auto; width: 12px; height: 14px;
+  border-left: 4px solid #fff; border-right: 4px solid #fff; box-sizing: border-box;
+}
+.hero123-pause.ist-angehalten::before {
+  width: 0; height: 0; margin-left: 17px;
+  border-width: 8px 0 8px 13px; border-style: solid; border-color: transparent transparent transparent #fff;
+}
+
+/* Variante "hoch": Die Rechner-Kachel reicht weiter hinunter als das Foto. Das Siegel-Band
+   bleibt unverändert direkt unter dem Foto; der Rest bis zur Kachel-Unterkante läuft im
+   selben Grau weiter, nichts darunter wird verdeckt. */
+@media (min-width: 1000px) {
+  .hero123--hoch { padding-bottom: 32px; background: var(--grey-100) }
+}
+
+/* Siegel-Band: links neben der Rechner-Karte bleiben */
+.hero123-unten .siegel-streifen { --siegel-platz-rechts: 548px }

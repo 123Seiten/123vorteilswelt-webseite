@@ -1,0 +1,191 @@
+/* =========================================================================
+   123-Hero: Foto über die volle Breite, weiße Textkarte und eine Aktionskarte
+   rechts darüber, Merkmal-Pillen unten links auf dem Foto.
+   Vorbild: 123pflege.at (live, Startseite und /franchise/).
+
+   Eigenständig: braucht KEINE Klasse der Zielseite (kein .wrap, .band, .sr-only)
+   und keine CI-Variable. Wo die Seite welche hat, werden sie genutzt, sonst
+   greifen die Rückfallwerte im Block „Stellschrauben".
+
+   Maße sind die der laufenden 123pflege-Seite, damit der Aufbau wirklich gleich
+   aussieht und nicht nur ähnlich.
+   ========================================================================= */
+
+/* ---------- Stellschrauben ---------- */
+.hero123{
+  /* Farben: erst die CI-Variable der Seite, dann der Rückfallwert */
+  --h-akzent:    var(--beere,          #B5175A);  /* Dachzeile, Häkchen */
+  --h-text:      var(--anthrazit,      #1D1D1B);  /* Überschrift, Pillen-Text */
+  --h-weiss:     var(--weiss,          #fff);     /* Textkarte */
+  --h-flaeche:   var(--rose,           #FBEFF4);  /* Fläche hinter dem Foto beim Laden */
+  --h-kontur:    var(--rose-kraeftig,  #F5DCE7);  /* Kontur der Karte bis 999 px */
+  --h-radius:    var(--r-karte,        22px);
+  --h-wrap:      var(--wrap,           1200px);
+  --h-gutter:    var(--gutter,         24px);
+
+  /* Maße (Werte der laufenden Seite) */
+  --hero123-h:   clamp(520px, 46vw, 680px);  /* Höhe des Fotos am Desktop */
+  --h-karte:     520px;                      /* Breite der Karten rechts */
+  --h-luft:      28px;                       /* Abstand Pillen ↔ Karte */
+  --h-umbruch:   1000px;                     /* darunter: Karten unter dem Foto */
+
+  /* Bildausschnitt je Stufe – je Foto anzupassen, siehe SKILL.md „Bildausschnitt" */
+  --h-fokus:        12% 30%;   /* Standard */
+  --h-fokus-gross:  52% 30%;   /* ab 1000 px */
+  --h-fokus-breit:  32% 30%;   /* ab 1280 px */
+  --h-fokus-tablet: 60% 50%;   /* bis 599 px */
+
+  position:relative;
+}
+
+/* Eigene Maßeinheit: Die Zielseite hat `box-sizing:border-box` meist global – aber nicht
+   sicher (ein Astro-`<style>` ohne is:global wirkt nur im eigenen Bauteil). Ohne das hier
+   wäre die Textkarte 520 px PLUS Innenabstand, am 1280er also 592 statt 520 px breit.
+   Bewusst nur die eigenen Teile, nicht `.hero123 *` – was in die Schlitze kommt, gehört
+   der Zielseite. */
+.hero123,.hero123-bahn,.hero123-foto,.hero123-inhalt,.hero123-text,
+.hero123-karte,.hero123-platz,.hero123-unten,
+.hero123-pillen,.hero123-pillen li{box-sizing:border-box}
+
+/* ---------- Innenbahn (eigenes .wrap) ---------- */
+.hero123-bahn{max-width:var(--h-wrap);margin:0 auto;padding:0 var(--h-gutter)}
+
+/* ---------- Foto ---------- */
+.hero123-foto{position:relative;overflow:hidden;background:var(--h-flaeche)}
+.hero123-foto picture{display:block}
+/* display:block: ohne das sitzt das Bild als Inline-Element auf der Grundlinie und darunter
+   bleiben ~4 px Luft – der Rahmen wäre höher als das Foto und die Überlappung ungenau. */
+.hero123-foto img{display:block;width:100%;height:var(--hero123-h);
+  object-fit:cover;object-position:var(--h-fokus)}
+
+/* Kamerafahrt: einmal ~20 s ruhig herauszoomen, dann Stillstand. Reines CSS auf dem
+   ohnehin geladenen Foto – kein Skript, kein zweites Bild, nur transform (Grafikchip).
+   Drehpunkt dort, wo die Personen stehen, damit sie an ihrem Platz bleiben. */
+@media (prefers-reduced-motion:no-preference){
+  .hero123-foto img{animation:hero123-kamerafahrt 20s cubic-bezier(.33,0,.2,1) both;
+    transform-origin:var(--h-drehpunkt, 30% 40%)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:999px){
+  .hero123-foto img{transform-origin:var(--h-drehpunkt-klein, 55% 45%)}
+}
+@keyframes hero123-kamerafahrt{from{transform:scale(1.08) translate(-1%,.6%)}to{transform:none}}
+
+/* ---------- Inhalt über dem Foto ---------- */
+.hero123-inhalt{position:relative;z-index:2}
+.hero123-text{background:var(--h-weiss);border-radius:var(--h-radius);
+  padding:clamp(22px,3vw,34px) clamp(22px,3vw,36px)}
+.hero123-dach{font-weight:500;color:var(--h-akzent);font-size:1.05rem;margin:0 0 14px}
+.hero123 h1{font-size:clamp(2.75rem,3.375vw,3.25rem);line-height:1.05;margin:0 0 14px}
+.hero123-unterzeile{font-size:1.2rem;line-height:1.45;margin:0}
+.hero123-karte{display:grid;gap:var(--h-luft);align-items:end;margin-top:16px}
+
+@media(min-width:1000px){
+  /* Der Inhalt wird über das Foto gezogen: ganze Fotohöhe hoch, dann wieder ein Stück herunter. */
+  .hero123-inhalt{margin-top:calc(var(--hero123-h) * -1 + clamp(32px,4vw,56px))}
+  .hero123-foto img{object-position:var(--h-fokus-gross)}
+  .hero123-text{width:var(--h-karte);margin-left:auto;box-shadow:0 24px 50px -34px rgba(29,29,27,.45)}
+  .hero123-karte{grid-template-columns:minmax(0,1fr) var(--h-karte)}
+  .hero123-karte > *{grid-column:2;grid-row:1}
+
+  /* WICHTIG: .hero123-inhalt ist über die volle Breite durchsichtig, liegt aber mit z-index 2
+     über allem darunter. Ohne diese zwei Zeilen fängt seine leere linke Hälfte jeden Klick ab –
+     auf 123pflege.at war genau das der Fehler, der das Siegel unklickbar machte (08.12.2026).
+     Nur Textkarte und Aktionskarte nehmen wieder Klicks an; sonst ließe sich nicht einmal die
+     Überschrift markieren. Das Prüfprogramm testet diese Falle eigens. */
+  .hero123-inhalt{pointer-events:none}
+  .hero123-inhalt .hero123-text,
+  .hero123-karte > *{pointer-events:auto}
+
+  /* Variante „buendig": Der Hero endet an der Foto-Unterkante, die Aktionskarte ragt heraus
+     und legt sich über das, was darunter kommt (z. B. ein Siegel-Band). */
+  .hero123--buendig{height:var(--hero123-h)}
+
+  /* Variante „hoch": Die Aktionskarte ist höher als das Foto (z. B. ein mehrstufiger Funnel).
+     Dann bleibt der Hero höher als das Foto, und was darunter gehört, hängt absolut an der
+     Fotokante – sonst schiebt die Karte den ganzen Fluss darunter nach unten. */
+  .hero123--hoch{min-height:calc(var(--hero123-h) + var(--h-unterkante, 180px))}
+  .hero123--hoch > .hero123-unten{position:absolute;top:var(--hero123-h);left:0;right:0}
+
+  /* Platzhalter für eine Karte, die sich aufgeklappt über den Inhalt darunter legt,
+     ohne die Seite zu verschieben. Höhe = eingeklappte Karte, gesetzt vom Skript. */
+  .hero123-platz{position:relative;height:var(--hero123-zu,auto)}
+  .hero123-platz.ist-ueberlagernd > *{position:absolute;top:0;left:0;right:0;z-index:5}
+}
+@media(min-width:1280px){
+  .hero123-foto img{object-position:var(--h-fokus-breit)}
+}
+@media(max-width:999px){
+  /* Kein Übereinander mehr: Foto oben, Karten darunter, nur leicht überlappend. */
+  .hero123-foto img{height:auto;aspect-ratio:16/10}
+  .hero123-inhalt{margin-top:-48px}
+  .hero123-text{box-shadow:0 0 0 1.5px var(--h-kontur)}
+}
+@media(max-width:599px){
+  .hero123-foto img{aspect-ratio:4/3;object-position:var(--h-fokus-tablet)}
+  .hero123-inhalt{margin-top:-36px}
+}
+
+/* ---------- Merkmal-Pillen ----------
+   Zwei Fassungen im HTML, je Breite ist genau eine sichtbar (die andere display:none,
+   also auch nicht im Vorlesemodus):
+   a) .hero123-pillen--foto  – ab 1000 px unten links AUF dem Foto
+   b) .hero123-pillen--karte – darunter drei nebeneinander am Fuß der weißen Textkarte */
+.hero123-pillen{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.hero123-pillen li{display:flex;align-items:center;gap:7px;border-radius:999px;line-height:1.3;
+  white-space:nowrap;padding:6px 14px 6px 11px;font-size:.9rem;font-weight:400;
+  color:var(--h-text);background:rgba(255,255,255,.94);
+  box-shadow:var(--schatten-1, 0 2px 10px -4px rgba(29,29,27,.25))}
+.hero123-pillen li::before{content:"";flex:none;width:16px;height:16px;background:var(--h-akzent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat}
+/* auf dem Foto leicht durchscheinend, damit das Motiv spürbar bleibt */
+@supports ((backdrop-filter:blur(6px)) or (-webkit-backdrop-filter:blur(6px))){
+  .hero123-pillen--foto li{background:rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+.hero123-fotopillen{position:absolute;left:0;right:0;bottom:clamp(16px,2vw,26px);z-index:1}
+.hero123-pillen--karte{display:none}
+/* nur links neben der Karte – die Aktionskarte bleibt unberührt */
+@media(min-width:1000px){
+  .hero123-pillen--foto{max-width:calc(100% - var(--h-karte) - var(--h-luft))}
+}
+/* Handy: drei gleich breite Pillen in einer Zeile, Text mittig. Rosé statt Weiß, weil sie hier
+   auf der weißen Karte liegen. Häkchen entfällt – sonst bleibt für lange Wörter keine Breite.
+   .8rem, damit auch das längste Wort ungetrennt in die Pille passt; getrennte Wörter sahen
+   deutlich schlechter aus als die kleinere Schrift. */
+@media(max-width:999px){
+  .hero123-fotopillen{display:none}
+  .hero123-pillen--karte{display:flex;flex-wrap:nowrap;gap:5px;margin-top:22px}
+  .hero123-pillen--karte li{flex:1 1 0;min-width:0;justify-content:center;text-align:center;gap:0;
+    padding:8px 6px;font-size:.8rem;line-height:1.3;border-radius:14px;
+    background:var(--h-flaeche);box-shadow:none;white-space:normal;overflow-wrap:break-word;
+    -webkit-hyphens:auto;hyphens:auto}
+  .hero123-pillen--karte li::before{display:none}
+}
+/* Tablet: in der breiten Karte ist Platz für die normale Schriftgröße und das Häkchen */
+@media(min-width:600px) and (max-width:999px){
+  .hero123-pillen--karte{gap:10px}
+  .hero123-pillen--karte li{font-size:.9rem;padding:7px 14px;gap:7px;border-radius:999px}
+  .hero123-pillen--karte li::before{display:block}
+}
+
+/* ---------- Einstieg: die einzige Lade-Bewegung ----------
+   Zuerst nur das Foto. Nach 1 s gleiten Textkarte (-1) und 150 ms später die Aktionskarte (-2)
+   48 px von unten herein, 650 ms. Stufe 3 ist für das, was unter dem Hero steht (z. B. ein
+   Siegel-Band) und kommt 1 s nach der Aktionskarte – nur am Desktop, denn bis 999 px steht
+   das ohnehin direkt unter der Karte, dort wäre eine zweite Wartezeit nur störend.
+   `both` sorgt dafür, dass alles auch ohne JavaScript erscheint.
+   Die Pillen auf dem Foto haben bewusst KEINE Stufe: sie gehören zum Foto und stehen still. */
+@media(prefers-reduced-motion:no-preference){
+  .einstieg123-1{animation:hero123-einstieg .65s cubic-bezier(.22,1,.36,1) 1s both}
+  .einstieg123-2{animation:hero123-einstieg .65s cubic-bezier(.22,1,.36,1) 1.15s both}
+}
+@keyframes hero123-einstieg{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+/* Handy/Tablet: Karten liegen direkt unter dem Foto, darum sofort (sonst ~1 s leere Fläche) */
+@media (prefers-reduced-motion:no-preference) and (max-width:999px){
+  .einstieg123-1{animation-delay:.1s}
+  .einstieg123-2{animation-delay:.22s}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:1000px){
+  .einstieg123-3{animation:hero123-einstieg .65s cubic-bezier(.22,1,.36,1) 2.15s both}
+}

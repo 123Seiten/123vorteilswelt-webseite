@@ -28,11 +28,12 @@ export interface BildEintrag {
 }
 
 export const BILDER = {
-  'hero-bg': {
-    datei: '123_vorteilswelt_die_neue_einkaufsabteilung.jpg',
+  // Video in src/assets/video/ (hero-*.mp4), Standbilder daraus: hero_standbild_*.jpg
+  'hero-video': {
+    datei: 'hero-desktop.mp4',
     alt: '',
-    beschreibung: 'Hero-Hintergrundbild Startseite',
-    quelle: 'Canva',
+    beschreibung: 'Hero-Video Startseite „Coworkers discussing designs on a tablet“, Urheber: tim.mprod',
+    quelle: 'Canva Pro',
     kiGeneriert: false,
   },
   'franchise-hero-bg': {

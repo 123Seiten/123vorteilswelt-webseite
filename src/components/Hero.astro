@@ -1,48 +1,36 @@
 ---
-import HintergrundBild from './HintergrundBild.astro';
+import Hero123 from './Hero123.astro';
 import EinsparRechner from './EinsparRechner.astro';
+import SiegelStreifen from './SiegelStreifen.astro';
+// Hintergrundvideo je Gerät: AV1 (klein) mit H.264 als Rückfall. Über den Import bekommt jede
+// Datei einen Prüfsummen-Namen und darf lange im Browser-Speicher bleiben.
+import breitAv1 from '../assets/video/hero-desktop.av1.mp4?url';
+import breitH264 from '../assets/video/hero-desktop.mp4?url';
+import mittelAv1 from '../assets/video/hero-tablet.av1.mp4?url';
+import mittelH264 from '../assets/video/hero-tablet.mp4?url';
+import schmalAv1 from '../assets/video/hero-mobil.av1.mp4?url';
+import schmalH264 from '../assets/video/hero-mobil.mp4?url';
 ---
-<section class="hero" id="top">
-  <HintergrundBild eintrag="hero-bg" class="hero-bg-layer" loading="eager" />
-  <div class="hero-bg-overlay" aria-hidden="true"></div>
-  <div class="wrap hero-grid hero-grid--blatt">
-    <div class="hero-text">
-      <p class="eyebrow">Einkaufsvorteile für Klein- und Mittelbetriebe</p>
-      <h1 class="display">Wir sind Ihre neue <em>Einkaufs&shy;abteilung</em></h1>
-      <p class="hero-sub">Umsatz muss man sich hart erarbeiten. Ersparnisse sind sofortige Gewinne. Wir verhandeln Ihren betrieblichen Einkauf für Sie neu, auf Erfolgsbasis, mit der Marktmacht eines Großkunden.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#bereiche">Professionelle Analyse anfordern</a>
-      </div>
-      <p class="btn-note">Professionelle Einkaufsanalyse · Umsetzung und Begleitung inklusive</p>
-      <div class="hero-facts">
-        <span class="fact"><b>10–15 %</b>&nbsp;durchschnittliche Ersparnis</span>
-        <span class="fact"><b>Jährlich</b>&nbsp;neu verhandelt</span>
-        <span class="fact"><b>Österreichweit</b>&nbsp;regional betreut</span>
-      </div>
-    </div>
-
-    <div class="sheet" aria-label="Beispielhafte Kostenaufstellung" data-zeichnen>
-      <div class="sheet-head">
-        <strong>Ihr Einsparpotenzial</strong>
-        <span>Beispiel</span>
-      </div>
-      <div class="row" style="--i:0"><span class="k">Strom &amp; Gas</span><span class="dots"></span><s class="v num alt">37.500 €</s><span class="v2 num neu">30.750 €</span></div>
-      <div class="row" style="--i:1"><span class="k">Versicherungen</span><span class="dots"></span><s class="v num alt">27.500 €</s><span class="v2 num neu">23.400 €</span></div>
-      <div class="row" style="--i:2"><span class="k">Fuhrpark</span><span class="dots"></span><s class="v num alt">66.500 €</s><span class="v2 num neu">59.200 €</span></div>
-      <div class="row" style="--i:3"><span class="k">Telekommunikation</span><span class="dots"></span><s class="v num alt">9.500 €</s><span class="v2 num neu">7.100 €</span></div>
-      <div class="row" style="--i:4"><span class="k">Material</span><span class="dots"></span><s class="v num alt">139.000 €</s><span class="v2 num neu">125.100 €</span></div>
-      <div class="sheet-total">
-        <span>Ersparnis pro Jahr</span>
-        <strong class="num" data-zaehlen="34450">34.450 €</strong>
-        <svg class="sheet-arrow" viewBox="0 0 140 180" fill="none" aria-hidden="true">
-          <path d="M66 20 C 104 8, 130 48, 106 84 C 92 66, 70 80, 76 100 C 82 120, 108 116, 104 92 C 100 118, 92 132, 70 148"
-                stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="5 5" fill="none"/>
-          <path d="M63 150 L 85 153 L 75 131 Z" fill="currentColor"/>
-        </svg>
-        <img class="sheet-arrow-mob" src={`${import.meta.env.BASE_URL}pfeil-einsparung.png`} alt="" aria-hidden="true" />
-      </div>
-      <p class="sheet-foot">Beispielkalkulation: Annahme: 700.000&nbsp;€ Jahresumsatz, 280.000&nbsp;€ Einkaufsvolumen (40&nbsp;%), Ersparnis 12,3&nbsp;%.<span class="hl">Ihr Unternehmen müsste um 344.500&nbsp;€ mehr Umsatz machen, um das zu erreichen (10&nbsp;% Umsatzrendite angenommen).</span></p>
-      <EinsparRechner />
-    </div>
-  </div>
-</section>
+<Hero123
+  bild="hero_standbild_schmal.jpg"
+  bildBreit="hero_standbild_breit.jpg"
+  video={{
+    breit: { av1: breitAv1, h264: breitH264 },
+    mittel: { av1: mittelAv1, h264: mittelH264 },
+    schmal: { av1: schmalAv1, h264: schmalH264 },
+  }}
+  alt="Zwei Personen besprechen sich am Tisch und sehen gemeinsam auf ein Tablet"
+  dach="Einkaufsvorteile für Klein- und Mittelbetriebe"
+  titel="Wir sind Ihre neue <em>Einkaufs&shy;abteilung</em>"
+  unterzeile="Wir verhandeln Ihren betrieblichen Einkauf neu, auf Erfolgsbasis, mit der Marktmacht eines Großkunden."
+  merkmale={[
+    "<span><b>10–15&nbsp;%</b> Ersparnis</span>",
+    "<span><b>Jährlich</b> neu verhandelt</span>",
+    "<span><b>Österreich&shy;weit</b> betreut</span>",
+  ]}
+  variante="hoch"
+  unterkante="180px"
+>
+  <EinsparRechner slot="karte" />
+  <SiegelStreifen slot="unten" klassen="siegel-einstieg" />
+</Hero123>

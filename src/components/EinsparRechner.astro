@@ -1,6 +1,10 @@
 ---
-import InhaltsBild from './InhaltsBild.astro';
-
+/**
+ * Aktionskarte im Hero, zweistufig (wie bei 123pflege), mit Perle oben links:
+ * Schritt 1 zeigt die Beispielrechnung, der Knopf öffnet in derselben Kachel Schritt 2,
+ * den eigenen Rechner. Am Desktop sind beide Schritte gleich hoch, damit beim Umschalten
+ * nichts springt; das Ergebnis legt sich danach über den Inhalt darunter.
+ */
 const SPARTEN = [
   "Strom & Gas","Versicherungen","Fuhrpark & Leasing","Weiterbildung",
   "Material & Rohstoffe","Maschinen","Büroausstattung","Telekommunikation",
@@ -8,6 +12,13 @@ const SPARTEN = [
 ];
 const DEFAULTS = [
   "Strom & Gas","Versicherungen","Fuhrpark & Leasing","Telekommunikation","Material & Rohstoffe"
+];
+const BEISPIEL = [
+  { sparte: "Strom & Gas",       alt: "37.500 €",  neu: "30.750 €"  },
+  { sparte: "Versicherungen",    alt: "27.500 €",  neu: "23.400 €"  },
+  { sparte: "Fuhrpark",          alt: "66.500 €",  neu: "59.200 €"  },
+  { sparte: "Telekommunikation", alt: "9.500 €",   neu: "7.100 €"   },
+  { sparte: "Material",          alt: "139.000 €", neu: "125.100 €" },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -17,23 +28,46 @@ const base = import.meta.env.BASE_URL;
 const KONTAKT_HREF = `${base}#anfrage`;
 ---
 
-<button type="button" class="er-trigger" data-er-open>
-  Berechnen Sie jetzt Ihr Einsparpotenzial
-</button>
+<div class="er-card einstieg123-2" data-er data-stufe="1" role="group" aria-label="Ihr Einsparpotenzial">
+  <div class="er-stufen">
 
-<div class="er-overlay" data-er-overlay hidden>
-  <div class="er-modal" role="dialog" aria-modal="true" aria-labelledby="er-title" tabindex="-1">
-    <button type="button" class="er-close" data-er-close aria-label="Schließen">×</button>
-
-    <div class="er-photo-wrap">
-      <InhaltsBild eintrag="einsparrechner-illustration" width={500} height={248} loading="lazy" />
+    {/* Schritt 1: Beispielrechnung */}
+    <div class="er-stufe er-stufe-1" data-zeichnen>
+      <div class="er-kopf">
+        <span class="er-perle" aria-hidden="true"></span>
+        <h3>Ihr Einsparpotenzial</h3>
+        <span class="er-badge">Beispiel</span>
+      </div>
+      <div class="er-beispiel">
+        {BEISPIEL.map((z, i) => (
+          <div class="row" style={`--i:${i}`}>
+            <span class="k">{z.sparte}</span><span class="dots"></span>
+            <s class="v num alt">{z.alt}</s><span class="v2 num neu">{z.neu}</span>
+          </div>
+        ))}
+      </div>
+      <div class="sheet-total">
+        <span>Ersparnis pro Jahr</span>
+        <strong class="num" data-zaehlen="34450">34.450 €</strong>
+        <svg class="sheet-arrow" viewBox="0 0 140 180" fill="none" aria-hidden="true">
+          <path d="M66 20 C 104 8, 130 48, 106 84 C 92 66, 70 80, 76 100 C 82 120, 108 116, 104 92 C 100 118, 92 132, 70 148"
+                stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="5 5" fill="none"/>
+          <path d="M63 150 L 85 153 L 75 131 Z" fill="currentColor"/>
+        </svg>
+        <img class="sheet-arrow-mob" src={`${base}pfeil-einsparung.png`} alt="" aria-hidden="true" />
+      </div>
+      <p class="sheet-foot">Beispielkalkulation: Annahme: 700.000&nbsp;€ Jahresumsatz, 280.000&nbsp;€ Einkaufsvolumen (40&nbsp;%), Ersparnis 12,3&nbsp;%.<span class="hl">Ihr Unternehmen müsste um 344.500&nbsp;€ mehr Umsatz machen, um das zu erreichen (10&nbsp;% Umsatzrendite angenommen).</span></p>
+      <button type="button" class="er-knopf er-start" data-er-start>Berechnen Sie jetzt Ihr Einsparpotenzial</button>
     </div>
 
-    <div class="er-modal-body">
-      <p class="er-eyebrow">Selbsttest</p>
-      <h2 id="er-title" class="er-title">Berechnen Sie Ihr Einsparpotenzial</h2>
-      <p class="er-hint">Tragen Sie Ihre ungefähren <strong>Jahresausgaben</strong> je Sparte ein
-        (ohne Kommastellen). Jede Zeile lässt sich per Dropdown auf eine andere Sparte umstellen.</p>
+    {/* Schritt 2: eigener Rechner */}
+    <div class="er-stufe er-stufe-2">
+      <div class="er-kopf">
+        <span class="er-perle" aria-hidden="true"></span>
+        <h3 tabindex="-1" data-er-titel>Berechnen Sie Ihr Einsparpotenzial</h3>
+        <button type="button" class="er-zurueck" data-er-zurueck>Zurück</button>
+      </div>
+      <p class="er-hint">Ihre ungefähren <strong>Jahresausgaben</strong> in allen fünf Zeilen. Die Sparte lässt sich ändern.</p>
 
       <div class="er-rows">
         {DEFAULTS.map((def, i) => (
@@ -44,197 +78,220 @@ const KONTAKT_HREF = `${base}#anfrage`;
               ))}
             </select>
             <div class="er-val">
-              <span class="er-val-label">Sparte auswählen</span>
               <input class="er-input" data-er-input inputmode="numeric" autocomplete="off"
-                     aria-label={`Jahresausgaben Sparte ${i + 1}`} value="0" />
-              <span class="er-eur">€</span>
+                     aria-label={`Jahresausgaben Sparte ${i + 1} in Euro`} value="0" />
+              <span class="er-eur" aria-hidden="true">€</span>
             </div>
           </div>
         ))}
       </div>
 
-      <button type="button" class="er-calc" data-er-calc disabled>Potenzial berechnen</button>
+      <button type="button" class="er-knopf er-calc" data-er-calc disabled>Potenzial berechnen</button>
+    </div>
+  </div>
 
-      <div class="er-result" data-er-result hidden>
-        <div class="er-resultbox">
-          <span class="er-result-label">Ersparnis pro Jahr</span>
-          <span class="er-result-num" data-er-ersparnis>0 €</span>
-        </div>
-        <p class="er-disclaimer">Schätzwert auf Basis einer durchschnittlichen Ersparnis von 12,3&nbsp;%.</p>
-        <p class="er-result-sentence">
-          Ihr Unternehmen müsste um <strong data-er-umsatz>0 €</strong> mehr Umsatz machen,
-          um das zu erreichen (10 % Umsatzrendite angenommen).
-        </p>
-        <a class="er-cta" data-er-cta href={KONTAKT_HREF}>Jetzt gemeinsam umsetzen</a>
-        <button type="button" class="er-reset" data-er-reset>neu berechnen</button>
+  {/* Der Hero hält den Platz der eingeklappten Karte frei; dieser Teil legt sich darüber.
+      Der Rahmen bleibt immer im Fluss, nur das Ergebnis darin wird ein- und ausgeblendet. */}
+  <div class="er-klapp" data-hero123-klapp aria-live="polite">
+    <div class="er-result" data-er-result hidden>
+      <div class="er-resultbox">
+        <span class="er-result-label">Ersparnis pro Jahr</span>
+        <span class="er-result-num" data-er-ersparnis>0 €</span>
       </div>
+      <p class="er-disclaimer">Schätzwert auf Basis einer durchschnittlichen Ersparnis von 12,3&nbsp;%.</p>
+      <p class="er-result-sentence">
+        Ihr Unternehmen müsste um <strong data-er-umsatz>0 €</strong> mehr Umsatz machen,
+        um das zu erreichen (10 % Umsatzrendite angenommen).
+      </p>
+      <a class="er-cta" href={KONTAKT_HREF}>Jetzt gemeinsam umsetzen</a>
+      <button type="button" class="er-reset" data-er-reset>neu berechnen</button>
     </div>
   </div>
 </div>
 
 <style define:vars={{ meshUrl: `url(${base}mesh.png)` }}>
-  .er-trigger{display:block;width:100%;margin-top:14px;padding:14px 18px;border:0;border-radius:8px;
-    background:var(--brand,#139e1c);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
-  .er-trigger:hover{filter:brightness(.95)}
+  /* :global, damit die Überlagerungs-Regel aus hero123.css (position:absolute) stärker bleibt */
+  :global(.er-card){position:relative}
+  .er-card{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+    padding:30px 34px 32px;box-shadow:0 24px 50px -30px rgba(17,19,21,.5);scroll-margin-top:12px}
+  .er-card[data-stufe="2"]{background:var(--white) var(--meshUrl) no-repeat right -60px top -60px/300px}
 
-  .er-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);
-    align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto;
-    opacity:0;transition:opacity .34s ease}
-  .er-overlay:not([hidden]){display:flex}
-  .er-overlay.is-open{opacity:1}
-  .er-modal{position:relative;background:#fff var(--meshUrl) no-repeat right -60px top -60px/340px;
-    border-radius:14px;max-width:520px;width:100%;margin:auto;overflow:hidden;
-    box-shadow:0 20px 60px rgba(0,0,0,.35);
-    transform:translateY(-48px);opacity:0;
-    transition:transform .38s cubic-bezier(.22,.9,.35,1),opacity .3s ease}
-  .er-overlay.is-open .er-modal{transform:translateY(0);opacity:1}
-  .er-modal.is-leaving{transform:translateY(64px);opacity:0;
-    transition:transform .3s ease-in,opacity .26s ease-in}
-  .er-modal:focus{outline:none}
-  .er-modal-body{padding:28px 26px}
-  .er-close{position:absolute;top:10px;right:14px;z-index:1;border:0;background:none;font-size:1.8rem;
-    line-height:1;color:#555;cursor:pointer}
-  .er-photo-wrap{display:none}
-  .er-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand,#139e1c);font-weight:700;margin:0}
-  .er-title{font-size:1.5rem;margin:.2em 0 .4em}
-  .er-hint{font-size:.85rem;color:#555;margin:0 0 18px;line-height:1.5}
+  /* beide Schritte liegen in derselben Zelle: die Kachel ist so hoch wie der höhere */
+  .er-stufen{display:grid;grid-template-columns:minmax(0,1fr)}
+  .er-stufe{grid-area:1/1;min-width:0;display:flex;flex-direction:column}
+  .er-card[data-stufe="1"] .er-stufe-2,
+  .er-card[data-stufe="2"] .er-stufe-1{visibility:hidden}
 
-  .er-rows{display:flex;flex-direction:column;gap:10px}
-  .er-row{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center}
-  .er-sparte{padding:10px 12px;border:1px solid #d0d3d7;border-radius:8px;font-size:.9rem;background:#fff}
-  .er-val{display:flex;align-items:center;gap:6px;border:1px solid #d0d3d7;border-radius:8px;padding:0 12px}
-  .er-val-label{display:none} /* optional einblenden, siehe Hinweis */
-  .er-input{border:0;outline:0;width:100%;text-align:right;padding:10px 0;font-size:.95rem;font-variant-numeric:tabular-nums}
-  .er-eur{color:#555}
+  /* ---------- Kopf mit Perle ---------- */
+  .er-kopf{display:flex;align-items:center;gap:13px;min-height:46px;
+    padding-bottom:10px;margin-bottom:6px;border-bottom:2px solid var(--ink)}
+  .er-kopf h3{flex:1;min-width:0;margin:0;color:var(--ink);font-family:'Big Shoulders Display','Inter',sans-serif;
+    text-transform:uppercase;font-size:1.3rem;font-weight:700;line-height:1.1}
+  .er-kopf h3:focus{outline:none}
+  .er-badge{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-500);font-weight:600}
+  .er-zurueck{min-height:44px;margin:-6px -8px -6px 0;padding:0 8px;border:0;background:none;
+    color:var(--grey-700);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
 
-  .er-calc{margin-top:18px;width:100%;padding:14px;border:0;border-radius:8px;
-    background:var(--brand,#139e1c);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
-  .er-calc:disabled{background:#c4c8cc;cursor:not-allowed}
-
-  .er-result{margin-top:20px}
-  .er-resultbox{display:flex;justify-content:space-between;align-items:center;
-    background:var(--ink,#0b0d0e);border-radius:8px;padding:16px 18px}
-  .er-result-label{color:#c9ced3;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-  .er-result-num{color:var(--savings-on-dark,#4ade55);font-weight:800;font-size:1.7rem;line-height:1;
-    font-variant-numeric:tabular-nums}
-  .er-disclaimer{color:#6b7075;font-size:.8rem;margin:8px 0 0;line-height:1.4}
-  .er-result-sentence{color:var(--brand,#139e1c);font-weight:700;font-size:.9rem;margin:14px 0 0;line-height:1.5}
-  .er-cta{display:block;text-align:center;margin-top:18px;padding:14px;border-radius:8px;
-    background:var(--brand,#139e1c);color:#fff;font-weight:700;text-decoration:none}
-  .er-reset{display:block;margin:10px auto 0;border:0;background:none;color:#777;font-size:.8rem;
-    text-decoration:underline;cursor:pointer}
-
-  @media(max-width:560px){
-    .er-overlay{padding:0}
-    .er-modal{border-radius:0;min-height:100vh;max-width:none}
-    .er-row{grid-template-columns:1fr 120px}
-    .er-photo-wrap{display:block}
-    .er-close{background:rgba(255,255,255,.85);border-radius:50%;width:34px;height:34px;padding:0;
-      display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-    .er-title{line-height:1.3em}
+  /* Perle (Vorbild 123pflege, hier in Grün): Glanzlicht, Leuchtring und wandernder Lichtreflex */
+  .er-perle{position:relative;display:block;flex:none;width:30px;height:30px;border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 26%,rgba(255,255,255,.92) 0,rgba(255,255,255,.45) 18%,rgba(255,255,255,0) 42%),
+      linear-gradient(150deg,var(--brand) 25%,var(--brand-dark) 90%);
+    box-shadow:inset 0 -3px 5px rgba(0,0,0,.22),0 2px 6px rgba(13,119,20,.35);
+    animation:er-puls 3.2s ease-out 1.2s infinite}
+  .er-perle::after{content:"";position:absolute;inset:0;border-radius:50%;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 42%,#fff 50%,rgba(255,255,255,.55) 58%,transparent 70%) no-repeat;
+    background-size:250% 100%;background-position:120% 0;animation:er-glanz 4s ease-in-out 1.6s infinite}
+  @keyframes er-puls{
+    0%{box-shadow:inset 0 -3px 5px rgba(0,0,0,.22),0 2px 6px rgba(13,119,20,.35),0 0 0 0 rgba(19,158,28,.45)}
+    70%,100%{box-shadow:inset 0 -3px 5px rgba(0,0,0,.22),0 2px 6px rgba(13,119,20,.35),0 0 0 11px rgba(19,158,28,0)}
   }
+  /* Reflex wandert in ~0,9 s schräg über die Perle, dann Pause */
+  @keyframes er-glanz{0%,78%{background-position:120% 0}100%{background-position:-60% 0}}
 
-  @media(prefers-reduced-motion:reduce){
-    .er-overlay,.er-modal,.er-modal.is-leaving{transition:none}
+  /* ---------- Schritt 1 ---------- */
+  .er-stufe-1 .sheet-foot{font-size:.75rem;margin-bottom:0;padding-bottom:14px}
+  .er-start{margin-top:auto}
+
+  /* ---------- Schritt 2 ---------- */
+  .er-hint{font-size:.85rem;color:var(--grey-700);margin:4px 0 12px;line-height:1.45}
+  .er-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+  .er-row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px;align-items:stretch}
+  .er-sparte{height:44px;min-width:0;padding:0 10px;border:1px solid var(--grey-300);border-radius:8px;
+    font:inherit;font-size:.9rem;color:var(--ink);background:var(--white)}
+  .er-val{display:flex;align-items:center;gap:6px;height:44px;border:1px solid var(--grey-300);
+    border-radius:8px;padding:0 10px;background:var(--white)}
+  .er-val:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-tint)}
+  /* überschreibt die globalen Formularfeld-Stile */
+  .er-val .er-input{border:0;outline:0;box-shadow:none;width:100%;min-width:0;height:auto;padding:0;
+    text-align:right;font-size:1rem;font-variant-numeric:tabular-nums;background:transparent}
+  .er-eur{color:var(--grey-500)}
+  .er-calc{margin-top:14px}
+
+  .er-knopf{width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:8px;
+    background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:1rem;line-height:1.3;cursor:pointer}
+  .er-knopf:hover{background:var(--brand-dark)}
+  .er-knopf:disabled{background:#c4c8cc;cursor:not-allowed}
+
+  /* ---------- Ergebnis ---------- */
+  .er-klapp{display:flow-root}
+  .er-result{margin-top:16px}
+  /* flex-wrap: große Beträge rutschen in die zweite Zeile statt die Karte zu verbreitern */
+  .er-resultbox{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;
+    background:var(--ink);border-radius:8px;padding:14px 18px}
+  .er-result-label{color:#c9ced3;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .er-result-num{color:var(--savings-on-dark);font-weight:800;font-size:1.7rem;line-height:1;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .er-disclaimer{color:var(--grey-500);font-size:.8rem;margin:8px 0 0;line-height:1.4}
+  .er-result-sentence{color:var(--brand-dark);font-weight:700;font-size:.9rem;margin:12px 0 0;line-height:1.5}
+  .er-cta{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:8px;
+    background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+  .er-reset{display:block;min-height:44px;margin:4px auto -8px;padding:6px 14px;border:0;background:none;
+    color:var(--grey-500);font-size:.85rem;text-decoration:underline;cursor:pointer}
+
+  @media(prefers-reduced-motion:no-preference){
+    .er-card.ist-gewechselt .er-stufe{animation:er-ein .35s ease-out}
+  }
+  @keyframes er-ein{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){ .er-perle,.er-perle::after{animation:none} }
+
+  /* Desktop: Die Karte fliegt erst nach gut 1 s ein – die Striche starten danach. */
+  @media(min-width:1000px){
+    :global(html.anim) .er-stufe-1 .alt::after{transition-delay:calc(var(--i,0) * .15s + 1.35s)}
+    :global(html.anim) .er-stufe-1 .neu{transition-delay:calc(var(--i,0) * .15s + 1.65s)}
+  }
+  /* darunter steht die Karte im Textfluss: nur der aktive Schritt nimmt Platz ein */
+  @media(max-width:999px){
+    .er-card[data-stufe="1"] .er-stufe-2,
+    .er-card[data-stufe="2"] .er-stufe-1{display:none}
+  }
+  /* Handy: 16 px Schrift in den Feldern (sonst zoomt das iPhone beim Antippen) */
+  @media(max-width:560px){
+    /* seitlich nur +6 px statt +10 px, sonst sind die Spartennamen am Handy abgeschnitten */
+    .er-card{padding:28px 18px 30px}
+    .er-kopf{gap:11px}
+    .er-row{grid-template-columns:minmax(0,1fr) 105px;gap:5px}
+    .er-sparte{padding:0 2px;font-size:1rem}
+    .er-val{padding:0 4px;gap:2px}
+  }
+  /* sehr schmal: Betrag unter die Sparte, sonst sind die Spartennamen abgeschnitten */
+  @media(max-width:374px){
+    .er-rows{gap:14px}
+    .er-row{grid-template-columns:minmax(0,1fr)}
+    .er-beispiel .row{gap:6px;font-size:.8rem}
+    .er-badge{letter-spacing:.08em}
   }
 </style>
 
 <script>
-  const overlay = document.querySelector('[data-er-overlay]')!;
-  // An document.body hängen: verhindert, dass ein z-index-Stacking-Context eines
-  // Vorfahren (z. B. .hero .wrap) den Overlay unter den sticky Header (z-index:60) fallen lässt.
-  document.body.appendChild(overlay);
-  const trigger = document.querySelector('[data-er-open]')!;
-  const selects = [...overlay.querySelectorAll('[data-er-sparte]')] as HTMLSelectElement[];
-  const inputs  = [...overlay.querySelectorAll('[data-er-input]')] as HTMLInputElement[];
-  const calcBtn = overlay.querySelector('[data-er-calc]') as HTMLButtonElement;
-  const result  = overlay.querySelector('[data-er-result]') as HTMLElement;
-  const outErsp = overlay.querySelector('[data-er-ersparnis]')!;
-  const outUms  = overlay.querySelector('[data-er-umsatz]')!;
-  const fmt = (n: number) => n.toLocaleString('de-DE') + ' €';
-  const num = (el: HTMLInputElement) => parseInt((el.value || '').replace(/\D/g, ''), 10) || 0;
+  const karte = document.querySelector<HTMLElement>('[data-er]');
+  if (karte) {
+    const selects = [...karte.querySelectorAll<HTMLSelectElement>('[data-er-sparte]')];
+    const inputs  = [...karte.querySelectorAll<HTMLInputElement>('[data-er-input]')];
+    const startBtn = karte.querySelector<HTMLButtonElement>('[data-er-start]')!;
+    const titel   = karte.querySelector<HTMLElement>('[data-er-titel]')!;
+    const calcBtn = karte.querySelector<HTMLButtonElement>('[data-er-calc]')!;
+    const result  = karte.querySelector<HTMLElement>('[data-er-result]')!;
+    const outErsp = karte.querySelector('[data-er-ersparnis]')!;
+    const outUms  = karte.querySelector('[data-er-umsatz]')!;
+    const fmt = (n: number) => n.toLocaleString('de-DE') + ' €';
+    const num = (el: HTMLInputElement) => parseInt((el.value || '').replace(/\D/g, ''), 10) || 0;
+    const weich = (): ScrollBehavior =>
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-  // Eingabe live als Tausender formatieren, nur Ziffern
-  inputs.forEach((el) => {
-    el.addEventListener('input', () => {
-      const digits = el.value.replace(/\D/g, '');
-      el.value = digits ? parseInt(digits, 10).toLocaleString('de-DE') : '0';
-      hideResult(); refreshCalc();
-    });
-    el.addEventListener('focus', () => { if (num(el) === 0) el.select(); });
-  });
+    const refreshCalc = () => { calcBtn.disabled = !inputs.every((el) => num(el) > 0); };
+    const hideResult = () => { result.hidden = true; };
 
-  // Doppelauswahl verhindern: bereits gewählte Sparten in anderen Dropdowns deaktivieren
-  function refreshOptions() {
-    const chosen = selects.map((s) => s.value);
-    selects.forEach((sel) => {
-      [...sel.options].forEach((opt) => {
-        opt.disabled = chosen.includes(opt.value) && sel.value !== opt.value;
+    // Schritt wechseln. Fokus auf Überschrift bzw. Knopf, NICHT auf die Auswahlliste:
+    // iOS würde sie sofort aufklappen.
+    const zeigeStufe = (n: 1 | 2) => {
+      karte.classList.add('ist-gewechselt');
+      karte.dataset.stufe = String(n);
+      if (n === 1) hideResult();
+      (n === 2 ? titel : startBtn).focus({ preventScroll: true });
+      // Liegt der Kartenanfang unter dem Kopfbalken (Handy), dorthin zurückscrollen
+      const kopf = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (karte.getBoundingClientRect().top < kopf) karte.scrollIntoView({ behavior: weich(), block: 'start' });
+    };
+    startBtn.addEventListener('click', () => zeigeStufe(2));
+    karte.querySelector('[data-er-zurueck]')!.addEventListener('click', () => zeigeStufe(1));
+
+    // Doppelauswahl verhindern: bereits gewählte Sparten in anderen Dropdowns deaktivieren
+    const refreshOptions = () => {
+      const chosen = selects.map((s) => s.value);
+      selects.forEach((sel) => {
+        [...sel.options].forEach((opt) => {
+          opt.disabled = chosen.includes(opt.value) && sel.value !== opt.value;
+        });
       });
+    };
+
+    // Eingabe live als Tausender formatieren, nur Ziffern
+    inputs.forEach((el) => {
+      el.addEventListener('input', () => {
+        const digits = el.value.replace(/\D/g, '');
+        el.value = digits ? parseInt(digits, 10).toLocaleString('de-DE') : '0';
+        hideResult(); refreshCalc();
+      });
+      el.addEventListener('focus', () => { if (num(el) === 0) el.select(); });
     });
-  }
-  selects.forEach((s) => s.addEventListener('change', () => { refreshOptions(); hideResult(); }));
+    selects.forEach((s) => s.addEventListener('change', () => { refreshOptions(); hideResult(); }));
 
-  function refreshCalc() {
-    calcBtn.disabled = !inputs.every((el) => num(el) > 0);
-  }
-  function hideResult() { result.hidden = true; }
+    calcBtn.addEventListener('click', () => {
+      const summe = inputs.reduce((a, el) => a + num(el), 0);
+      const ersparnis = Math.round(summe * 0.123);
+      outErsp.textContent = fmt(ersparnis);
+      outUms.textContent  = fmt(ersparnis * 10);
+      result.hidden = false;
+      result.scrollIntoView({ behavior: weich(), block: 'nearest' });
+    });
 
-  calcBtn.addEventListener('click', () => {
-    const summe = inputs.reduce((a, el) => a + num(el), 0);
-    const ersparnis = Math.round(summe * 0.123);
-    const umsatz = ersparnis * 10;
-    outErsp.textContent = fmt(ersparnis);
-    outUms.textContent  = fmt(umsatz);
-    result.hidden = false;
-    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
+    karte.querySelector('[data-er-reset]')!.addEventListener('click', () => {
+      inputs.forEach((el) => (el.value = '0'));
+      hideResult(); refreshCalc();
+      inputs[0].focus();
+    });
 
-  overlay.querySelector('[data-er-reset]')!.addEventListener('click', () => {
-    inputs.forEach((el) => (el.value = '0'));
-    hideResult(); refreshCalc();
-    inputs[0].focus();
-  });
-
-  // Popup öffnen/schließen (mit Fall-Animation, respektiert prefers-reduced-motion)
-  const modal = overlay.querySelector('.er-modal') as HTMLElement;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let closeTimer: number | undefined;
-  let lastFocused: HTMLElement | null = null;
-
-  function open() {
-    window.clearTimeout(closeTimer);
-    lastFocused = document.activeElement as HTMLElement;
-    modal.classList.remove('is-leaving');
-    overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
     refreshOptions(); refreshCalc();
-    if (prefersReduced) {
-      overlay.classList.add('is-open');
-    } else {
-      requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('is-open')));
-    }
-    // Modal selbst fokussieren, nicht das erste Dropdown: ein <select> öffnet auf
-    // iOS Safari bei Fokus sofort sein natives Auswahlmenü über dem frisch geöffneten Popup.
-    modal.focus();
   }
-  function close() {
-    document.body.style.overflow = '';
-    if (lastFocused) lastFocused.focus();
-    overlay.classList.remove('is-open');
-    if (prefersReduced) {
-      overlay.hidden = true;
-      return;
-    }
-    modal.classList.add('is-leaving');
-    closeTimer = window.setTimeout(() => {
-      overlay.hidden = true;
-      modal.classList.remove('is-leaving');
-    }, 320);
-  }
-  trigger.addEventListener('click', open);
-  overlay.querySelector('[data-er-cta]')!.addEventListener('click', close); // Popup schließen, dann zum Formular springen
-  overlay.querySelector('[data-er-close]')!.addEventListener('click', close);
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) close(); });
 </script>

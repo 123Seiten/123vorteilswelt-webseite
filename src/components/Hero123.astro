@@ -1,0 +1,246 @@
+---
+/**
+ * 123-Hero: Foto über die volle Breite, weiße Textkarte und eine Aktionskarte rechts darüber,
+ * Merkmal-Pillen unten links auf dem Foto. Vorbild 123pflege.at.
+ *
+ * Eigenständig: keine Projekt-Konfiguration nötig. Die Bilddatei wird über ihren Dateinamen
+ * irgendwo unter src/assets/ gesucht.
+ *
+ * Zwei Schlitze:
+ *   <Fragment slot="karte">  die Aktionskarte (Rechner, Funnel, Formular, Knopfgruppe …)
+ *   <Fragment slot="unten">  was direkt unter dem Hero steht (z. B. ein Siegel-Band)
+ *
+ * Die Pillen stehen zweimal im HTML (einmal fürs Foto, einmal für die Karte). Je Breite ist
+ * genau eine sichtbar, die andere display:none – also auch nicht im Vorlesemodus.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  /** Dateiname unter src/assets/, z. B. 'hero-endkunden.jpg' */
+  bild: string;
+  /** Optional: breite Fassung (8:3) für ab 1000 px, z. B. 'hero-endkunden-breit.jpg' */
+  bildBreit?: string;
+  /**
+   * Projekt-Anpassung: Hintergrundvideo je Breite (ab 1000 px, 600–999 px, darunter).
+   * `bildBreit` und `bild` sind dann die passenden Standbilder.
+   */
+  video?: Record<'breit' | 'mittel' | 'schmal', { av1: string; h264: string }>;
+  alt: string;
+  dach?: string;
+  titel: string;
+  unterzeile?: string;
+  /** Drei kurze Merkmale. Leer lassen = keine Pillen. */
+  merkmale?: string[];
+  /**
+   * 'buendig' – Hero endet an der Foto-Unterkante, die Aktionskarte ragt heraus (Normalfall).
+   * 'hoch'    – Aktionskarte ist höher als das Foto; „unten" hängt absolut an der Fotokante.
+   * 'offen'   – Hero wächst mit dem Inhalt (keine der beiden Sonderregeln).
+   */
+  variante?: 'buendig' | 'hoch' | 'offen';
+  /** Bildausschnitt je Stufe, falls das Motiv anders sitzt (siehe SKILL.md) */
+  fokus?: { standard?: string; ab1000?: string; ab1280?: string; bis599?: string };
+  /** Drehpunkt der Kamerafahrt, dort wo die Personen stehen */
+  drehpunkt?: string;
+  /** Nur bei variante="hoch": wie weit der Hero unter die Fotokante reicht (Vorbild: 180px) */
+  unterkante?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  bild, bildBreit, video, alt, dach, titel, unterzeile, merkmale = [],
+  variante = 'buendig', fokus = {}, drehpunkt, unterkante, id = 'heroTitel', class: klass,
+} = Astro.props;
+
+const dateien = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{jpeg,jpg,png,webp,avif}',
+  { eager: true }
+);
+function finde(name: string) {
+  const treffer = Object.keys(dateien).filter((p) => p.endsWith('/' + name));
+  if (treffer.length === 0) {
+    throw new Error(`Hero123: "${name}" liegt nicht unter src/assets/.`);
+  }
+  if (treffer.length > 1) {
+    throw new Error(`Hero123: "${name}" gibt es mehrfach (${treffer.join(', ')}) – Dateinamen eindeutig machen.`);
+  }
+  return dateien[treffer[0]].default;
+}
+
+const quer = finde(bild);
+// Nie über die Originalbreite hinaus hochrechnen – das kostet nur Bytes und bringt nichts.
+const breiten = [800, 1200, 1600].filter((w) => w <= quer.width);
+if (breiten.length === 0) breiten.push(quer.width);
+// Projekt-Anpassung: Vor einem Video liegt das Standbild nur kurz und abgedunkelt, da reicht weniger.
+const quality = video ? 62 : undefined;
+const varianten = await Promise.all(
+  breiten.map((w) => getImage({ src: quer, width: w, format: 'webp', quality }).then((b) => `${b.src} ${w}w`))
+);
+const standard = await getImage({ src: quer, width: breiten[breiten.length - 1], format: 'webp', quality });
+
+let breitSrcset: string | null = null;
+if (bildBreit) {
+  const breit = finde(bildBreit);
+  const bw = [1920, 2560, breit.width].filter((w, i, a) => w <= breit.width && a.indexOf(w) === i);
+  breitSrcset = (
+    await Promise.all(bw.map((w) => getImage({ src: breit, width: w, format: 'webp', quality }).then((b) => `${b.src} ${w}w`)))
+  ).join(', ');
+}
+
+const stil = [
+  fokus.standard && `--h-fokus:${fokus.standard}`,
+  fokus.ab1000 && `--h-fokus-gross:${fokus.ab1000}`,
+  fokus.ab1280 && `--h-fokus-breit:${fokus.ab1280}`,
+  fokus.bis599 && `--h-fokus-tablet:${fokus.bis599}`,
+  drehpunkt && `--h-drehpunkt:${drehpunkt}`,
+  unterkante && `--h-unterkante:${unterkante}`,
+].filter(Boolean).join(';');
+
+const variantenKlasse = variante === 'hoch' ? 'hero123--hoch'
+  : variante === 'buendig' ? 'hero123--buendig' : '';
+---
+<section
+  class:list={['hero123', variantenKlasse, video && 'hero123--video', klass]}
+  style={stil || undefined}
+  data-hero123
+  aria-labelledby={id}
+>
+  <div class="hero123-foto">
+    <picture>
+      {breitSrcset && (
+        <source media="(min-width: 1000px)" srcset={breitSrcset} sizes="max(100vw, 1820px)" />
+      )}
+      <source srcset={varianten.join(', ')} sizes="100vw" />
+      <img src={standard.src} alt={alt} width={quer.width} height={quer.height} fetchpriority="high" />
+    </picture>
+    {video && (
+      <video class="hero123-video" data-quellen={JSON.stringify(video)} muted loop playsinline preload="none"
+             disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <button type="button" class="hero123-pause" aria-label="Hintergrundvideo anhalten" hidden></button>
+    )}
+    {merkmale.length > 0 && (
+      <div class="hero123-bahn hero123-fotopillen">
+        <ul class="hero123-pillen hero123-pillen--foto" aria-label="Auf einen Blick">
+          {merkmale.map((m) => <li set:html={m} />)}
+        </ul>
+      </div>
+    )}
+  </div>
+
+  <div class="hero123-bahn hero123-inhalt">
+    {/* Projekt-Anpassung: Die Textkachel steht still, nur die Aktionskarte schwebt ein. */}
+    <div class="hero123-text">
+      {dach && <p class="hero123-dach">{dach}</p>}
+      {/* Projekt-Anpassung: Titel darf Markup enthalten (<em>, &shy;), Unterzeile ist eine H2. */}
+      <h1 id={id} set:html={titel} />
+      {unterzeile && <h2 class="hero123-unterzeile">{unterzeile}</h2>}
+      {merkmale.length > 0 && (
+        <ul class="hero123-pillen hero123-pillen--karte" aria-label="Auf einen Blick">
+          {merkmale.map((m) => <li set:html={m} />)}
+        </ul>
+      )}
+    </div>
+
+    {Astro.slots.has('karte') && (
+      <div class="hero123-karte">
+        <div class="hero123-platz" data-hero123-platz>
+          <slot name="karte" />
+        </div>
+      </div>
+    )}
+  </div>
+
+  {/* Variante „hoch": muss INNEN liegen, weil es absolut an der Fotokante hängt. */}
+  {variante === 'hoch' && Astro.slots.has('unten') && (
+    <div class="hero123-unten"><slot name="unten" /></div>
+  )}
+</section>
+{/* Sonst außen: bei „buendig" hat der Hero eine feste Höhe – innen würde es überlaufen. */}
+{variante !== 'hoch' && Astro.slots.has('unten') && (
+  <div class="hero123-unten"><slot name="unten" /></div>
+)}
+
+<script>
+  /**
+   * Hintergrundvideo: erst nach dem Standbild laden. Bei „Bewegung reduzieren" oder
+   * Datensparmodus bleibt es beim Standbild.
+   */
+  document.querySelectorAll<HTMLVideoElement>('.hero123-video').forEach((video) => {
+    const knopf = video.parentElement!.querySelector<HTMLButtonElement>('.hero123-pause')!;
+    const sparen = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (sparen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const stand = () => {
+      knopf.hidden = false;
+      knopf.classList.toggle('ist-angehalten', video.paused);
+      knopf.setAttribute('aria-label', video.paused ? 'Hintergrundvideo abspielen' : 'Hintergrundvideo anhalten');
+    };
+    video.addEventListener('playing', () => { video.classList.add('ist-sichtbar'); stand(); });
+    video.addEventListener('pause', stand);
+    knopf.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
+
+    // Je Breite die passende Datei: zuerst AV1, sonst H.264. Was das Gerät kann, wählt der Browser.
+    const quellen = JSON.parse(video.dataset.quellen!);
+    const breit = matchMedia('(min-width: 1000px)');
+    const mittel = matchMedia('(min-width: 600px)');
+    const laden = () => {
+      const q = quellen[breit.matches ? 'breit' : mittel.matches ? 'mittel' : 'schmal'];
+      video.replaceChildren(
+        ...[[q.av1, 'video/mp4; codecs="av01.0.08M.08"'], [q.h264, 'video/mp4']].map(([src, type]) =>
+          Object.assign(document.createElement('source'), { src, type })
+        )
+      );
+      video.load();
+    };
+    const starten = () => {
+      video.muted = true; // Voraussetzung für den Autostart am Handy
+      laden();
+      // Verweigert das Gerät den Autostart (Stromsparmodus), bleibt der Knopf zum Starten
+      video.play().catch(stand);
+      // Tablet gedreht oder Fenster verbreitert: Ausschnitt wechseln, angehalten bleibt angehalten
+      const wechseln = () => {
+        const lief = !video.paused;
+        video.classList.remove('ist-sichtbar');
+        laden();
+        if (lief) video.play().catch(stand);
+      };
+      breit.addEventListener('change', wechseln);
+      mittel.addEventListener('change', wechseln);
+    };
+    if (document.readyState === 'complete') starten();
+    else addEventListener('load', starten, { once: true });
+  });
+
+  /**
+   * Nur für eine Aktionskarte, die sich aufklappt: Damit sich beim Aufklappen nichts auf der
+   * Seite verschiebt, bekommt der Platzhalter die Höhe der EINGEKLAPPTEN Karte, und die Karte
+   * legt sich absolut darüber. Die Karte sagt selbst, wo ihr Klapp-Bereich beginnt:
+   * ein Element mit [data-hero123-klapp]. Gibt es keines, passiert hier nichts.
+   * Erst ab 1000 px – darunter klappt die Karte normal im Textfluss auf.
+   */
+  document.querySelectorAll<HTMLElement>('[data-hero123-platz]').forEach((platz) => {
+    const karte = platz.firstElementChild as HTMLElement | null;
+    const klapp = karte?.querySelector<HTMLElement>('[data-hero123-klapp]');
+    if (!karte || !klapp) return;
+
+    const breit = matchMedia('(min-width: 1000px)');
+    const anpassen = () => {
+      if (!breit.matches) {
+        platz.classList.remove('ist-ueberlagernd');
+        platz.style.removeProperty('--hero123-zu');
+        return;
+      }
+      // Höhe der eingeklappten Karte = Oberkante des Klapp-Bereichs + Innenabstand unten.
+      // Bewusst nicht die Karten-Höhe selbst: die ändert sich ja gerade beim Aufklappen.
+      const zu = Math.ceil(klapp.offsetTop + parseFloat(getComputedStyle(karte).paddingBottom));
+      if (platz.style.getPropertyValue('--hero123-zu') !== zu + 'px') {
+        platz.style.setProperty('--hero123-zu', zu + 'px');
+      }
+      platz.classList.add('ist-ueberlagernd');
+    };
+    anpassen();
+    new ResizeObserver(anpassen).observe(karte);
+    breit.addEventListener('change', anpassen);
+  });
+</script>
