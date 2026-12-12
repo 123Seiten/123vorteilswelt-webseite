@@ -165,6 +165,36 @@
 /* Franchise-Hallenfoto ist sehr hell: 10 % stärker abgedunkelt als die Startseite (40 statt 30 %) */
 .hero123--franchise .hero123-foto::after { background: rgba(0, 0, 0, .4) }
 
+/* Franchise: Beim ersten Blick soll schon die Oberkante des Videos zu sehen sein – das macht
+   neugierig aufs Weiterscrollen. Am Desktop rückt alles 30 px nach oben. Am Handy wird dafür
+   das Foto niedriger (nicht die Kachel höher gezogen, sonst verdeckt sie die Personen), und
+   zwar passend zur Bildschirmhöhe. svh: ändert sich nicht, wenn die Adressleiste wandert. */
+@media (min-width: 1000px) {
+  .hero123--franchise .hero123-inhalt {
+    margin-top: calc(var(--hero123-h) * -1 + max(16px, clamp(32px, 4vw, 56px) - 30px));
+  }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .hero123--franchise .hero123-foto img { aspect-ratio: auto; height: calc(62.5vw - 30px) }
+}
+@media (max-width: 599px) {
+  .hero123--franchise .hero123-foto img {
+    aspect-ratio: auto;
+    height: calc(75vw - 30px);
+    height: clamp(160px, calc(100svh - 515px), calc(75vw - 30px));
+  }
+  .hero123--franchise .hero123-dach { margin-bottom: 8px }
+  .hero123--franchise h1 { margin-bottom: 10px }
+  .hero123--franchise .hero123-pillen--karte { margin-top: 14px }
+  .hero123--franchise .hero123-karte { margin-top: 10px }
+  .hero123--franchise .hero123-karte .fv-karte { padding-top: 10px }
+}
+
+/* Handy: Unterzeile unter der Überschrift enger gesetzt, Startseite und Franchise-Seite */
+@media (max-width: 599px) {
+  .hero123 .hero123-unterzeile { line-height: 1.25 }
+}
+
 /* Marktpotenzial (weißer Grund): Überschrift rückt in den freien Platz links neben der
    Video-Kachel, Beschreibungstext und Kennzahlen folgen direkt darunter in voller Breite */
 .markt-kopf { background: var(--white); padding-top: 44px }
