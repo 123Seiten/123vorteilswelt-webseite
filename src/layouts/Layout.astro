@@ -41,7 +41,7 @@ const {
 <link rel="icon" href={`${base}favicon.ico`} sizes="any">
 <link rel="icon" type="image/png" href={`${base}favicon.png`}>
 <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
-<noscript><style>.sticky{transform:none!important}</style></noscript>
+<noscript><style>.sticky{transform:none!important;visibility:visible!important}</style></noscript>
 <!-- Zeichen-Animationen nur, wenn Bewegung erwünscht ist; ohne JS steht alles sofort im Endzustand. -->
 <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('anim')</script>
 </head>
@@ -126,48 +126,65 @@ const {
 
 <script>
   (function () {
-    // Über dem Formular blendet sich die fixierte Leiste aus – dort steht der eigene Button.
-    var bar = document.querySelector('.sticky');
-    var formular = document.getElementById('anfrage') || document.getElementById('bewerbung');
-    if (!bar || !formular || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(
-      function (entries) {
-        bar!.classList.toggle('ist-verdeckt', entries[0].isIntersecting);
-      },
-      { rootMargin: '0px 0px -35% 0px' }
-    ).observe(formular);
-  })();
-</script>
-
-<script>
-  (function () {
-    var sticky = document.querySelector('.sticky');
+    // Feste Handy-Leiste. Entschieden wird nur nach der Scroll-Position im Dokument, nie nach
+    // der Fensterhöhe: Die wandert, sobald eine unten liegende Adressleiste ein- und ausfährt,
+    // und die Leiste flimmerte dann. Alle Abstände sind darum feste Pixel, mit Hysterese.
+    var sticky = document.querySelector<HTMLElement>('.sticky');
     if (!sticky) return;
 
-    var ziel = document.getElementById('kosten');
-    if (!ziel) {
-      sticky.classList.add('is-visible');
-      return;
+    // Startseite: ab dem Abschnitt „Kosten“, einmal da bleibt sie. Franchise: erst unterhalb
+    // des Hero, dort steht ein eigener Button. Alle anderen Seiten: immer.
+    var kosten = document.getElementById('kosten');
+    var hero = document.querySelector('[data-hero123]');
+    var formular = document.getElementById('anfrage') || document.getElementById('bewerbung');
+    var sofort = !!kosten && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var sichtbar = false;
+    var verdeckt = false;
+    var geplant = false;
+    var anzeigen: number | undefined;
+
+    function erreicht(y: number) {
+      if (sofort) return true;
+      if (kosten) return sichtbar || y > kosten.getBoundingClientRect().top + y - 560;
+      if (!hero) return true;
+      var unterkante = hero.getBoundingClientRect().bottom + y;
+      return y > unterkante + (sichtbar ? -60 : 40);
     }
 
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      sticky.classList.add('is-visible');
-      return;
+    function update() {
+      var y = window.scrollY;
+
+      // Über dem Formular weicht die Leiste, dort steht der eigene Button.
+      if (formular) {
+        var lage = formular.getBoundingClientRect();
+        var oben = lage.top + y;
+        var unten = lage.bottom + y;
+        verdeckt = verdeckt
+          ? y > oben - 500 && y < unten
+          : y > oben - 400 && y < unten - 100;
+        sticky!.classList.toggle('ist-verdeckt', verdeckt);
+      }
+
+      var soll = erreicht(y);
+      if (soll === sichtbar) return;
+      sichtbar = soll;
+      clearTimeout(anzeigen);
+      if (!soll) { sticky!.classList.remove('is-visible'); return; }
+      // 150 ms Bestand vor dem Einblenden, Ausblenden sofort
+      anzeigen = window.setTimeout(function () { sticky!.classList.add('is-visible'); }, 150);
     }
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            sticky.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(ziel);
+    function spaeter() {
+      if (geplant) return;
+      geplant = true;
+      requestAnimationFrame(function () { geplant = false; update(); });
+    }
+
+    window.addEventListener('scroll', spaeter, { passive: true });
+    window.addEventListener('resize', spaeter);
+    window.addEventListener('load', spaeter);
+    update();
   })();
 </script>
 

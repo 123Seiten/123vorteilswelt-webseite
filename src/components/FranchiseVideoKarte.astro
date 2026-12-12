@@ -153,12 +153,5 @@ const base = import.meta.env.BASE_URL;
         }
       }, ruhig ? 0 : 380);
     });
-
-    // Solange der Knopf der Karte zu sehen ist, braucht es unten keine zweite Knopfleiste
-    const leiste = document.querySelector('.sticky');
-    if (leiste) {
-      new IntersectionObserver(([eintrag]) => leiste.classList.toggle('ist-doppelt', eintrag.isIntersecting))
-        .observe(karte.querySelector('.fv-cta')!);
-    }
   });
 </script>

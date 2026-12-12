@@ -214,8 +214,7 @@ html.anim [data-zeichnen].gezeichnet .jahre i{transform:scaleY(1)}
 .ertrag .anteil-werte strong{font-size:clamp(1.9rem,5vw,2.9rem)}
 
 /* ---------- Fixierte Leiste (Handy) ---------- */
-.sticky{transition:transform .38s ease,visibility .38s}
-.sticky.ist-verdeckt,.sticky.ist-doppelt{transform:translateY(120%);visibility:hidden}
+.sticky.ist-verdeckt{transform:translateY(120%);visibility:hidden;transition:transform .38s ease,visibility 0s linear .38s}
 
 /* ---------- Footer ---------- */
 .fbottom{color:#9aa0a6}

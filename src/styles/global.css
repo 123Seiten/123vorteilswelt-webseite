@@ -482,9 +482,10 @@ footer a:hover{color:var(--brand)}
   position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--white);
   border-top:1px solid var(--grey-300);padding:11px 16px;
   box-shadow:0 -6px 22px -14px rgba(0,0,0,.5);
-  transform:translateY(120%);transition:transform .38s ease;
+  /* versteckt = unzeichenbar, nicht nur verschoben (sonst blitzt sie auf manchen Geräten auf) */
+  transform:translateY(120%);visibility:hidden;transition:transform .38s ease,visibility 0s linear .38s;
 }
-.sticky.is-visible{transform:translateY(0)}
+.sticky.is-visible{transform:translateY(0);visibility:visible;transition:transform .38s ease,visibility 0s}
 .sticky .btn{width:100%}
 @media(min-width:1000px){.sticky{display:none}}
 @media(max-width:999px){body{padding-bottom:78px}}
