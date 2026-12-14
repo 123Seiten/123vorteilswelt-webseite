@@ -54,6 +54,20 @@ function rateLimitErreicht(string $pfad, string $schluessel, int $maxProStunde):
     fflush($handle); flock($handle, LOCK_UN); fclose($handle);
     return ($vorhandene + 1) > $maxProStunde;
 }
+// 14.12.2026: Jede Mail an eine interne Adresse geht zusätzlich verdeckt an den Inhaber der Firma,
+// damit er jede Anfrage und Bewerbung mitlesen kann. Die Kopie hängt am Empfänger, nicht am
+// Aufrufort: So bekommt sie jedes interne Formular, die Bestätigung an Interessenten aber nie.
+const BLINDKOPIE_INTERN = 'a.flechl@unternehmercircle.at';
+
+function istInternerEmpfaenger(array $config, string $an): bool {
+    $intern = array_map('strtolower', array_values($config['empfaenger'] ?? []));
+    return in_array(strtolower(trim($an)), $intern, true);
+}
+function blindkopien(array $config): array {
+    $wert = array_key_exists('bcc', $config) ? $config['bcc'] : BLINDKOPIE_INTERN;
+    $liste = is_array($wert) ? $wert : [$wert];
+    return array_values(array_filter(array_map('trim', $liste), static fn($a) => $a !== ''));
+}
 function mailVersenden(array $config, string $an, string $betreff, string $text,
                        string $replyToAdresse = '', string $replyToName = ''): bool {
     $mail = new PHPMailer(true);
@@ -69,6 +83,9 @@ function mailVersenden(array $config, string $an, string $betreff, string $text,
         $mail->Encoding = 'base64';
         $mail->setFrom($config['from'], $config['fromName']);
         $mail->addAddress($an);
+        if (istInternerEmpfaenger($config, $an)) {
+            foreach (blindkopien($config) as $blind) { $mail->addBCC($blind); }
+        }
         if ($replyToAdresse !== '') $mail->addReplyTo($replyToAdresse, $replyToName);
         $mail->Subject = $betreff;
         $mail->isHTML(false);

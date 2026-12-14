@@ -16,4 +16,7 @@ return [
         'franchise' => 'franchise@123vorteilswelt.at',
     ],
     'antwortAn' => 'office@123vorteilswelt.at',
+    // Blindkopie für alle Mails an die Adressen unter 'empfaenger' (nicht für Bestätigungen).
+    // Fehlt der Schlüssel, gilt der Wert aus formular.php; '' oder [] schaltet die Kopie ab.
+    'bcc' => 'a.flechl@unternehmercircle.at',
 ];
